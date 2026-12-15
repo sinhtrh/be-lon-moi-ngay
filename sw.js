@@ -1,5 +1,5 @@
 // Bé lớn mỗi ngày: dùng được khi không có mạng
-const V='bl-4ade0db548';
+const V='bl-7bfb94576f';
 const CORE=['./','index.html','videos.js','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
