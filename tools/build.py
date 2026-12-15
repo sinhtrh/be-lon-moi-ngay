@@ -1,0 +1,86 @@
+import sys, os, shutil, math, hashlib, json
+from PIL import Image, ImageDraw
+src, out = sys.argv[1], sys.argv[2]
+os.makedirs(out, exist_ok=True)
+s = open(os.path.join(src,'index.html'), encoding='utf-8').read()
+old = "const LOCAL=/^(localhost|127\\.0\\.0\\.1)$/.test(location.hostname)&&location.protocol==='http:';"
+assert s.count(old)==1, 'LOCAL line not found'
+s = s.replace(old, "const LOCAL=(/^(localhost|127\\.0\\.0\\.1)$/.test(location.hostname)&&location.protocol==='http:')||(location.protocol==='https:'&&/\\.github\\.io$/.test(location.hostname));")
+head = '''<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#ffd84d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Bé lớn">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<style>@media all and (display-mode:standalone){header{padding-top:env(safe-area-inset-top)}body{padding-bottom:env(safe-area-inset-bottom)}}</style>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
+</head>'''
+assert s.count('</head>')==1
+s = s.replace('</head>', head)
+s = s.replace('content="width=device-width, initial-scale=1"', 'content="width=device-width, initial-scale=1, viewport-fit=cover"',1)
+open(os.path.join(out,'index.html'),'w',encoding='utf-8').write(s)
+shutil.copy(os.path.join(src,'videos.js'), os.path.join(out,'videos.js'))
+aud=sorted(os.listdir(os.path.join(out,'a'))) if os.path.isdir(os.path.join(out,'a')) else []
+if aud and os.path.exists(os.path.join(out,'aud.js')):
+    s2=open(os.path.join(out,'index.html'),encoding='utf-8').read()
+    assert s2.count('<script src="videos.js"></script>')==1
+    s2=s2.replace('<script src="videos.js"></script>','<script src="aud.js"></script>\n<script src="videos.js"></script>')
+    open(os.path.join(out,'index.html'),'w',encoding='utf-8').write(s2)
+# icon: sunny ground, six-petal skill flower
+cols=['#ff7a45','#f2a900','#e8457c','#3a86ff','#9b5de5','#2bb673']
+def icon(n, pad=1.0):
+    S=n*4; im=Image.new('RGB',(S,S),'#ffd84d'); d=ImageDraw.Draw(im)
+    c=S/2; R=S*0.21*pad; r=S*0.15*pad
+    for i,col in enumerate(cols):
+        a=math.radians(-90+60*i); x=c+R*math.cos(a); y=c+R*math.sin(a)
+        d.ellipse([x-r,y-r,x+r,y+r], fill=col)
+    k=S*0.11*pad; d.ellipse([c-k,c-k,c+k,c+k], fill='#ffffff')
+    k2=S*0.06*pad; d.ellipse([c-k2,c-k2,c+k2,c+k2], fill='#2bb673')
+    return im.resize((n,n), Image.LANCZOS)
+icon(180).save(os.path.join(out,'icon-180.png'))
+icon(192).save(os.path.join(out,'icon-192.png'))
+icon(512).save(os.path.join(out,'icon-512.png'))
+icon(512,0.8).save(os.path.join(out,'icon-maskable-512.png'))
+open(os.path.join(out,'manifest.webmanifest'),'w',encoding='utf-8').write('''{
+ "name": "Bé lớn mỗi ngày",
+ "short_name": "Bé lớn",
+ "lang": "vi",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#ffd84d",
+ "icons": [
+  {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+  {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+  {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+ ]
+}
+''')
+h=hashlib.sha1()
+for f in ['index.html','videos.js']+(['aud.js'] if aud else []): h.update(open(os.path.join(out,f),'rb').read())
+ver=h.hexdigest()[:10]
+open(os.path.join(out,'sw.js'),'w',encoding='utf-8').write('''// Bé lớn mỗi ngày: dùng được khi không có mạng
+const V='bl-%s';
+const CORE=['./','index.html','videos.js','aud.js','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
+const AUDIO=%s;
+self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE).then(()=>Promise.all(AUDIO.map(f=>c.add('a/'+f).catch(()=>{}))))).then(()=>self.skipWaiting()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+self.addEventListener('fetch',e=>{
+  const r=e.request; if(r.method!=='GET')return;
+  const u=new URL(r.url);
+  const same=u.origin===location.origin, font=/fonts\\.(googleapis|gstatic)\\.com$/.test(u.hostname);
+  if(!same&&!font)return;
+  if(same&&r.mode==='navigate'){
+    e.respondWith(fetch(r).then(res=>{const c=res.clone();caches.open(V).then(x=>x.put('index.html',c));return res}).catch(()=>caches.match('index.html')));return;
+  }
+  e.respondWith(caches.match(r).then(hit=>{
+    const net=fetch(r).then(res=>{if(res.ok||res.type==='opaque'){const c=res.clone();caches.open(V).then(x=>x.put(r,c))}return res}).catch(()=>hit);
+    return hit||net;
+  }));
+});
+'''%(ver,json.dumps(aud)))
+open(os.path.join(out,'.nojekyll'),'w').close()
+print('ok',ver)
