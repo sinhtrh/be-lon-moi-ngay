@@ -14,8 +14,10 @@
    COLOUR white ground, sunny yellow band, six bright domain colours, leaf green for growth
    TYPE Baloo 2 display + Be Vietnam Pro text, both with Vietnamese marks
    LAYOUT laptop: flower left, today's six activities right; phone: title, flower, list */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14171c);--ink:light-dark(#1d1a14,#f3efe6);--mut:light-dark(#6a6458,#b3ad9f);--sun:light-dark(#ffd84d,#3a3110);--sunink:light-dark(#1d1a14,#ffe58a);--card:light-dark(#fff8e1,#1e2229);--line:light-dark(#ece3c8,#2e333c);--leaf:#2bb673;
+:root{--bg:#ffffff;--ink:#1d1a14;--mut:#6a6458;--sun:#ffd84d;--sunink:#1d1a14;--card:#fff8e1;--line:#ece3c8;--leaf:#2bb673;
 --tho:#ff7a45;--tinh:#f2a900;--ngon:#e8457c;--nhan:#3a86ff;--camxuc:#9b5de5;--tulap:#2bb673}
+@supports (color:light-dark(#000,#fff)){:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14171c);--ink:light-dark(#1d1a14,#f3efe6);--mut:light-dark(#6a6458,#b3ad9f);--sun:light-dark(#ffd84d,#3a3110);--sunink:light-dark(#1d1a14,#ffe58a);--card:light-dark(#fff8e1,#1e2229);--line:light-dark(#ece3c8,#2e333c);--leaf:#2bb673;
+--tho:#ff7a45;--tinh:#f2a900;--ngon:#e8457c;--nhan:#3a86ff;--camxuc:#9b5de5;--tulap:#2bb673}}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -32,7 +34,8 @@ header{background:var(--sun);color:var(--sunink)}
 .top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;padding-top:22px;padding-bottom:14px}
 .kid{font-size:17px}.kid b{font-family:"Baloo 2",sans-serif;font-size:24px}
 nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:0}
-nav a{flex:none;text-decoration:none;color:inherit;padding:10px 16px;border-radius:14px 14px 0 0;font-weight:600;min-height:44px}
+nav a{flex:none;text-decoration:none;color:inherit;padding:10px 16px;border-radius:14px 14px 0 0;font-weight:600;min-height:44px;display:flex;align-items:center;gap:8px}
+nav svg{width:24px;height:24px;flex:none}nav .ls{display:none}
 nav a.on{background:var(--bg);color:var(--ink)}
 .note{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:16px 0 0;font-size:15px}
 .note a{color:inherit;font-weight:600}
@@ -63,7 +66,8 @@ main{padding:24px 0 56px}
 .tip{background:var(--card);border-radius:10px;padding:6px 10px}
 .tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
 .chip{border:2px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;min-height:44px;font-weight:600;font-size:15px}
-.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+a.chip{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
+.chip.on{background:#ffd84d;color:#1d1a14;border-color:#f2a900;box-shadow:0 3px 0 #f2a900}
 input[type=search],input[type=text],input[type=date],select{border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 12px;min-height:44px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px}
 .band{border-radius:20px;padding:18px;margin-bottom:18px;border:1px solid var(--line)}
@@ -211,6 +215,31 @@ input[type=search],input[type=text],input[type=date],select{border:2px solid var
 @media(prefers-reduced-motion:reduce){.item.ok,.item.no{animation:none}.hold.go i{transition:none}}
 @media(max-width:860px){.home{grid-template-columns:minmax(0,1fr)}.flowerbox{position:static}.flower{max-height:300px}}
 @media(max-width:600px){.lg{grid-template-columns:8em minmax(0,1fr) auto}.pbar{flex-wrap:wrap}.clock{font-size:18px}}
+
+/* phones: app-style bottom tab bar, compact header, roomy milestone rows */
+@media(max-width:700px){
+header{padding-top:env(safe-area-inset-top)}
+.top{padding-top:14px;padding-bottom:16px;gap:4px 12px;align-items:baseline}
+h1{font-size:30px}.kid{font-size:15px}.kid b{font-size:20px}#today{font-size:14px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:15;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;overflow:visible;padding:6px 2px calc(6px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #ece3c8;box-shadow:0 -4px 16px rgba(29,26,20,.08);color:#6a6458}
+nav a{flex-direction:column;justify-content:flex-start;gap:3px;padding:2px 0;border-radius:0;min-height:52px;font-size:12px;line-height:1.15;text-align:center}
+nav svg{width:44px;height:30px;padding:3px 10px;border-radius:15px;box-sizing:border-box;transition:background .2s,transform .2s}
+nav .lf{display:none}nav .ls{display:block}
+nav a.on{background:transparent;color:#1d1a14;font-weight:800}
+nav a.on svg{background:#ffe58a;transform:translateY(-1px) scale(1.08)}
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+main{padding-top:18px}
+h2{font-size:26px}
+.ms{flex-wrap:wrap;gap:6px 12px;padding:12px 0}
+.ms label{flex:1 1 calc(100% - 40px);font-size:16px;line-height:1.4}
+.ms .tag{margin-left:38px}
+.msv{margin-left:0;padding:6px 12px;min-height:32px}
+.jump{flex-wrap:nowrap;overflow-x:auto;padding:2px 2px 8px;margin-inline:-2px;scrollbar-width:none}
+.jump::-webkit-scrollbar{display:none}
+.jump .chip{flex:none}
+}
+@media(max-width:700px) and (prefers-color-scheme:dark){nav{background:#1e2229;border-top-color:#2e333c;color:#b3ad9f}nav a.on{color:#f3efe6}nav a.on svg{background:#3a3110}}
+@media(prefers-reduced-motion:reduce){nav svg{transition:none}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#ffd84d">
@@ -231,7 +260,7 @@ input[type=search],input[type=text],input[type=date],select{border:2px solid var
    <div class="mut" id="today" style="color:inherit"></div>
   </div>
   <nav id="nav">
-   <a href="#hom-nay">Hôm nay</a><a href="#hoat-dong">Hoạt động</a><a href="#moc-phat-trien">Mốc phát triển</a><a href="#be-choi">Bé chơi</a><a href="#hoc-truc-tuyen">Học trực tuyến</a><a href="#phim-hoat-hinh">Phim hoạt hình</a><a href="#ho-so">Hồ sơ</a>
+   <a href="#hom-nay" aria-label="Hôm nay"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="#f2a900"/><g stroke="#f2a900" stroke-width="2.4" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg><span class="lf">Hôm nay</span><span class="ls">Hôm nay</span></a><a href="#hoat-dong" aria-label="Hoạt động"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#ff7a45"/><path d="M3.5 10c4 1.5 13 1.5 17 0M12 3c-3 4-3 14 0 18" stroke="#fff" stroke-width="1.8" fill="none"/></svg><span class="lf">Hoạt động</span><span class="ls">Hoạt động</span></a><a href="#moc-phat-trien" aria-label="Mốc phát triển"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v18" stroke="#2bb673" stroke-width="2.6" stroke-linecap="round"/><path d="M7 4h11l-3 4 3 4H7z" fill="#2bb673"/></svg><span class="lf">Mốc phát triển</span><span class="ls">Mốc</span></a><a href="#be-choi" aria-label="Bé chơi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="12" width="8" height="8" rx="2" fill="#e8457c"/><rect x="13" y="12" width="8" height="8" rx="2" fill="#3a86ff"/><rect x="8" y="3" width="8" height="8" rx="2" fill="#f2a900"/></svg><span class="lf">Bé chơi</span><span class="ls">Bé chơi</span></a><a href="#hoc-truc-tuyen" aria-label="Học trực tuyến"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5c3-1 6-1 9 1v14c-3-2-6-2-9-1z" fill="#3a86ff"/><path d="M21 5c-3-1-6-1-9 1v14c3-2 6-2 9-1z" fill="#6ea8ff"/></svg><span class="lf">Học trực tuyến</span><span class="ls">Học</span></a><a href="#phim-hoat-hinh" aria-label="Phim hoạt hình"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3.5" fill="#9b5de5"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg><span class="lf">Phim hoạt hình</span><span class="ls">Phim</span></a><a href="#ho-so" aria-label="Hồ sơ"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5" fill="#ff9e6b"/><path d="M4 21c1-4.5 4.5-6.5 8-6.5s7 2 8 6.5z" fill="#2bb673"/><circle cx="10.2" cy="9" r=".9" fill="#1d1a14"/><circle cx="13.8" cy="9" r=".9" fill="#1d1a14"/></svg><span class="lf">Hồ sơ</span><span class="ls">Hồ sơ</span></a>
   </nav>
  </div>
 </header>
@@ -627,7 +656,7 @@ function fmtD(s){return s.split('-').reverse().join('/')}
 function renderMs(){
  const b=band();
  $('#msSum').textContent=`Đã đạt ${M.filter(m=>S.ms[m.id]).length}/${M.length} mốc`;
- $('#jump').innerHTML=BANDS.map(mo=>`<a class="chip${mo===b?' on':''}" href="#moc-phat-trien" data-j="${mo}" style="text-decoration:none;color:inherit">${BNAME[mo]}</a>`).join('');
+ $('#jump').innerHTML=BANDS.map(mo=>`<a class="chip${mo===b?' on':''}" href="#moc-phat-trien" data-j="${mo}">${BNAME[mo]}</a>`).join('');
  $('#msList').innerHTML=BANDS.map(mo=>{const l=M.filter(m=>m.mo===mo);const y=l.filter(m=>S.ms[m.id]).length;
   return `<div class="band${mo===b?' cur':''}" id="b${mo}"><div class="head"><h3>${BNAME[mo]} (${mo} tháng)${mo===b?' · độ tuổi hiện tại':''}</h3><span class="mut">${y}/${l.length}</span></div>
   ${l.map(m=>{const r=S.ms[m.id];return `<div class="ms" style="--c:var(--${m.d})"><input type="checkbox" id="${m.id}" data-ms="${m.id}"${r?' checked':''}><label for="${m.id}">${esc(m.t)}${r?` <span class="who">(${esc(fmtD(String(r.at||'')))}${r.by?' · '+esc(who(r.by)):''})</span>`:''}</label><span class="tag">${DOM[m.d]}</span><button class="msv" type="button" data-msv="${m.id}">▶ Video</button></div>`}).join('')}</div>`}).join('');
