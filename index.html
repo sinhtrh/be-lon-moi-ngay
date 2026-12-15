@@ -381,6 +381,10 @@ h2{font-size:26px}
    <label>Ngày sinh<input type="date" id="pbirth" min="2019-01-01"></label>
    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="submit">Lưu hồ sơ</button><span class="mut" id="saved" style="align-self:center"></span></div>
   </form>
+  <h3 style="margin-top:32px">Giọng đọc cho bé</h3>
+  <div class="form" style="max-width:520px"><label>Giọng tiếng Việt trên máy này<select id="voiceSel"></select></label>
+   <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn ghost" type="button" id="voiceTest">Nghe thử</button></div>
+   <p class="note" id="voiceMsg" style="margin:0" hidden><b>Giọng đọc chưa hay?</b> Trên iPhone, iPad: mở <b>Cài đặt → Trợ năng → Nội dung được đọc → Giọng nói → Tiếng Việt</b>, chọn giọng <b>Linh (Nâng cao)</b> và tải về (khoảng 100 MB), rồi tắt app mở lại. Trên máy tính Windows dùng trình duyệt Edge sẽ có giọng HoaiMy rõ hơn. App phải mở bằng Safari hoặc từ màn hình chính, không mở trong Zalo hay Facebook.</p></div>
   <h3 style="margin-top:32px">Bố mẹ cùng cập nhật</h3>
   <p class="mut" id="store">Đang kết nối nơi lưu…</p>
   <ol style="max-width:640px;padding-left:22px"><li>Bấm nút <b>Share</b> (Chia sẻ) ở góc trên của trang này.</li><li>Mời bố hoặc mẹ bằng email, chọn quyền <b>Contributor</b> hoặc <b>Editor</b> để người đó được đánh dấu. Quyền Viewer chỉ xem được.</li><li>Người được mời mở link và đăng nhập Claude. Mọi đánh dấu của hai người hiện ngay trên máy của nhau, kèm tên người đánh dấu.</li></ol>
@@ -745,7 +749,19 @@ $('#reset').addEventListener('click',()=>{if(!resetArm){resetArm=true;$('#resetA
 /* ---------- speech & sound ---------- */
 let tts=null;
 if(window.claude&&window.claude.use)window.claude.use('tts').then(t=>{tts=t}).catch(()=>{});
-function webSay(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='vi-VN';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+/* pick the best Vietnamese voice on this device; parents can change it in Hồ sơ */
+const VKEY='be-lon-moi-ngay-voice';let viVoices=[],viVoice=null;
+function vScore(v){const n=v.name;return (/premium|nâng cao|enhanced/i.test(n)?50:0)+(/online|natural/i.test(n)?40:0)+(/hoaimy|linh|google/i.test(n)?20:0)+(v.localService?5:0)}
+function pickVoice(){if(!window.speechSynthesis)return;const vs=speechSynthesis.getVoices();viVoices=vs.filter(v=>/^vi/i.test(v.lang)||/vietnam|việt/i.test(v.name)).sort((a,b)=>vScore(b)-vScore(a));
+ let want='';try{want=localStorage.getItem(VKEY)||''}catch(e){}viVoice=viVoices.find(v=>v.name===want)||viVoices[0]||null;renderVoice()}
+function renderVoice(){const sel=document.getElementById('voiceSel'),msg=document.getElementById('voiceMsg');if(!sel)return;
+ sel.innerHTML=viVoices.length?viVoices.map(v=>`<option${v===viVoice?' selected':''}>${esc(v.name)}</option>`).join(''):'<option>Không có giọng tiếng Việt</option>';sel.disabled=!viVoices.length;
+ msg.hidden=!!(viVoice&&vScore(viVoice)>=40)}
+if(window.speechSynthesis){pickVoice();speechSynthesis.addEventListener?speechSynthesis.addEventListener('voiceschanged',pickVoice):(speechSynthesis.onvoiceschanged=pickVoice);setTimeout(pickVoice,800)}
+function webSay(t){try{const ss=speechSynthesis;const u=new SpeechSynthesisUtterance(String(t).replace(/[–—]/g,', '));u.lang='vi-VN';if(viVoice)u.voice=viVoice;u.rate=.9;u.pitch=1.05;
+ const go=()=>ss.speak(u);if(ss.speaking||ss.pending){ss.cancel();setTimeout(go,80)}else go()}catch(e){}}
+document.addEventListener('change',e=>{if(e.target.id!=='voiceSel')return;viVoice=viVoices.find(v=>v.name===e.target.value)||viVoice;try{localStorage.setItem(VKEY,viVoice?viVoice.name:'')}catch(er){}renderVoice()});
+document.addEventListener('click',e=>{if(e.target.id==='voiceTest')say('Chào bé! Đây là con mèo. Mình cùng đếm: một, hai, ba.')});
 function say(t){if(tts)tts.speak(t,{language:'vi',rate:.85}).catch(()=>webSay(t));else webSay(t)}
 let ac=null;
 function chime(ok){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const notes=ok?[523,659,784]:[330,262];notes.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.type='triangle';g.gain.setValueAtTime(.0001,ac.currentTime+i*.12);g.gain.exponentialRampToValueAtTime(.25,ac.currentTime+i*.12+.02);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+i*.12+.3);o.connect(g).connect(ac.destination);o.start(ac.currentTime+i*.12);o.stop(ac.currentTime+i*.12+.32)})}catch(e){}}
