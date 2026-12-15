@@ -762,7 +762,14 @@ function webSay(t){try{const ss=speechSynthesis;const u=new SpeechSynthesisUtter
  const go=()=>ss.speak(u);if(ss.speaking||ss.pending){ss.cancel();setTimeout(go,80)}else go()}catch(e){}}
 document.addEventListener('change',e=>{if(e.target.id!=='voiceSel')return;viVoice=viVoices.find(v=>v.name===e.target.value)||viVoice;try{localStorage.setItem(VKEY,viVoice?viVoice.name:'')}catch(er){}renderVoice()});
 document.addEventListener('click',e=>{if(e.target.id==='voiceTest')say('Chào bé! Đây là con mèo. Mình cùng đếm: một, hai, ba.')});
-function say(t){if(tts)tts.speak(t,{language:'vi',rate:.85}).catch(()=>webSay(t));else webSay(t)}
+/* built-in recorded voice: clips in a/, listed in AUD (filled by the build); device voice is only the fallback */
+const AUD=window.AUD||{};const BUF={};let clip=null;
+const nk=t=>String(t).toLowerCase().replace(/[!?.,:;]/g,' ').replace(/\s+/g,' ').trim();
+async function playClip(f){ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')await ac.resume();
+ let b=BUF[f];if(!b){const r=await fetch('a/'+f);if(!r.ok)throw 0;b=BUF[f]=await ac.decodeAudioData(await r.arrayBuffer())}
+ try{if(clip)clip.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}clip=ac.createBufferSource();clip.buffer=b;clip.connect(ac.destination);clip.start()}
+function say(t){const f=AUD[nk(t)];if(f){playClip(f).catch(()=>sayDev(t));return}sayDev(t)}
+function sayDev(t){if(tts)tts.speak(t,{language:'vi',rate:.85}).catch(()=>webSay(t));else webSay(t)}
 let ac=null;
 function chime(ok){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const notes=ok?[523,659,784]:[330,262];notes.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.type='triangle';g.gain.setValueAtTime(.0001,ac.currentTime+i*.12);g.gain.exponentialRampToValueAtTime(.25,ac.currentTime+i*.12+.02);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+i*.12+.3);o.connect(g).connect(ac.destination);o.start(ac.currentTime+i*.12);o.stop(ac.currentTime+i*.12+.32)})}catch(e){}}
 
@@ -1048,6 +1055,12 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-av],[data-
   if(t.dataset.lv)openPick('Bài học: '+u.t,vidsFor(new RegExp(u.re,'i'),L.a1,12,u.t.length+L.a1,false));
   else{const id=lk+'.'+uk;if(H[id])delete H[id];else H[id]=today();hSave();renderPath()}}});
 renderPath();
+window.__phrases=()=>{const o=new Set(['Chào bé! Đây là con mèo. Mình cùng đếm: một, hai, ba.','Chưa đúng, thử lại nhé','Hết giờ chơi rồi! Mình cất máy, đi chơi với bố mẹ nhé.','Tìm hai thẻ giống nhau','Con nhớ giỏi quá!','Giỏi quá!','Bấm phím màu nhé!','Hay quá! Cả nhà vỗ tay!','Bấm phím đang nhảy nhé','Kéo hình vào đúng bóng','Vẽ tranh nào!','Chạm vào hình nhé!','Tô chữ nào!']);
+ for(const [k,g] of Object.entries(GAMES)){o.add('Mình cùng chơi '+g.name.toLowerCase()+' nhé!');g.items.forEach(it=>{o.add(it.s);o.add(it.n);o.add('Đúng rồi! '+it.s);o.add('Đúng rồi! '+it.n);o.add(g.ask(it.n))})}
+ for(const g of Object.values(PC))o.add('Mình cùng chơi '+g.name.toLowerCase()+' nhé!');
+ ['đỏ','cam','vàng','xanh lá','xanh dương','tím','hồng','đen','trắng'].forEach(n=>o.add('Màu '+n));
+ TRL.forEach(([c,r])=>{o.add('Mình cùng tô '+r);o.add('Tô '+r)});
+ return [...o].filter(Boolean)};
 $('#gvids').innerHTML=Object.keys(GV).map(k=>`<button class="chip" type="button" data-gv="${k}">▶ ${esc((GAMES[k]||PC[k]).name)}</button>`).join('');
 
 function renderPhim(){$('#pNote').hidden=LOCAL;const all=phimAll(),cnt={};all.forEach(x=>{cnt[x[1]]=(cnt[x[1]]||0)+1;cnt[PVI.includes(x[1])?'vi':'en']=(cnt[PVI.includes(x[1])?'vi':'en']||0)+1;if(x[3].includes('k'))cnt.k=(cnt.k||0)+1;if(x[3].includes('a'))cnt.a=(cnt.a||0)+1});cnt['']=all.length;
