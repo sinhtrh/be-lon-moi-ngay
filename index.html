@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bé lớn mỗi ngày</title>
+<meta name="claude:search" content="Ứng dụng giúp bố mẹ cùng theo dõi và phát triển kỹ năng toàn diện cho bé 2–5 tuổi: vận động, ngôn ngữ, nhận thức, cảm xúc xã hội và tự lập. Mỗi ngày gợi ý hoạt động, có thư viện trò chơi, danh sách mốc phát triển từ 2 đến 5 tuổi để đánh dấu, dữ liệu dùng chung cho cả nhà cập nhật trực tiếp, và góc trò chơi tương tác cho bé (màu sắc, con vật, hình khối, đếm số, chữ số) cùng trò chơi trên máy tính thay giờ xem điện thoại: vẽ tranh, kéo thả ghép hình, lật thẻ trí nhớ, đàn màu có giới hạn thời gian màn hình. Giao diện vàng nắng với bông hoa kỹ năng sáu cánh, giống sổ theo dõi trẻ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday for parents, playful occasion inside the kids' corner
+   IDEA a child's growth notebook (sổ theo dõi bé) with a flower that grows as skills bloom
+   PICTURE a six-petal skill flower; each petal grows with the milestones reached in its domain
+   COLOUR white ground, sunny yellow band, six bright domain colours, leaf green for growth
+   TYPE Baloo 2 display + Be Vietnam Pro text, both with Vietnamese marks
+   LAYOUT laptop: flower left, today's six activities right; phone: title, flower, list */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14171c);--ink:light-dark(#1d1a14,#f3efe6);--mut:light-dark(#6a6458,#b3ad9f);--sun:light-dark(#ffd84d,#3a3110);--sunink:light-dark(#1d1a14,#ffe58a);--card:light-dark(#fff8e1,#1e2229);--line:light-dark(#ece3c8,#2e333c);--leaf:#2bb673;
+--tho:#ff7a45;--tinh:#f2a900;--ngon:#e8457c;--nhan:#3a86ff;--camxuc:#9b5de5;--tulap:#2bb673}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2","Be Vietnam Pro",sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(32px,5vw,46px);font-weight:800}
+h2{font-size:28px;font-weight:800;margin-bottom:12px}
+h3{font-size:20px;font-weight:600}
+button,input,select{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--nhan);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw)}
+header{background:var(--sun);color:var(--sunink)}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;padding-top:22px;padding-bottom:14px}
+.kid{font-size:17px}.kid b{font-family:"Baloo 2",sans-serif;font-size:24px}
+nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:0}
+nav a{flex:none;text-decoration:none;color:inherit;padding:10px 16px;border-radius:14px 14px 0 0;font-weight:600;min-height:44px}
+nav a.on{background:var(--bg);color:var(--ink)}
+.note{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:16px 0 0;font-size:15px}
+.note a{color:inherit;font-weight:600}
+main{padding:24px 0 56px}
+.view{display:none}.view.on{display:block}
+.home{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:start}
+.flowerbox{background:var(--card);border-radius:24px;padding:16px 18px 20px;position:sticky;top:12px}
+.flower{width:100%;aspect-ratio:1/1;display:block;max-height:420px}
+.legend{display:grid;gap:6px;margin-top:6px}
+.lg{display:grid;grid-template-columns:9.5em minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.bar{height:10px;border-radius:6px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;border-radius:6px}
+.lg span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--mut)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:10px}
+.mut{color:var(--mut);font-size:15px}
+.acts{display:grid;gap:10px}
+.act{border:1px solid var(--line);border-radius:18px;padding:12px 14px 12px 16px;border-left:8px solid var(--c);background:var(--bg)}
+.act.done{background:color-mix(in srgb,var(--c) 10%,var(--bg))}
+.arow{display:flex;gap:12px;align-items:center}
+.arow .t{flex:1}
+.dom{font-size:13px;font-weight:600;color:var(--c);filter:brightness(.85)}
+.t b{display:block;font-size:17px}
+.chk{width:44px;height:44px;border-radius:50%;border:2px solid var(--c);background:transparent;flex:none;display:grid;place-items:center}
+.done .chk{background:var(--c);color:#fff}
+.chk svg{width:22px;height:22px;opacity:.18}.done .chk svg{opacity:1}
+.more{border:0;background:transparent;color:var(--mut);padding:8px 4px;min-height:44px;font-size:15px;text-decoration:underline}
+.det{display:none;padding:4px 0 2px;font-size:15px}.open .det{display:block}
+.det ol{margin:6px 0;padding-left:22px}
+.tip{background:var(--card);border-radius:10px;padding:6px 10px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chip{border:2px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;min-height:44px;font-weight:600;font-size:15px}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+input[type=search],input[type=text],input[type=date],select{border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 12px;min-height:44px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px}
+.band{border-radius:20px;padding:18px;margin-bottom:18px;border:1px solid var(--line)}
+.band.cur{border:3px solid var(--leaf)}
+.ms{display:flex;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.ms:first-of-type{border-top:0}
+.ms label{flex:1;cursor:pointer}
+.ms input{width:26px;height:26px;accent-color:var(--leaf);flex:none}
+.tag{font-size:12px;font-weight:600;color:#fff;background:var(--c);border-radius:8px;padding:2px 8px;white-space:nowrap}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.gtile{border:0;border-radius:24px;padding:18px;text-align:left;color:#1d1a14;min-height:180px;display:flex;flex-direction:column;justify-content:space-between}
+.gtile svg{width:96px;height:96px}
+.gtile b{font-family:"Baloo 2",sans-serif;font-size:26px;line-height:1}
+.limitbox{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:18px 0}
+.meter{flex:1 1 240px}
+.form{display:grid;gap:14px;max-width:520px}
+.form label{display:grid;gap:4px;font-weight:600}
+.btn{border:0;border-radius:14px;padding:12px 18px;min-height:44px;font-weight:600;background:var(--ink);color:var(--bg)}
+.btn.ghost{background:transparent;border:2px solid var(--line);color:var(--ink)}
+/* kids' overlay */
+#play{position:fixed;inset:0;z-index:20;background:#fff4c2;color:#1d1a14;display:none;flex-direction:column}
+#play.on{display:flex}
+.pbar{display:flex;align-items:center;gap:10px;padding:10px max(12px,env(safe-area-inset-left,0px)) 10px 12px}
+.hold{position:relative;overflow:hidden;border:0;border-radius:14px;background:#1d1a14;color:#fff;padding:10px 14px;min-height:44px;font-weight:600;font-size:14px}
+.hold i{position:absolute;inset:0;background:#ff5a5f;transform:scaleX(0);transform-origin:left;z-index:0}
+.hold span{position:relative}
+.hold.go i{transform:scaleX(1);transition:transform 1.5s linear}
+.mode{display:flex;background:#fff;border-radius:14px;padding:3px}
+.mode button{border:0;background:transparent;border-radius:11px;padding:8px 12px;min-height:40px;font-weight:600}
+.mode button.on{background:#ffd84d}
+.clock{margin-left:auto;font:800 22px "Baloo 2",sans-serif;font-variant-numeric:tabular-nums}
+.prompt{text-align:center;font:800 clamp(30px,7vw,52px)/1.05 "Baloo 2",sans-serif;padding:4px 16px;min-height:1.2em;display:flex;justify-content:center;align-items:center;gap:12px}
+.spk{border:0;background:#fff;border-radius:50%;width:52px;height:52px;flex:none}
+.board{flex:1;display:grid;gap:clamp(10px,3vw,24px);padding:clamp(12px,3vw,32px);align-content:center;justify-content:center}
+.item{border:0;background:#fff;border-radius:28px;display:grid;place-items:center;padding:8px;box-shadow:0 6px 0 #e8d690;width:100%;aspect-ratio:1/1}
+.item svg{width:88%;height:88%}
+.item.ok{animation:pop .6s}
+.item.no{animation:shake .4s}
+@keyframes pop{40%{transform:scale(1.15) rotate(-4deg)}}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.rest{position:absolute;inset:0;background:#2bb673;color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:16px}
+.rest.on{display:flex}
+.rest h2{font-size:clamp(34px,7vw,56px)}
+.gtip{font-size:14px;line-height:1.4;opacity:.85}
+.gtile{gap:6px}
+.board.custom{display:flex;flex-direction:column;align-items:stretch;justify-content:center;min-height:0}
+.paint{display:flex;flex-direction:column;gap:10px;flex:1;min-height:0}
+.pal{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sw{width:44px;height:44px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #e8d690}
+.sw.on{box-shadow:0 0 0 4px #1d1a14}
+.tb{border:0;border-radius:14px;background:#fff;padding:10px 14px;min-height:44px;font-weight:600;box-shadow:0 3px 0 #e8d690}
+.cv{position:relative;flex:1;min-height:240px;border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 6px 0 #e8d690}
+.cv canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.cv svg{position:absolute;inset:6%;width:88%;height:88%;pointer-events:none}
+.drag{display:flex;flex-direction:column;gap:clamp(16px,4vh,40px);align-items:center}
+.drag .row{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(10px,2vw,24px)}
+.slot,.piece{width:clamp(90px,16vw,170px);aspect-ratio:1/1;border-radius:24px;display:grid;place-items:center}
+.slot{background:#fff;border:3px dashed #e0c860}
+.slot.ok{border-style:solid;border-color:#2bb673}
+.piece{background:#fff;box-shadow:0 6px 0 #e8d690;touch-action:none;cursor:grab;position:relative;z-index:1}
+.piece.lift{z-index:5;cursor:grabbing;box-shadow:0 14px 20px rgba(0,0,0,.15)}
+.slot svg,.piece svg{width:85%;height:85%;pointer-events:none}
+.sil{filter:brightness(0);opacity:.22}
+.mem{display:grid;gap:clamp(8px,2vw,18px);width:min(100%,calc((100vh - 200px) * 1.1),760px);margin:0 auto}
+.card{aspect-ratio:1/1;border:0;border-radius:20px;background:#ffd84d repeating-linear-gradient(45deg,transparent 0 10px,rgba(255,255,255,.35) 10px 20px);box-shadow:0 6px 0 #e0b800;display:grid;place-items:center;padding:0}
+.card.up{background:#fff;box-shadow:0 6px 0 #e8d690}
+.card.got{outline:4px solid #2bb673}
+.card svg{width:80%;height:80%}
+.piano{display:flex;flex-direction:column;gap:16px;flex:1;justify-content:center}
+.keys{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(4px,1vw,12px);height:min(52vh,420px)}
+.key{border:0;border-radius:0 0 22px 22px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding-bottom:14px;box-shadow:0 8px 0 rgba(0,0,0,.18);touch-action:none}
+.key b{font:800 clamp(16px,3vw,28px) "Baloo 2",sans-serif;text-shadow:0 1px 2px rgba(0,0,0,.3)}
+.key small{font-size:13px;opacity:.9}
+.key.hitk{animation:press .25s}
+.key.next{animation:bob 1s infinite;outline:5px solid #1d1a14}
+@keyframes press{50%{transform:translateY(8px)}}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.vg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:12px}
+.vt{border:0;background:var(--card);border-radius:18px;padding:0 0 10px;text-align:left;overflow:hidden;display:flex;flex-direction:column;gap:8px;color:inherit;box-shadow:0 4px 0 var(--line)}
+.vt img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.vt span{padding:0 12px;font-weight:600;font-size:15px;line-height:1.3}
+.vtag{padding:0 12px;font-size:12px;font-weight:600;color:var(--c,var(--mut));filter:brightness(.85)}
+.vtip{padding:0 12px;font-size:13px;color:var(--mut);line-height:1.35}
+.vsec{grid-column:1/-1;margin:14px 0 0;font:600 18px 'Baloo 2',sans-serif}
+.plan{border-collapse:collapse;width:100%;font-size:15px}.plan td,.plan th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}.plan .num{text-align:right;font-variant-numeric:tabular-nums}.plan tr.cur td{background:color-mix(in srgb,var(--leaf) 14%,transparent);font-weight:600}
+.vph{display:grid;place-items:center;aspect-ratio:16/9;background:#1d1a14;color:#ffd84d;font-size:40px;padding:0!important}
+.vlist{list-style:none;padding:0;margin:14px 0;display:grid;gap:6px;max-width:640px}
+.vlist li{display:flex;gap:8px;align-items:center;border-top:1px solid var(--line);padding-top:6px}
+.vlist li span{flex:1;overflow-wrap:anywhere}
+.pin{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.45);display:grid;place-items:center;padding:16px}
+.pin[hidden]{display:none}
+.pinbox{background:var(--bg);border-radius:20px;padding:22px;display:grid;gap:14px;width:min(360px,100%)}
+.pinbox input{font-size:28px;letter-spacing:.4em;text-align:center;border:2px solid var(--line);border-radius:12px;padding:8px;background:var(--bg)}
+.vwrap{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px}
+.vbox{position:relative;flex:1;min-height:0;border-radius:18px;overflow:hidden;background:#000}
+.vshield{position:absolute;inset:0;z-index:2;cursor:pointer}
+.vctl{display:flex;align-items:center;gap:10px;background:#1d1a14;color:#fff;border-radius:16px;padding:8px 12px}
+.vb{border:0;background:transparent;color:#fff;width:48px;height:48px;border-radius:12px;display:grid;place-items:center;flex:none}
+.vb:hover{background:rgba(255,255,255,.12)}
+.vseek{flex:1;height:44px;display:flex;align-items:center;cursor:pointer;touch-action:none}
+.vtrack{flex:1;height:12px;border-radius:6px;background:rgba(255,255,255,.25);overflow:hidden;pointer-events:none}.vtrack i{display:block;height:100%;width:0;background:#ffd84d}
+.vtime{font-variant-numeric:tabular-nums;font-size:14px;white-space:nowrap}
+#play.vmode .prompt{font-size:clamp(20px,3vw,28px);padding:0 16px;min-height:0}
+#play.vmode .prompt .spk{display:none}
+#play.vmode .board{padding:6px max(8px,1.5vw) 12px}
+#play:fullscreen{width:100vw;height:100vh}
+.vbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#play.vmode .board{display:flex;flex-direction:column}
+#play.vmode:not(.vplay) .board{justify-content:center}
+#play.vmode:not(.vplay) .vwrap{flex:none;width:min(100%,960px,calc((100vh - 240px)*16/9));margin:0 auto}
+#play.vmode:not(.vplay) .vbox{flex:none;aspect-ratio:16/9}
+#play.vplay{background:#000}
+#play.vplay .pbar{position:absolute;top:0;left:0;right:0;z-index:6;background:linear-gradient(rgba(0,0,0,.6),transparent);color:#fff;opacity:.45;transition:opacity .3s}
+#play.vplay .pbar:hover,#play.vplay.vpaused .pbar{opacity:1}
+#play.vplay .prompt{display:none}
+#play.vplay .board{padding:0}
+#play.vplay .vwrap{gap:0;position:relative}
+#play.vplay .vbox{border-radius:0}
+#play.vplay .vctl{position:absolute;left:12px;right:12px;bottom:12px;z-index:5;background:rgba(29,26,20,.7);opacity:.35;transition:opacity .3s}
+#play.vplay .vctl:hover,#play.vplay.vpaused .vctl{opacity:1}
+.vpause{position:absolute;inset:0;z-index:3;border:0;background:#fff4c2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font:800 28px "Baloo 2",sans-serif;color:#1d1a14}
+.vpause[hidden]{display:none}
+.vmore{grid-column:1/-1;justify-self:center;margin-top:6px}
+.vpickbox{width:min(94vw,1000px);max-height:88vh;overflow:auto;text-align:left}
+.vpickbox .vg{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+.msv{border:0;background:#fff4c2;border-radius:10px;padding:4px 10px;font-weight:700;font-size:13px;margin-left:6px;white-space:nowrap}
+.gvids{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.vcats{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.vcats button{border:2px solid #1d1a14;background:#fff;border-radius:999px;padding:8px 14px;min-height:44px;font-weight:700;font-size:15px}
+.vcats button.on{background:#ffd84d}
+.vcats small{font-weight:600;opacity:.65;margin-left:4px}
+.vend{width:min(100%,900px);margin:0 auto;overflow:auto}
+.vend .vt{background:#fff;color:#1d1a14}
+.vend h3{margin:4px 0 10px;font:800 26px "Baloo 2",sans-serif;text-align:center}
+.vend .vt.next{outline:5px solid #ffd84d}
+@media(prefers-reduced-motion:reduce){.key.hitk,.key.next{animation:none}}
+.age{font-size:12px;font-weight:600;border:1px solid var(--line);border-radius:8px;padding:1px 7px;color:var(--mut);white-space:nowrap}
+.who{font-size:13px;color:var(--mut)}
+.feed{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.feed li{display:flex;gap:10px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.feed li:first-child{border-top:0}
+.feed time{margin-left:auto;white-space:nowrap;color:var(--mut);font-size:13px}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;background:var(--c);align-self:center}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+@media(prefers-reduced-motion:reduce){.item.ok,.item.no{animation:none}.hold.go i{transition:none}}
+@media(max-width:860px){.home{grid-template-columns:minmax(0,1fr)}.flowerbox{position:static}.flower{max-height:300px}}
+@media(max-width:600px){.lg{grid-template-columns:8em minmax(0,1fr) auto}.pbar{flex-wrap:wrap}.clock{font-size:18px}}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#ffd84d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Bé lớn">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<style>@media all and (display-mode:standalone){header{padding-top:env(safe-area-inset-top)}body{padding-bottom:env(safe-area-inset-bottom)}}</style>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="top">
+   <div><h1>Bé lớn mỗi ngày</h1><div class="kid" id="kid"></div></div>
+   <div class="mut" id="today" style="color:inherit"></div>
+  </div>
+  <nav id="nav">
+   <a href="#hom-nay">Hôm nay</a><a href="#hoat-dong">Hoạt động</a><a href="#moc-phat-trien">Mốc phát triển</a><a href="#be-choi">Bé chơi</a><a href="#hoc-truc-tuyen">Học trực tuyến</a><a href="#phim-hoat-hinh">Phim hoạt hình</a><a href="#ho-so">Hồ sơ</a>
+  </nav>
+ </div>
+</header>
+<main class="wrap">
+ <div id="demo" class="note" hidden>Đang xem với ngày sinh ví dụ (15/06/2024). <a href="#ho-so">Nhập tên và ngày sinh của bé</a> để gợi ý đúng tuổi.</div>
+
+ <section class="view" id="v-hom-nay">
+  <div class="home">
+   <div class="flowerbox">
+    <h3>Bông hoa kỹ năng</h3>
+    <div class="mut">Mỗi cánh lớn dần khi bé đạt thêm mốc phát triển</div>
+    <svg class="flower" id="flower" viewBox="0 0 300 300" role="img" aria-label="Bông hoa kỹ năng"></svg>
+    <div class="legend" id="legend"></div>
+   </div>
+   <div>
+    <div class="head"><h2>6 hoạt động hôm nay</h2><span class="mut" id="week"></span></div>
+    <p class="mut" style="margin:0 0 12px">Mỗi lĩnh vực một trò chơi ngắn, không cần màn hình. Làm xong thì đánh dấu.</p>
+    <div class="acts" id="todayActs"></div>
+    <button class="btn ghost" id="shuffle" style="margin-top:12px">Đổi bộ gợi ý khác</button>
+    <div class="band" style="margin-top:24px"><div class="head"><h3>Cả nhà vừa cập nhật</h3><span class="mut" id="sync"></span></div><ul class="feed" id="feed"></ul></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="view" id="v-hoat-dong">
+  <h2>Thư viện hoạt động 2–5 tuổi</h2>
+  <div class="tools"><input type="search" id="q" placeholder="Tìm: bóng, hát, ăn…" aria-label="Tìm hoạt động"><div id="chips" style="display:flex;flex-wrap:wrap;gap:8px"></div></div><div class="tools" id="ages"></div>
+  <div class="grid" id="lib"></div>
+  <p class="mut" id="libEmpty" hidden>Không có hoạt động khớp. Thử từ khác.</p>
+ </section>
+
+ <section class="view" id="v-moc-phat-trien">
+  <div class="head"><h2>Mốc phát triển</h2><span class="mut" id="msSum"></span></div>
+  <p class="note" style="margin:0 0 18px">Theo danh sách mốc của CDC (Mỹ, bản 2022): đa số trẻ (75%) làm được ở độ tuổi đó. Mỗi bé phát triển một nhịp riêng. Nếu bé chưa đạt nhiều mốc của độ tuổi, hoặc <b>mất đi kỹ năng đã từng có</b>, hãy trao đổi với bác sĩ nhi.</p>
+  <div class="jump" id="jump"></div><div id="msList"></div>
+ </section>
+
+ <section class="view" id="v-be-choi">
+  <h2>Góc bé chơi</h2>
+  <p style="margin:0">Trò chơi chạm và nghe cho bé, tốt nhất là bố mẹ ngồi chơi cùng và nói chuyện với bé. WHO khuyên trẻ 2–4 tuổi xem màn hình không quá 1 giờ mỗi ngày, càng ít càng tốt.</p>
+  <div class="limitbox">
+   <label for="limit"><b>Mỗi lượt chơi</b></label>
+   <select id="limit"><option value="5">5 phút</option><option value="10">10 phút</option><option value="15">15 phút</option></select>
+   <div class="meter"><div class="mut" id="scrText"></div><div class="bar"><i id="scrBar" style="background:var(--leaf)"></i></div></div>
+  </div>
+  <h3 style="margin:8px 0 10px">Chạm và nghe</h3>
+  <div class="games" id="games"></div>
+  <h3 style="margin:28px 0 6px">Chơi trên máy tính, thay giờ xem điện thoại</h3>
+  <p style="margin:0 0 12px;max-width:760px">Trên máy tính, bé tập dùng chuột và bàn phím, vẽ, ghép hình, chơi nhạc, thay vì lướt video. Nên để màn hình lớn cách mắt bé khoảng một cánh tay, bố mẹ ngồi cạnh, và vẫn tính chung vào giới hạn giờ ở trên.</p>
+  <div class="games" id="games2"></div>
+  <h3 style="margin-top:18px">Video minh họa cho từng trò</h3>
+  <p class="mut" style="margin:0">Xem cùng bé trước hoặc sau khi chơi để bé hiểu chủ đề hơn. Có video hướng dẫn bố mẹ cách chơi cùng con.</p>
+  <div class="gvids" id="gvids"></div>
+  <p class="mut">Muốn thoát khi đang chơi: giữ nút “Giữ để thoát” 1,5 giây (để bé không lỡ tay bấm ra).</p>
+ </section>
+
+ <section class="view" id="v-hoc-truc-tuyen">
+  <div class="head"><h2>Học trực tuyến</h2><button class="btn ghost" id="vLock" type="button">Quản lý video (bố mẹ)</button></div>
+  <p style="margin:0 0 12px;max-width:760px">Hơn 5.700 video bài hát và bài học từ 11 kênh thiếu nhi chính thức (VTV7 Kids, CoComelon, Pinkfong, Moonbug, Little Angel, BabyBus, Super Simple Songs, Hogi, Numberblocks, Sesame Street), xếp theo chủ đề tháng và kỹ năng trọng tâm của quý, lọc theo tuổi bé. Sang tháng mới, danh sách tự đổi. Video nào bị xoá hay không phát được, app tự thay bằng video dự phòng và ghi lại cho bố mẹ xem. Bé chỉ xem được video trong danh sách: không có ô tìm kiếm, không có gợi ý từ kênh khác. Thời gian xem tính chung với giới hạn mỗi lượt và tổng phút trong ngày ở mục Bé chơi.</p>
+  <p style="margin:0 0 12px"><b id="vNow"></b></p>
+  <p class="note" id="vNote" style="margin:0 0 12px" hidden>Trang online này không được phép nhúng YouTube nên không phát video được. Để xem video, mở app trên máy tính bằng file <b>Mo app.bat</b> trong thư mục <b>D:\Data\be-lon-moi-ngay</b>.</p>
+  <div class="vcats" id="vCats" role="tablist" aria-label="Chủ đề video"></div>
+  <div class="vg" id="vGrid"></div>
+  <div class="band" id="vAdmin" hidden style="margin-top:14px">
+   <form id="vForm" class="form" style="max-width:640px"><label>Link YouTube<input type="text" id="vUrl" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label><label>Tên hiển thị cho bé (không bắt buộc)<input type="text" id="vTitle" maxlength="80"></label><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><label style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" id="vOk"> Tôi đã xem hết video này và đồng ý cho con xem (bắt buộc nếu kênh không nằm trong danh sách đã duyệt)</label></div><p class="mut" style="margin:0">Kênh đã duyệt: VTV7 Kids, CoComelon Tiếng Việt, Moonbug Kids Tiếng Việt, Pinkfong Tiếng Việt. Link từ kênh khác sẽ bị chặn trừ khi bố mẹ đánh dấu ô trên.</p><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn" type="submit">Thêm video</button><span class="mut" id="vMsg"></span></div></form>
+   <h3 style="margin-top:18px">Kế hoạch video cả năm</h3>
+   <p class="mut" style="margin:0 0 8px">Mỗi tháng một chủ đề theo chương trình mầm non, mỗi quý một nhóm kỹ năng trọng tâm. Số video tính theo tuổi hiện tại của bé.</p>
+   <label class="mut">Xem thử tháng <select id="vMonth"><option value="0">Tháng hiện tại</option></select></label>
+   <div class="scroll"><table class="plan"><thead><tr><th>Tháng</th><th>Trọng tâm quý</th><th>Chủ đề tháng</th><th class="num">Video</th><th></th></tr></thead><tbody id="vPlan"></tbody></table></div>
+   <h3 style="margin-top:18px">Video bố mẹ thêm</h3>
+   <ul class="vlist" id="vList"></ul>
+   <h3 style="margin-top:18px">Chủ đề theo giáo trình</h3>
+   <p class="mut" style="margin:0">Bỏ chọn để ẩn chủ đề khỏi danh sách của bé.</p>
+   <ul class="vlist" id="vCur"></ul>
+   <h3 style="margin-top:18px">Video đã tự thay</h3>
+   <ul class="vlist" id="vSwaps"></ul>
+   <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn ghost" id="vReset" type="button">Kiểm tra lại mọi video</button>
+   <button class="btn ghost" id="vPinNew" type="button">Đổi mã PIN</button></div>
+  </div>
+  <div class="pin" id="pinDlg" hidden><form id="pinForm" class="pinbox"><h3 id="pinMsg"></h3><input type="password" id="pinIn" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="Mã PIN"><div style="display:flex;gap:10px"><button class="btn" type="submit">Xong</button><button class="btn ghost" type="button" id="pinCancel">Huỷ</button></div></form></div>
+ </section>
+
+ <section class="view" id="v-phim-hoat-hinh">
+  <div class="head"><h2>Phim hoạt hình</h2></div>
+  <p style="margin:0 0 12px;max-width:760px">Phim hoạt hình giáo dục từ kênh chính thức của từng phim. Lồng tiếng Việt: Tayo, Pororo, Robocar POLI, Heo Peppa. Tiếng Anh: Peppa Pig, Bluey, Daniel Tiger, Hey Duggee, Sarah and Duck, Pocoyo, Puffin Rock, Octonauts, Blippi. Mỗi video là một tập riêng 2,5 đến 25 phút, không có bản tổng hợp dài. Thời gian xem tính chung với giới hạn ở mục Bé chơi.</p>
+  <p class="note" id="pNote" style="margin:0 0 12px" hidden>Trang online này không phát được video. Mở app bằng file <b>Mo app.bat</b> trong thư mục <b>D:\Data\be-lon-moi-ngay</b>.</p>
+  <div class="vcats" id="pCats" role="tablist" aria-label="Chọn phim"></div>
+  <div class="vg" id="pGrid"></div>
+ </section>
+ <section class="view" id="v-ho-so">
+  <h2>Hồ sơ của bé</h2>
+  <form class="form" id="pf">
+   <label>Tên gọi ở nhà<input type="text" id="pname" maxlength="40" placeholder="Ví dụ: Bin"></label>
+   <label>Ngày sinh<input type="date" id="pbirth" min="2019-01-01"></label>
+   <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="submit">Lưu hồ sơ</button><span class="mut" id="saved" style="align-self:center"></span></div>
+  </form>
+  <h3 style="margin-top:32px">Bố mẹ cùng cập nhật</h3>
+  <p class="mut" id="store">Đang kết nối nơi lưu…</p>
+  <ol style="max-width:640px;padding-left:22px"><li>Bấm nút <b>Share</b> (Chia sẻ) ở góc trên của trang này.</li><li>Mời bố hoặc mẹ bằng email, chọn quyền <b>Contributor</b> hoặc <b>Editor</b> để người đó được đánh dấu. Quyền Viewer chỉ xem được.</li><li>Người được mời mở link và đăng nhập Claude. Mọi đánh dấu của hai người hiện ngay trên máy của nhau, kèm tên người đánh dấu.</li></ol>
+  <p class="mut" id="people"></p>
+  <button class="btn ghost" id="reset" type="button">Xoá mọi đánh dấu</button>
+  <span class="mut" id="resetAsk" hidden> Bấm lần nữa để xoá hẳn.</span>
+ </section>
+</main>
+
+<div class="pin" id="vPick" hidden><div class="pinbox vpickbox"><div class="head"><h3 id="vPickT"></h3><button class="btn ghost" type="button" id="vPickX">Đóng</button></div><p class="mut" id="vPickN" style="margin:0 0 10px"></p><div class="vg" id="vPickG"></div></div></div>
+<div id="play" role="dialog" aria-label="Góc bé chơi">
+ <div class="pbar">
+  <button class="hold" id="exit"><i></i><span>Giữ để thoát</span></button>
+  <div class="mode"><button id="mExp" class="on">Khám phá</button><button id="mQuiz">Đố bé</button></div>
+  <div class="clock" id="clock">10:00</div>
+ </div>
+ <div class="prompt"><span id="ptext"></span><button class="spk" id="spk" aria-label="Nghe lại"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#1d1a14"/><path d="M16 8a5 5 0 0 1 0 8M18.5 5.5a8.5 8.5 0 0 1 0 13" stroke="#1d1a14" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button></div>
+ <div class="board" id="board"></div>
+ <div class="rest" id="rest">
+  <svg viewBox="0 0 120 120" width="140" height="140"><circle cx="60" cy="60" r="34" fill="#ffd84d"/><g stroke="#ffd84d" stroke-width="7" stroke-linecap="round"><path d="M60 8v12M60 100v12M8 60h12M100 60h12M23 23l9 9M88 88l9 9M23 97l9-9M88 32l9-9"/></g><circle cx="49" cy="55" r="4" fill="#1d1a14"/><circle cx="71" cy="55" r="4" fill="#1d1a14"/><path d="M47 68q13 12 26 0" stroke="#1d1a14" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+  <h2>Hết giờ chơi rồi!</h2>
+  <p style="font-size:20px;margin:0">Mình cất máy, đi chơi với bố mẹ nhé.</p>
+  <button class="hold" id="exit2" style="background:#fff;color:#1d1a14"><i></i><span>Bố mẹ giữ để đóng</span></button>
+ </div>
+</div>
+
+<script src="videos.js"></script>
+<script>
+{
+const DOM={tho:'Vận động thô',tinh:'Vận động tinh',ngon:'Ngôn ngữ',nhan:'Nhận thức',camxuc:'Cảm xúc – xã hội',tulap:'Tự lập'};
+const DK=Object.keys(DOM);
+const A=[
+['t1','tho','Đá bóng vào khung thành',10,'Bóng nhẹ, 2 chiếc ghế',['Đặt hai ghế cách nhau 1 m làm khung thành.','Cho bé đứng gần, đá bóng vào giữa.','Lùi xa dần khi bé đá trúng.'],'Đổi vai: bé làm thủ môn để tập dừng bóng bằng tay.'],
+['t2','tho','Nhảy chụm chân qua suối',5,'Băng dính hoặc dây',['Dán hai vạch song song làm “con suối”.','Làm mẫu: chụm hai chân, nhún gối, bật qua.','Nắm tay bé lúc đầu, rồi để bé tự nhảy.'],'Đếm “một, hai, ba, nhảy!” để bé chờ hiệu lệnh.'],
+['t3','tho','Đi trên đường băng dính',5,'Băng dính màu',['Dán một đường thẳng dài 2–3 m trên sàn.','Bé dang tay như máy bay, đi theo đường.','Thêm khúc cong khi bé đi vững.'],'Đi chậm thì khó hơn đi nhanh: thử thách “đi như rùa”.'],
+['t4','tho','Bắt chước con vật',10,'Không cần',['Bố mẹ gọi tên con vật và làm mẫu.','Nhảy như ếch, bò như gấu, lạch bạch như vịt.','Để bé tự chọn con vật tiếp theo.'],'Kết hợp tập nói: bé kêu tiếng con vật khi di chuyển.'],
+['t5','tho','Leo cầu thang có vịn',5,'Cầu thang hoặc bậc thấp',['Bé vịn tay vịn hoặc tay bố mẹ.','Tập lên từng bậc, rồi xuống từng bậc.','Người lớn luôn đứng phía dưới bé.'],'Đếm bậc thang cùng bé để học đếm.'],
+['t6','tho','Ném túi đậu vào rổ',10,'Túi vải nhỏ hoặc bóng giấy vo, rổ',['Đặt rổ cách bé khoảng 1 m.','Ném bằng tay qua vai, rồi thử ném lăn dưới tay.','Mỗi lần trúng, cùng vỗ tay.'],'Tự vo bóng giấy cùng bé cũng là tập tay khéo.'],
+['f1','tinh','Mở lọ tìm quà',10,'Vài lọ nhựa nắp vặn, đồ chơi nhỏ an toàn',['Giấu đồ chơi trong lọ, vặn nắp hờ.','Cho bé vặn mở để tìm “quà”.','Vặn chặt hơn dần khi bé làm được.'],'Chọn đồ vật to hơn 4 cm để tránh hóc.'],
+['f2','tinh','Xâu hạt to',10,'Dây giày, hạt gỗ to hoặc ống hút cắt khúc',['Thắt nút cuối dây.','Làm mẫu xâu một hạt, nói tên màu.','Bé xâu thành vòng tặng bố mẹ.'],'Luôn ngồi cạnh bé khi chơi hạt nhỏ.'],
+['f3','tinh','Vẽ bằng bút sáp to',10,'Bút sáp to, giấy khổ lớn dán xuống bàn',['Cho bé vẽ tự do trước.','Vẽ mẫu đường thẳng, đường tròn, để bé bắt chước.','Hỏi bé đang vẽ gì và viết lời bé nói lên tranh.'],'Khen sự cố gắng, không cần vẽ “giống”.'],
+['f4','tinh','Nặn đất nặn',15,'Đất nặn an toàn hoặc bột mì trộn nước',['Lăn viên tròn, lăn thành con giun dài.','Ấn dẹt, dùng nắp chai cắt hình.','Đếm số viên nặn được.'],'Bột tự làm: 2 bát bột, 1 bát muối, nước vừa đủ.'],
+['f5','tinh','Bóc dán sticker',10,'Giấy dán, tờ giấy có chấm màu',['Vẽ sẵn vài chấm tròn màu.','Bé bóc sticker và dán vào chấm cùng màu.','Bóc sẵn một góc nếu bé còn khó.'],'Tập cả màu sắc và ngón cái, ngón trỏ.'],
+['f6','tinh','Gắp bông vào khay',10,'Kẹp gắp to, bông gòn, khay đá',['Làm mẫu bóp kẹp để gắp bông.','Bé gắp mỗi ô một miếng.','Đổi bằng ngón tay nhặt hạt đậu to.'],'Ngồi cùng bé, cất đậu ngay sau khi chơi.'],
+['n1','ngon','Đọc sách “Con gì đây?”',10,'Sách tranh bìa cứng',['Chỉ vào tranh, hỏi “Con gì đây?”.','Chờ 5 giây cho bé trả lời.','Nhắc lại và thêm một ý: “Con mèo, mèo đang ngủ”.'],'Để bé tự lật trang và chọn sách.'],
+['n2','ngon','Nói dài thêm một chút',5,'Trong sinh hoạt hằng ngày',['Bé nói một từ, ví dụ “xe”.','Bố mẹ nói lại thành câu: “Xe ô tô màu đỏ”.','Không bắt bé nhắc lại, chỉ cần bé nghe.'],'Cách này giúp bé chuyển từ từ đơn sang câu 2–3 từ.'],
+['n3','ngon','Đồng dao có động tác',10,'Không cần',['Hát “Một con vịt”, “Nu na nu nống”.','Làm động tác tay theo lời.','Dừng trước từ cuối để bé hát nốt.'],'Hát cùng một bài nhiều lần giúp bé nhớ từ.'],
+['n4','ngon','Tham quan nhà mình',10,'Đồ vật trong nhà',['Bế hoặc dắt bé đi từng phòng.','Chạm và gọi tên: cửa, đèn, cốc, gối.','Hỏi lại: “Đèn đâu nhỉ?” để bé chỉ.'],'Thêm động từ: “bật đèn”, “mở cửa”.'],
+['n5','ngon','Kể lại một ngày',10,'Trước khi ngủ',['Hỏi bé hôm nay ăn gì, chơi với ai.','Gợi ý bằng câu chọn: “Con ăn cháo hay cơm?”.','Kể lại ngày của bố mẹ thật ngắn.'],'Câu hỏi “ai, cái gì, ở đâu” giúp bé tập hội thoại.'],
+['n6','ngon','Gọi điện cho bà',10,'Điện thoại đồ chơi hoặc cái thìa',['Giả vờ gọi: “A lô, bà ơi!”.','Đưa máy cho bé, hỏi bé đáp qua lại.','Đổi người được gọi: bố, cô giáo, bạn gấu.'],'Đây là luyện hội thoại hai chiều, không cần màn hình thật.'],
+['c1','nhan','Phân loại theo màu',10,'Đồ chơi nhiều màu, vài cái bát',['Đặt mỗi bát một đồ vật mẫu: đỏ, vàng, xanh.','Bé bỏ đồ cùng màu vào bát.','Gọi tên màu mỗi lần bé bỏ vào.'],'Bắt đầu với 2 màu, thêm dần.'],
+['c2','nhan','Cốc nào có quà?',5,'2–3 cốc nhựa, một đồ chơi nhỏ',['Cho bé thấy đồ chơi dưới một cốc.','Đổi chỗ cốc thật chậm.','Bé đoán và lật cốc.'],'Rèn trí nhớ và sự chú ý.'],
+['c3','nhan','Ghép hình 2–4 mảnh',10,'Tranh ghép to hoặc ảnh cắt đôi',['Cắt đôi một tấm ảnh con vật.','Bé ghép lại cho đúng.','Tăng lên 3–4 mảnh.'],'Hộp thả hình khối cũng là trò hay cùng nhóm này.'],
+['c4','nhan','Đếm cùng bé',5,'Quả, bậc thang, ngón tay',['Đếm chậm đến 3, chạm vào từng vật.','Hỏi “Có mấy quả?” rồi cùng đếm.','Tăng lên 5 khi bé quen.'],'Chạm từng vật khi đếm quan trọng hơn thuộc lòng số.'],
+['c5','nhan','Chơi giả vờ nấu ăn',15,'Nồi, thìa, khối gỗ làm “thức ăn”',['Giả vờ nấu canh, xào rau.','Mời búp bê, gấu bông ăn.','Hỏi bé: “Canh nóng không? Thổi phù phù!”.'],'Chơi giả vờ là nền tảng của tư duy và ngôn ngữ.'],
+['c6','nhan','To và nhỏ',10,'Cốc lồng nhau hoặc khối gỗ',['Xếp cốc lồng vào nhau từ to đến nhỏ.','Xếp tháp 4–6 khối rồi đẩy đổ.','Nói “to hơn, nhỏ hơn, cao hơn”.'],'Để bé tự sửa khi xếp sai, chỉ gợi ý nếu bé cần.'],
+['e1','camxuc','Gương mặt cảm xúc',5,'Gương hoặc tranh mặt người',['Làm mặt vui, buồn, giận, sợ trước gương.','Gọi tên cảm xúc: “Mẹ đang buồn”.','Bé bắt chước và đoán.'],'Khi bé khóc, gọi tên cảm xúc giúp bé bình tĩnh nhanh hơn.'],
+['e2','camxuc','Đến lượt ai?',10,'Quả bóng',['Ngồi đối diện, lăn bóng qua lại.','Nói “Đến lượt con”, “Đến lượt mẹ”.','Thêm người thứ ba để bé chờ lâu hơn.'],'Chờ lượt là kỹ năng nền cho chơi với bạn.'],
+['e3','camxuc','Chơi cạnh bạn',20,'Sân chơi, bạn cùng tuổi',['Cho bé chơi gần trẻ khác.','Gợi ý chào bạn, đưa đồ chơi.','Không ép bé chia sẻ, chỉ làm mẫu.'],'Tuổi này trẻ thường chơi cạnh nhau trước khi chơi cùng nhau.'],
+['e4','camxuc','Ngửi hoa, thổi nến',5,'Gấu bông',['Hít vào bằng mũi như ngửi hoa.','Thở ra bằng miệng như thổi nến.','Làm 3 lần, ôm gấu bông.'],'Tập khi bé đang vui để lúc giận bé biết dùng.'],
+['e5','camxuc','Bé giúp bố mẹ',10,'Việc nhà nhỏ',['Nhờ bé mang tất bỏ vào giỏ, lau bàn.','Nói “Cảm ơn con đã giúp”.','Giao một việc quen thuộc mỗi ngày.'],'Bé thấy mình có ích, tự tin hơn.'],
+['e6','camxuc','Lời chào tạm biệt',5,'Khi bố mẹ đi làm',['Chào bé ngắn gọn, ôm hôn.','Nói khi nào quay lại: “Sau giờ ngủ trưa”.','Không lén đi.'],'Nghi thức giống nhau mỗi ngày giúp bé yên tâm.'],
+['s1','tulap','Tự xúc ăn',15,'Thìa, dĩa nhỏ, bát có đế',['Cho bé tự cầm thìa trong bữa ăn.','Chấp nhận bé làm rơi vãi.','Tập dùng dĩa xiên miếng mềm.'],'Trải khăn dưới ghế để bố mẹ đỡ lo dọn.'],
+['s2','tulap','Tự cởi đồ',10,'Quần chun rộng, tất',['Kéo tất ra nửa chừng, để bé kéo nốt.','Bé tự kéo quần chun xuống.','Khen từng bước bé làm được.'],'Cởi dễ hơn mặc, nên tập cởi trước.'],
+['s3','tulap','Rửa tay theo bài hát',5,'Bồn rửa, ghế bậc',['Làm ướt tay, xoa xà phòng.','Hát hết một đoạn “Rửa mặt như mèo” trong lúc xoa.','Bé tự lau khô tay.'],'Dán tranh các bước rửa tay ngang tầm mắt bé.'],
+['s4','tulap','Cất đồ chơi',5,'Thùng đồ chơi có hình dán',['Báo trước: “Còn một chút nữa là dọn”.','Hát bài dọn dẹp, cùng bỏ đồ vào thùng.','Dán hình lên thùng để bé biết đồ nào ở đâu.'],'Thói quen dọn dẹp ổn định giúp bé theo nề nếp.'],
+['s5','tulap','Uống bằng cốc',5,'Cốc nhỏ không nắp',['Rót ít nước vào cốc.','Bé cầm hai tay tự uống.','Tập rót từ bình nhỏ vào cốc.'],'Tập trong bồn tắm hoặc ngoài sân cho đỡ ướt.'],
+['s6','tulap','Bé tự chọn',5,'Hai lựa chọn',['Hỏi “Áo xanh hay áo vàng?”.','Chỉ đưa 2 lựa chọn bố mẹ đều đồng ý.','Tôn trọng lựa chọn của bé.'],'Cho bé quyền chọn giúp giảm cáu giận và tăng tự lập.']
+];
+A.forEach(a=>a[7]=24);
+[
+['T1','tho','Nhảy lò cò',10,'Phấn hoặc băng dính',['Kẻ ô lò cò 4–6 ô.','Làm mẫu nhảy một chân, rồi hai chân.','Lúc đầu cho bé tập đứng một chân, đếm đến 5.'],'Đổi chân để hai bên cùng khỏe.'],
+['T2','tho','Bắt bóng to',10,'Bóng nhựa to',['Đứng cách bé 1–2 m, tung bóng nhẹ.','Bé dang tay đón bóng vào ngực.','Lùi xa dần, rồi đổi sang bóng nhỏ hơn.'],'Nhắc “mắt nhìn bóng” để bé tập trung.'],
+['T3','tho','Đường chướng ngại vật',15,'Gối, ghế, chăn',['Xếp gối để trèo qua, ghế để chui dưới, chăn làm đường hầm.','Bé đi hết một vòng.','Đổi thứ tự hoặc để bé tự thiết kế.'],'Bấm giờ cho vui để bé thi với chính mình.'],
+['T4','tho','Đạp xe ba bánh',20,'Xe ba bánh hoặc xe thăng bằng, mũ bảo hiểm',['Đội mũ cho bé.','Tập ở sân rộng, bằng phẳng.','Tập dừng xe khi nghe hiệu lệnh.'],'Luôn có người lớn đi cùng, tránh xa đường xe chạy.'],
+['F7','tinh','Cắt giấy bằng kéo trẻ em',10,'Kéo trẻ em đầu tròn, giấy màu',['Làm mẫu cách cầm kéo: ngón cái ở trên.','Bé cắt dải giấy thành mẩu nhỏ.','Tiến tới cắt theo đường kẻ thẳng, rồi đường cong.'],'Dùng mẩu giấy vừa cắt để dán tranh.'],
+['F8','tinh','Cài và mở cúc',10,'Áo có cúc to',['Tập trên áo đặt trên bàn trước.','Mở cúc rồi cài lại.','Tiến tới tự cài cúc áo đang mặc.'],'Cúc to, khuyết rộng giúp bé dễ thành công.'],
+['F9','tinh','Vẽ người',15,'Bút chì màu, giấy',['Vẽ cùng bé: đầu, mắt, mũi, miệng.','Hỏi “Người này còn thiếu gì?” để bé vẽ thêm tay, chân.','Bé kể về bức tranh, bố mẹ ghi lại.'],'Tập cầm bút bằng ba ngón, không nắm cả bàn tay.'],
+['F10','tinh','Tô màu trong hình',10,'Tranh tô màu nét to, bút sáp',['Chọn hình đơn giản, nét to.','Bé tô, cố gắng không ra ngoài.','Khen phần bé tô kỹ.'],'Tô màu rèn sự kiên nhẫn và sự khéo tay.'],
+['N7','ngon','Kể chuyện theo tranh',15,'3–4 bức tranh hoặc ảnh gia đình',['Xếp tranh theo thứ tự.','Bé kể: đầu tiên, sau đó, cuối cùng.','Hỏi “Rồi sao nữa?”.'],'Chấp nhận cả chuyện bé tự nghĩ ra.'],
+['N8','ngon','Hỏi đáp sau khi đọc truyện',10,'Truyện tranh',['Đọc xong hỏi: ai, ở đâu, chuyện gì xảy ra.','Hỏi “Nếu là con, con sẽ làm gì?”.','Để bé hỏi lại bố mẹ.'],'Câu hỏi mở giúp bé nói câu dài hơn.'],
+['N9','ngon','Tìm từ cùng vần',5,'Không cần',['Nói hai từ “mèo – kẹo”, hỏi bé nghe có giống nhau không.','Cùng tìm thêm từ có vần “eo”.','Đọc thơ ngắn, nhấn vào tiếng cuối câu.'],'Thơ thiếu nhi Việt Nam rất giàu vần, đọc to cùng bé.'],
+['N10','ngon','Đồ vật dùng để làm gì?',5,'Đồ vật trong nhà',['Hỏi “Cái ô dùng để làm gì?”.','Đổi vai: bé đố bố mẹ.','Hỏi thêm “Vì sao?”.'],'Bé trả lời đúng hay sai đều khen bé đã suy nghĩ.'],
+['C7','nhan','Đếm đến 10',10,'Hạt, que tính, đồ chơi',['Đếm và chạm từng vật đến 10.','Hỏi “Có mấy cái?” sau khi đếm xong.','Xếp hàng theo số: 1 viên, 2 viên, 3 viên.'],'Số cuối cùng khi đếm là số lượng: nhắc bé điều này.'],
+['C8','nhan','Món nào biến mất?',10,'4–6 đồ vật nhỏ, khăn',['Đặt 4 đồ vật, cho bé nhìn kỹ.','Bé nhắm mắt, bố mẹ cất bớt một món.','Bé đoán món nào biến mất.'],'Tăng dần số đồ vật để rèn trí nhớ.'],
+['C9','nhan','Xếp theo quy luật',10,'Hạt hoặc khối hai màu',['Xếp mẫu: đỏ – xanh – đỏ – xanh.','Hỏi “Tiếp theo là màu gì?”.','Thử mẫu khó hơn: đỏ – đỏ – xanh.'],'Quy luật là nền tảng của tư duy toán.'],
+['C10','nhan','Hôm qua, hôm nay, ngày mai',5,'Lịch treo tường',['Mỗi sáng nói hôm nay là thứ mấy.','Kể việc hôm qua đã làm, ngày mai sẽ làm.','Đánh dấu ngày đặc biệt trên lịch.'],'Giúp bé hiểu thời gian và bớt sốt ruột khi chờ.'],
+['E7','camxuc','Trò chơi có luật',15,'Trò rồng rắn lên mây, cờ cá ngựa',['Giải thích luật thật ngắn.','Chơi theo lượt.','Tập nói “Con thua rồi, mình chơi lại nhé”.'],'Thua vui vẻ là kỹ năng cần tập, bố mẹ làm mẫu.'],
+['E8','camxuc','Đóng vai bác sĩ, cô giáo',15,'Đồ chơi đóng vai',['Bé chọn vai, bố mẹ làm bệnh nhân hoặc học trò.','Hỏi bé cảm thấy thế nào khi làm vai đó.','Đổi vai cho nhau.'],'Đóng vai giúp bé hiểu cảm xúc của người khác.'],
+['E9','camxuc','Bé an ủi bạn gấu',5,'Gấu bông',['Kể: “Bạn gấu bị ngã, bạn buồn”.','Hỏi “Mình làm gì để bạn vui?”.','Bé thực hành ôm, nói lời an ủi.'],'Khen cụ thể: “Con nhẹ nhàng với bạn quá”.'],
+['E10','camxuc','Biểu diễn cho cả nhà',10,'Nhạc',['Bé hát, múa hoặc kể chuyện cho cả nhà xem.','Mọi người vỗ tay cổ vũ.','Cho bé làm “người dẫn chương trình”.'],'Giúp bé tự tin khi nói trước người khác.'],
+['S7','tulap','Ghép đôi tất',10,'Giỏ tất sạch',['Đổ tất ra, bé tìm từng đôi.','Gấp đôi tất lại.','Cất vào ngăn kéo.'],'Việc nhà vừa rèn tự lập vừa rèn phân loại.'],
+['S8','tulap','Tự mặc quần áo',10,'Quần áo rộng',['Đặt quần áo theo thứ tự lên giường.','Bé tự mặc, bố mẹ chỉ giúp phần khó.','Tập phân biệt mặt trước, mặt sau.'],'Dành dư thời gian buổi sáng để không phải vội.'],
+['S9','tulap','Tự rót nước và dọn bàn',10,'Bình nhỏ, cốc, khăn',['Bé tự rót nước từ bình nhỏ.','Sau bữa ăn, bé mang bát của mình ra bồn rửa.','Lau chỗ ngồi của mình.'],'Dùng bình nhỏ, rót ít để bé dễ thành công.'],
+['S10','tulap','Tự đánh răng',5,'Bàn chải trẻ em, kem đánh răng bằng hạt đậu',['Bé tự đánh trước, bố mẹ đánh lại cho sạch.','Hát một bài khoảng 2 phút.','Bé tự súc miệng và cất bàn chải.'],'Trẻ nhỏ vẫn cần người lớn đánh lại cho sạch.']
+].forEach(a=>{a[7]=36;A.push(a)});
+
+const M=[
+[24,'camxuc','Nhận ra khi người khác đau hoặc buồn, ví dụ dừng lại khi ai đó khóc'],
+[24,'camxuc','Nhìn mặt bố mẹ để biết nên phản ứng thế nào khi gặp điều mới'],
+[24,'ngon','Chỉ vào đồ vật trong sách khi được hỏi “Con chó đâu?”'],
+[24,'ngon','Nói được ít nhất 2 từ ghép lại, ví dụ “thêm sữa”'],
+[24,'ngon','Chỉ được ít nhất 2 bộ phận cơ thể khi được hỏi'],
+[24,'ngon','Dùng thêm cử chỉ ngoài vẫy tay và chỉ, như gật đầu, hôn gió'],
+[24,'tinh','Cầm một vật bằng một tay trong khi tay kia làm việc khác'],
+[24,'nhan','Thử bấm nút, vặn núm, bật công tắc trên đồ chơi'],
+[24,'nhan','Chơi với nhiều đồ chơi cùng lúc, như đặt thức ăn đồ chơi vào đĩa'],
+[24,'tho','Đá bóng'],[24,'tho','Chạy'],
+[24,'tho','Bước lên vài bậc cầu thang, có thể cần vịn'],
+[24,'tulap','Tự ăn bằng thìa'],
+[30,'camxuc','Chơi cạnh và đôi khi chơi cùng trẻ khác'],
+[30,'camxuc','Khoe việc mình làm được: “Mẹ nhìn con này!”'],
+[30,'tulap','Làm theo nếp quen khi được nhắc, như cất đồ chơi khi đến giờ dọn'],
+[30,'ngon','Nói được khoảng 50 từ'],
+[30,'ngon','Nói câu 2 từ trở lên có động từ, như “chó chạy”'],
+[30,'ngon','Gọi tên đồ vật trong sách khi bố mẹ chỉ và hỏi'],
+[30,'ngon','Dùng từ chỉ mình như “con”, “em”, “chúng mình”'],
+[30,'nhan','Dùng đồ vật để giả vờ, như cho búp bê “ăn” khối gỗ'],
+[30,'nhan','Biết giải quyết vấn đề đơn giản, như đứng lên ghế nhỏ để với đồ'],
+[30,'nhan','Làm theo yêu cầu 2 bước: “Đặt đồ chơi xuống rồi đóng cửa”'],
+[30,'nhan','Biết ít nhất một màu, như chỉ đúng chiếc bút màu đỏ khi được hỏi'],
+[30,'tinh','Dùng tay vặn đồ vật, như vặn tay nắm cửa, mở nắp'],
+[30,'tulap','Tự cởi một số quần áo, như quần chun rộng, áo khoác mở'],
+[30,'tho','Bật nhảy khỏi mặt đất bằng hai chân'],
+[30,'tinh','Lật từng trang sách khi bố mẹ đọc'],
+[36,'camxuc','Bình tĩnh lại trong khoảng 10 phút sau khi bố mẹ rời đi, như ở nhà trẻ'],
+[36,'camxuc','Để ý đến trẻ khác và tham gia chơi cùng'],
+[36,'ngon','Trò chuyện qua lại ít nhất 2 lượt'],
+[36,'ngon','Hỏi “ai, cái gì, ở đâu, tại sao”'],
+[36,'ngon','Nói được hành động trong tranh khi được hỏi, như “bạn đang ăn”'],
+[36,'ngon','Nói tên mình khi được hỏi'],
+[36,'ngon','Nói đủ rõ để người khác hiểu phần lớn thời gian'],
+[36,'tinh','Vẽ được vòng tròn khi được làm mẫu'],
+[36,'nhan','Tránh chạm vào đồ nóng khi được nhắc'],
+[36,'tinh','Xâu được đồ vật lại với nhau, như hạt to hoặc nui'],
+[36,'tulap','Tự mặc một số quần áo, như quần rộng, áo khoác'],
+[36,'tulap','Dùng dĩa để ăn'],
+[48,'camxuc','Giả vờ làm nhân vật khác khi chơi, như cô giáo, siêu nhân, con chó'],
+[48,'camxuc','Xin đi chơi với bạn khi không có bạn ở gần'],
+[48,'camxuc','An ủi người khác khi họ đau hoặc buồn'],
+[48,'camxuc','Biết tránh nguy hiểm, như không nhảy từ chỗ cao ở sân chơi'],
+[48,'camxuc','Thích làm “người giúp việc”'],
+[48,'camxuc','Thay đổi cách cư xử theo nơi chốn, như ở thư viện khác ở sân chơi'],
+[48,'ngon','Nói câu từ 4 từ trở lên'],
+[48,'ngon','Thuộc vài câu trong bài hát, truyện hoặc đồng dao'],
+[48,'ngon','Kể được ít nhất một việc đã xảy ra trong ngày'],
+[48,'ngon','Trả lời câu hỏi đơn giản như “Áo khoác dùng để làm gì?”'],
+[48,'nhan','Gọi tên được vài màu của đồ vật'],
+[48,'nhan','Nói được điều gì xảy ra tiếp theo trong câu chuyện quen thuộc'],
+[48,'tinh','Vẽ người có từ 3 bộ phận cơ thể trở lên'],
+[48,'tho','Bắt được bóng to phần lớn số lần'],
+[48,'tulap','Tự lấy thức ăn hoặc rót nước khi có người lớn trông'],
+[48,'tinh','Tự mở được vài chiếc cúc'],
+[48,'tinh','Cầm bút bằng các ngón tay, không nắm cả bàn tay'],
+[60,'camxuc','Theo luật hoặc chờ lượt khi chơi cùng bạn'],
+[60,'camxuc','Hát, múa hoặc diễn cho bố mẹ xem'],
+[60,'tulap','Làm việc nhà đơn giản, như ghép đôi tất, dọn bàn'],
+[60,'ngon','Kể chuyện nghe được hoặc tự nghĩ ra, có ít nhất 2 sự việc'],
+[60,'ngon','Trả lời câu hỏi đơn giản về truyện sau khi nghe đọc'],
+[60,'ngon','Duy trì cuộc trò chuyện hơn 3 lượt qua lại'],
+[60,'ngon','Nhận ra hoặc nói được từ cùng vần, như “mèo – kẹo”'],
+[60,'nhan','Đếm đến 10'],
+[60,'nhan','Gọi tên vài chữ số từ 1 đến 5 khi được chỉ'],
+[60,'nhan','Dùng từ chỉ thời gian như hôm qua, ngày mai, buổi sáng, buổi tối'],
+[60,'nhan','Tập trung 5–10 phút vào một hoạt động như nghe kể chuyện, thủ công (xem màn hình không tính)'],
+[60,'nhan','Viết được vài chữ cái trong tên mình'],
+[60,'nhan','Gọi tên vài chữ cái khi được chỉ'],
+[60,'tinh','Cài được vài chiếc cúc'],
+[60,'tho','Nhảy lò cò bằng một chân']
+].map((m,i)=>({id:'m'+m[0]+'_'+i,mo:m[0],d:m[1],t:m[2]}));
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>ymd(new Date());
+
+/* ---------- state & storage ---------- */
+// ms: id -> {at,by,t}; done: "date_actId" -> {d,a,by,t}; screen: date -> seconds
+const S={profile:{name:'',birth:'',limit:10,seed:0},ms:{},done:{},screen:{}};
+const LS2='be-lon-moi-ngay-v2',LS1='be-lon-moi-ngay-v1';
+function fromV1(o){const r={profile:Object.assign({},S.profile,o.profile||{}),ms:{},done:{},screen:o.screen||{}};
+ for(const [k,v] of Object.entries(o.ms||{}))r.ms[k]={at:typeof v==='string'?v:today(),by:'',t:Date.now()};
+ for(const [d,l] of Object.entries(o.log||{}))(l||[]).forEach(a=>{r.done[d+'_'+a]={d,a,by:'',t:new Date(d+'T12:00:00').getTime()}});return r}
+try{const o2=JSON.parse(localStorage.getItem(LS2)||'null');const o1=o2?null:JSON.parse(localStorage.getItem(LS1)||'null');const o=o2||(o1&&fromV1(o1));
+ if(o)for(const k of ['profile','ms','done','screen'])if(o[k])S[k]=Object.assign(S[k],o[k]);}catch(e){}
+function persist(){try{localStorage.setItem(LS2,JSON.stringify(S))}catch(e){}}
+let db=null,U=null,me='',canWrite=true,live=false;
+const Q={};
+function queue(path,fn){Q[path]=(Q[path]||Promise.resolve()).then(fn).catch(writeErr)}
+function writeErr(e){const c=e&&e.code;if(c==='invalid_argument'){canWrite=false;note('Bạn đang ở quyền chỉ xem nên không lưu được đánh dấu. Hãy nhờ chủ trang mời bạn với quyền Contributor hoặc Editor.')}else if(c==='quota_exceeded')note('Nơi lưu đã đầy, chưa lưu được thay đổi mới.');else note('Chưa lưu được thay đổi vừa rồi, hãy thử lại.')}
+function note(t){$('#sync').textContent=t;$('#store').textContent=t}
+const stamp=()=>({by:me,t:Date.now()});
+function setMs(id,on){if(on)S.ms[id]=Object.assign({at:today()},stamp());else delete S.ms[id];persist();render();
+ if(live&&canWrite){const r=db.doc('ms/'+id),v=S.ms[id];queue(r.path,()=>v?r.set(v):r.delete())}}
+function setDone(a,on){const d=today(),k=d+'_'+a;if(on)S.done[k]=Object.assign({d,a},stamp());else delete S.done[k];persist();render();
+ if(live&&canWrite){const r=db.doc('done/'+k),v=S.done[k];queue(r.path,()=>v?r.set(v):r.delete())}}
+function saveProfile(){persist();if(live&&canWrite){const r=db.doc('fam/profile'),v=JSON.parse(JSON.stringify(S.profile));queue(r.path,()=>r.set(v))}}
+let scrDirty=false;
+function saveScreen(){persist();if(live&&canWrite&&scrDirty){scrDirty=false;const d=today(),r=db.doc('screen/'+d),v={sec:S.screen[d]||0,d};queue(r.path,()=>r.set(v))}}
+const names={};
+function resolveNames(){if(!U||!U.profiles)return;const ids=new Set();for(const v of Object.values(S.ms))ids.add(v.by);for(const v of Object.values(S.done))ids.add(v.by);
+ const need=[...ids].filter(i=>i&&i!==me&&!(i in names));if(!need.length)return;need.forEach(i=>names[i]='');
+ U.profiles(need).then(ps=>{need.forEach(i=>{names[i]=(ps&&ps[i]&&ps[i].name)||''});render()}).catch(()=>{})}
+function who(id){if(!id)return '';if(id===me)return 'Bạn';return names[id]||'Người nhà'}
+async function initDb(){
+ const C=window.claude;
+ if(!C||!C.use){$('#store').textContent='Đang lưu trong trình duyệt này.';return}
+ const seed=JSON.parse(JSON.stringify(S));
+ const tm=setTimeout(()=>{if(!live)note('Chưa kết nối được nơi lưu chung, tạm lưu trong trình duyệt này.')},10000);
+ try{
+  const [d,u]=await Promise.all([C.use('db'),C.use('user')]);
+  if(!d){clearTimeout(tm);note('Đang lưu trong trình duyệt này (đăng nhập Claude để lưu chung cho cả nhà).');return}
+  db=d;U=u;me=(u&&await u.id())||'';
+  if(u&&u.can){const w=await u.can('data.write');if(w===false){canWrite=false}}
+  const got={p:false,m:false,n:false},had={p:false,m:false,n:false};
+  const since=(()=>{const x=new Date();x.setDate(x.getDate()-60);return ymd(x)})();
+  const maybeReady=()=>{if(live||!got.p||!got.m||!got.n)return;live=true;clearTimeout(tm);
+   note(canWrite?'Đang dùng chung cho cả nhà, cập nhật trực tiếp.':'Bạn đang xem ở quyền chỉ xem.');migrate(seed,had)};
+  const fail=()=>{clearTimeout(tm);note('Mất kết nối nơi lưu chung, thay đổi chỉ còn trên máy này.')};
+  db.doc('fam/profile').onSnapshot(s=>{if(s.metadata.fromCache&&!s.exists)return;if(s.exists){had.p=true;S.profile=Object.assign({name:'',birth:'',limit:10,seed:0},s.data())}else if(live)S.profile={name:'',birth:'',limit:10,seed:0};
+   if(!s.metadata.fromCache){got.p=true;maybeReady()}if(live||s.exists){persist();render()}},fail);
+  db.collection('ms').onSnapshot(s=>{if(s.metadata.fromCache&&s.empty)return;if(!s.empty)had.m=true;if(live||!s.empty){const o={};s.docs.forEach(x=>o[x.id]=x.data());S.ms=o;persist();render()}
+   if(!s.metadata.fromCache){got.m=true;maybeReady()}},fail);
+  db.collection('done').where('d','>=',since).onSnapshot(s=>{if(s.metadata.fromCache&&s.empty)return;if(!s.empty)had.n=true;if(live||!s.empty){const o={};s.docs.forEach(x=>o[x.id]=x.data());S.done=o;persist();render()}
+   if(!s.metadata.fromCache){got.n=true;maybeReady()}},fail);
+  db.doc('screen/'+today()).onSnapshot(s=>{if(s.exists){const v=s.data().sec;if(typeof v==='number'&&v>(S.screen[today()]||0)){S.screen[today()]=v;renderScreen()}}},()=>{});
+ }catch(e){clearTimeout(tm);note('Chưa kết nối được nơi lưu chung, tạm lưu trong trình duyệt này.')}
+}
+async function migrate(seed,had){
+ if(!canWrite||had.p||had.m||had.n)return;
+ let src=seed;
+ try{if(me){const ks=['profile','ms','log','screen'];const sn=await Promise.all(ks.map(k=>db.doc('data/users/'+me+'/'+k).get()));
+  const o={};sn.forEach((x,i)=>{if(x.exists)o[ks[i]]=x.data()});if(Object.keys(o).length){const c=fromV1(o);for(const k of ['ms','done'])src[k]=Object.assign({},c[k],src[k]);if(!src.profile.birth&&c.profile.birth)src.profile=c.profile}}}catch(e){}
+ const hasP=src.profile.birth||src.profile.name;if(!hasP&&!Object.keys(src.ms).length&&!Object.keys(src.done).length)return;
+ if(hasP){S.profile=src.profile;saveProfile()}
+ for(const [k,v] of Object.entries(src.ms)){const val=Object.assign({},v,{by:v.by||me});S.ms[k]=val;const r=db.doc('ms/'+k);queue(r.path,()=>r.set(val))}
+ for(const [k,v] of Object.entries(src.done)){const val=Object.assign({},v,{by:v.by||me});S.done[k]=val;const r=db.doc('done/'+k);queue(r.path,()=>r.set(val))}
+ persist();render();
+}
+
+/* ---------- age ---------- */
+function birth(){return S.profile.birth||'2024-06-15'}
+function ageMonths(){const [y,m,d]=birth().split('-').map(Number);const n=new Date();let mo=(n.getFullYear()-y)*12+(n.getMonth()+1-m);if(n.getDate()<d)mo--;return Math.max(0,mo)}
+function ageLabel(){const a=ageMonths();return a<36?a+' tháng tuổi':Math.floor(a/12)+' tuổi'+(a%12?' '+a%12+' tháng':'')}
+const BANDS=[24,30,36,48,60];
+const BNAME={24:'2 tuổi',30:'2 tuổi rưỡi',36:'3 tuổi',48:'4 tuổi',60:'5 tuổi'};
+function band(){const a=ageMonths();return a<27?24:a<33?30:a<42?36:a<54?48:60}
+function pool(){const a=ageMonths();return A.filter(x=>a<36?x[7]===24:a<48?true:x[7]===36)}
+
+/* ---------- today's picks ---------- */
+function hash(s){let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0}
+function picks(){const t=today(),p=pool();return DK.map(d=>{const l=p.filter(a=>a[1]===d);return l[hash(t+d+(S.profile.seed||0))%l.length]})}
+function doneRec(id){return S.done[today()+'_'+id]}
+function weekCount(){const d=new Date();d.setDate(d.getDate()-6);const s=ymd(d);return Object.values(S.done).filter(v=>v.d>=s).length}
+
+const tick='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function actCard(a,withDone){
+ const r=withDone&&doneRec(a[0]);
+ return `<div class="act${r?' done':''}" style="--c:var(--${a[1]})" data-id="${a[0]}">
+ <div class="arow">${withDone?`<button class="chk" data-done="${a[0]}" aria-label="Đánh dấu đã làm: ${esc(a[2])}">${tick}</button>`:''}
+ <div class="t"><span class="dom">${DOM[a[1]]} · ${a[3]} phút</span> ${withDone?'':`<span class="age">${a[7]===24?'2–3 tuổi':'3–5 tuổi'}</span>`}<b>${esc(a[2])}</b>${r&&r.by?`<span class="who">Đã làm · ${esc(who(r.by))}</span>`:''}</div></div>
+ <button class="more" data-more>Cách chơi</button>
+ <div class="det"><div class="mut">Chuẩn bị: ${esc(a[4])}</div><ol>${a[5].map(s=>`<li>${esc(s)}</li>`).join('')}</ol><div class="tip">${esc(a[6])}</div></div></div>`;
+}
+
+/* ---------- flower ---------- */
+function domPct(){const b=band();const o={};for(const d of DK){const l=M.filter(m=>m.d===d&&m.mo<=b);const y=l.filter(m=>S.ms[m.id]).length;o[d]={y,n:l.length,p:l.length?y/l.length:0}}return o}
+function drawFlower(){
+ const p=domPct();
+ let g=`<path d="M150 170 C150 220 146 250 150 300" stroke="#2bb673" stroke-width="9" fill="none"/>
+ <path d="M150 250 C120 236 104 248 92 262 C116 270 136 266 150 250Z" fill="#2bb673"/><path d="M150 232 C182 214 200 226 212 240 C186 250 166 248 150 232Z" fill="#23995f"/>`;
+ DK.forEach((d,i)=>{
+  const ang=i*60-90,c=`var(--${d})`,s=.3+.7*p[d].p;
+  g+=`<g transform="translate(150 130) rotate(${ang})"><ellipse cx="62" cy="0" rx="58" ry="30" fill="var(--card)"/><ellipse cx="62" cy="0" rx="58" ry="30" fill="${c}" opacity=".18"/>
+  <ellipse cx="62" cy="0" rx="58" ry="30" fill="none" stroke="${c}" stroke-width="2" stroke-dasharray="4 5" opacity=".6"/>
+  <g transform="translate(4 0) scale(${s.toFixed(3)})"><ellipse cx="58" cy="0" rx="58" ry="30" fill="${c}"/><ellipse cx="50" cy="-9" rx="30" ry="8" fill="#fff" opacity=".28"/></g></g>`;
+ });
+ g+=`<circle cx="150" cy="130" r="38" fill="#ffd84d"/><circle cx="150" cy="130" r="38" fill="none" stroke="#e8b800" stroke-width="3"/>
+ <text x="150" y="132" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="34" fill="#1d1a14">${ageMonths()}</text>
+ <text x="150" y="152" text-anchor="middle" font-family="Be Vietnam Pro" font-size="13" fill="#1d1a14">tháng</text>`;
+ $('#flower').innerHTML=g;
+ $('#legend').innerHTML=DK.map(d=>`<div class="lg"><span>${DOM[d]}</span><div class="bar"><i style="width:${Math.round(p[d].p*100)}%;background:var(--${d})"></i></div><span>${p[d].y}/${p[d].n}</span></div>`).join('');
+}
+
+/* ---------- views ---------- */
+let filt='all',agef='auto';
+function renderLib(){
+ $('#chips').innerHTML=['all',...DK].map(d=>`<button class="chip${filt===d?' on':''}" data-f="${d}">${d==='all'?'Tất cả':DOM[d]}</button>`).join('');
+ $('#ages').innerHTML=[['auto','Hợp tuổi bé'],['24','2–3 tuổi'],['36','3–5 tuổi'],['any','Mọi độ tuổi']].map(([k,n])=>`<button class="chip${agef===k?' on':''}" data-a="${k}">${n}</button>`).join('');
+ const q=$('#q').value.trim().toLowerCase();const pl=agef==='auto'?pool():agef==='any'?A:A.filter(x=>String(x[7])===agef);
+ const l=pl.filter(a=>(filt==='all'||a[1]===filt)&&(!q||(a[2]+' '+a[4]+' '+a[5].join(' ')).toLowerCase().includes(q)));
+ $('#lib').innerHTML=l.map(a=>actCard(a,false)).join('');
+ $('#libEmpty').hidden=l.length>0;
+}
+function fmtD(s){return s.split('-').reverse().join('/')}
+function renderMs(){
+ const b=band();
+ $('#msSum').textContent=`Đã đạt ${M.filter(m=>S.ms[m.id]).length}/${M.length} mốc`;
+ $('#jump').innerHTML=BANDS.map(mo=>`<a class="chip${mo===b?' on':''}" href="#moc-phat-trien" data-j="${mo}" style="text-decoration:none;color:inherit">${BNAME[mo]}</a>`).join('');
+ $('#msList').innerHTML=BANDS.map(mo=>{const l=M.filter(m=>m.mo===mo);const y=l.filter(m=>S.ms[m.id]).length;
+  return `<div class="band${mo===b?' cur':''}" id="b${mo}"><div class="head"><h3>${BNAME[mo]} (${mo} tháng)${mo===b?' · độ tuổi hiện tại':''}</h3><span class="mut">${y}/${l.length}</span></div>
+  ${l.map(m=>{const r=S.ms[m.id];return `<div class="ms" style="--c:var(--${m.d})"><input type="checkbox" id="${m.id}" data-ms="${m.id}"${r?' checked':''}><label for="${m.id}">${esc(m.t)}${r?` <span class="who">(${esc(fmtD(String(r.at||'')))}${r.by?' · '+esc(who(r.by)):''})</span>`:''}</label><span class="tag">${DOM[m.d]}</span><button class="msv" type="button" data-msv="${m.id}">▶ Video</button></div>`}).join('')}</div>`}).join('');
+}
+function renderFeed(){
+ const ev=[];
+ for(const [id,v] of Object.entries(S.ms)){const m=M.find(x=>x.id===id);if(m)ev.push({t:v.t||0,by:v.by,c:m.d,txt:'Bé đạt mốc: '+m.t})}
+ for(const v of Object.values(S.done)){const a=A.find(x=>x[0]===v.a);if(a)ev.push({t:v.t||0,by:v.by,c:a[1],txt:'Đã chơi: '+a[2]})}
+ ev.sort((x,y)=>y.t-x.t);
+ const tdy=today();
+ $('#feed').innerHTML=ev.slice(0,6).map(e=>{const d=new Date(e.t);const ds=ymd(d)===tdy?pad(d.getHours())+':'+pad(d.getMinutes()):pad(d.getDate())+'/'+pad(d.getMonth()+1);
+  return `<li style="--c:var(--${e.c})"><span class="dot"></span><span>${e.by?'<b>'+esc(who(e.by))+'</b> · ':''}${esc(e.txt)}</span><time>${ds}</time></li>`}).join('')||'<li class="mut">Chưa có cập nhật. Đánh dấu một hoạt động hoặc một mốc để bắt đầu.</li>';
+ const ppl=new Set();for(const v of Object.values(S.ms))if(v.by)ppl.add(v.by);for(const v of Object.values(S.done))if(v.by)ppl.add(v.by);
+ $('#people').textContent=ppl.size?'Người đã cập nhật: '+[...ppl].map(who).join(', ')+'.':'';
+}
+function renderScreen(){
+ const sec=S.screen[today()]||0,min=Math.floor(sec/60);
+ $('#scrText').textContent=`Hôm nay bé đã chơi ${min} phút trên máy (gợi ý dưới 20 phút cho trò chơi)`;
+ $('#scrBar').style.width=Math.min(100,sec/1200*100)+'%';
+ $('#scrBar').style.background=sec>1200?'#ff5a5f':'var(--leaf)';
+ $('#limit').value=String(S.profile.limit||10);
+}
+function render(){
+ const n=S.profile.name;
+ $('#kid').innerHTML=`<b>${n?esc(n):'Bé yêu'}</b> · ${ageLabel()}`;
+ const d=new Date();$('#today').textContent=`Hôm nay ${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()}`;
+ $('#demo').hidden=!!S.profile.birth;
+ drawFlower();
+ $('#todayActs').innerHTML=picks().map(a=>actCard(a,true)).join('');
+ $('#week').textContent=`7 ngày qua: ${weekCount()} hoạt động`;
+ renderLib();renderMs();renderFeed();renderScreen();if(typeof renderGames==='function')renderGames();
+ if(document.activeElement!==$('#pname'))$('#pname').value=S.profile.name||'';
+ if(document.activeElement!==$('#pbirth'))$('#pbirth').value=S.profile.birth||'';
+ $('#pbirth').max=today();
+ resolveNames();
+}
+const VIEWS=['hom-nay','hoat-dong','moc-phat-trien','be-choi','hoc-truc-tuyen','phim-hoat-hinh','ho-so'];
+function route(){const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'hom-nay';
+ VIEWS.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));
+ document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v));}
+window.addEventListener('hashchange',route);
+
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button,[data-j]');if(!t)return;
+ if(t.dataset.done)setDone(t.dataset.done,!doneRec(t.dataset.done));
+ else if(t.hasAttribute('data-more')){const c=t.closest('.act');c.classList.toggle('open');t.textContent=c.classList.contains('open')?'Thu gọn':'Cách chơi'}
+ else if(t.dataset.f){filt=t.dataset.f;renderLib()}
+ else if(t.dataset.a){agef=t.dataset.a;renderLib()}
+ else if(t.dataset.j){e.preventDefault();const b=document.getElementById('b'+t.dataset.j);if(b)b.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+});
+document.addEventListener('change',e=>{const id=e.target.dataset&&e.target.dataset.ms;if(id)setMs(id,e.target.checked)});
+$('#q').addEventListener('input',renderLib);
+$('#shuffle').addEventListener('click',()=>{S.profile.seed=(S.profile.seed||0)+1;saveProfile();render()});
+$('#limit').addEventListener('change',e=>{S.profile.limit=+e.target.value;saveProfile()});
+$('#pf').addEventListener('submit',e=>{e.preventDefault();S.profile.name=$('#pname').value.trim();S.profile.birth=$('#pbirth').value;saveProfile();render();$('#saved').textContent='Đã lưu.'});
+let resetArm=false;
+$('#reset').addEventListener('click',()=>{if(!resetArm){resetArm=true;$('#resetAsk').hidden=false;setTimeout(()=>{resetArm=false;$('#resetAsk').hidden=true},5000);return}
+ resetArm=false;$('#resetAsk').hidden=true;
+ const ms=Object.keys(S.ms),dn=Object.keys(S.done);S.ms={};S.done={};S.screen={};persist();render();
+ if(live&&canWrite){ms.forEach(k=>{const r=db.doc('ms/'+k);queue(r.path,()=>r.delete())});dn.forEach(k=>{const r=db.doc('done/'+k);queue(r.path,()=>r.delete())})}});
+
+/* ---------- speech & sound ---------- */
+let tts=null;
+if(window.claude&&window.claude.use)window.claude.use('tts').then(t=>{tts=t}).catch(()=>{});
+function webSay(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='vi-VN';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function say(t){if(tts)tts.speak(t,{language:'vi',rate:.85}).catch(()=>webSay(t));else webSay(t)}
+let ac=null;
+function chime(ok){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const notes=ok?[523,659,784]:[330,262];notes.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.type='triangle';g.gain.setValueAtTime(.0001,ac.currentTime+i*.12);g.gain.exponentialRampToValueAtTime(.25,ac.currentTime+i*.12+.02);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+i*.12+.3);o.connect(g).connect(ac.destination);o.start(ac.currentTime+i*.12);o.stop(ac.currentTime+i*.12+.32)})}catch(e){}}
+
+/* ---------- kids' game pictures ---------- */
+const eye=(x,y)=>`<circle cx="${x}" cy="${y}" r="5" fill="#1d1a14"/><circle cx="${x+1.6}" cy="${y-1.6}" r="1.6" fill="#fff"/>`;
+const smile=(y)=>`<path d="M42 ${y}q8 7 16 0" stroke="#1d1a14" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+const ANIM={
+ meo:`<path d="M22 40 L28 12 L46 30Z M78 40 L72 12 L54 30Z" fill="#f4a259"/><circle cx="50" cy="55" r="32" fill="#f4a259"/><path d="M27 16 L31 30 M73 16 L69 30" stroke="#ffd1a8" stroke-width="5"/>${eye(38,50)}${eye(62,50)}<path d="M47 60h6l-3 4z" fill="#e8457c"/><path d="M20 60h16M20 66h16M64 60h16M64 66h16" stroke="#1d1a14" stroke-width="1.6"/>${smile(66)}`,
+ cho:`<circle cx="50" cy="54" r="31" fill="#c98d5b"/><ellipse cx="20" cy="50" rx="10" ry="22" fill="#7a4e2d" transform="rotate(15 20 50)"/><ellipse cx="80" cy="50" rx="10" ry="22" fill="#7a4e2d" transform="rotate(-15 80 50)"/><ellipse cx="50" cy="66" rx="16" ry="12" fill="#f1d3b3"/>${eye(39,48)}${eye(61,48)}<ellipse cx="50" cy="60" rx="6" ry="4.5" fill="#1d1a14"/><path d="M46 72q4 8 8 0" fill="#e8457c"/>`,
+ vit:`<ellipse cx="52" cy="66" rx="34" ry="22" fill="#ffd84d"/><circle cx="40" cy="38" r="20" fill="#ffd84d"/><path d="M14 38 q10-8 14 0 q-6 8-14 0z" fill="#ff7a45"/>${eye(38,33)}<path d="M58 62q14-10 22 4" stroke="#e8b800" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="52" cy="90" rx="30" ry="4" fill="#3a86ff" opacity=".35"/>`,
+ bo:`<path d="M20 26q-6-14 6-14M80 26q6-14-6-14" stroke="#c9b28a" stroke-width="6" fill="none" stroke-linecap="round"/><ellipse cx="50" cy="48" rx="30" ry="28" fill="#fff" stroke="#1d1a14" stroke-width="2"/><ellipse cx="18" cy="38" rx="10" ry="6" fill="#fff" stroke="#1d1a14" stroke-width="2"/><ellipse cx="82" cy="38" rx="10" ry="6" fill="#fff" stroke="#1d1a14" stroke-width="2"/><path d="M28 32q10-6 14 6q-10 6-14-6z" fill="#1d1a14"/><ellipse cx="50" cy="72" rx="22" ry="14" fill="#f7b3c6"/><circle cx="42" cy="72" r="3" fill="#1d1a14"/><circle cx="58" cy="72" r="3" fill="#1d1a14"/>${eye(38,48)}${eye(62,48)}`,
+ lon:`<path d="M24 34L22 14L40 26Z M76 34L78 14L60 26Z" fill="#f48fb1"/><circle cx="50" cy="54" r="32" fill="#f8b4c9"/><ellipse cx="50" cy="64" rx="14" ry="10" fill="#f48fb1"/><circle cx="45" cy="64" r="3" fill="#a8456a"/><circle cx="55" cy="64" r="3" fill="#a8456a"/>${eye(38,46)}${eye(62,46)}`,
+ ca:`<path d="M70 50 L94 30 L94 70Z" fill="#3a86ff"/><ellipse cx="44" cy="50" rx="34" ry="22" fill="#5aa9ff"/><path d="M40 30q8 20 0 40" stroke="#3a86ff" stroke-width="3" fill="none"/>${eye(24,46)}<path d="M12 56q4 3 8 0" stroke="#1d1a14" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="84" cy="16" r="4" fill="none" stroke="#5aa9ff" stroke-width="2"/><circle cx="76" cy="8" r="2.5" fill="none" stroke="#5aa9ff" stroke-width="2"/>`
+};
+const COL={'đỏ':'#e63946','vàng':'#ffd60a','xanh lá':'#2bb673','xanh dương':'#3a86ff','cam':'#ff7a1a','tím':'#9b5de5'};
+const SHP={
+ 'hình tròn':'<circle cx="50" cy="50" r="38"/>',
+ 'hình vuông':'<rect x="14" y="14" width="72" height="72" rx="4"/>',
+ 'hình tam giác':'<path d="M50 10L92 86H8Z"/>',
+ 'ngôi sao':'<path d="M50 6l12 28 30 3-23 20 7 30-26-16-26 16 7-30L8 37l30-3z"/>',
+ 'trái tim':'<path d="M50 88C10 60 6 34 22 22c12-9 24-4 28 8 4-12 16-17 28-8 16 12 12 38-28 66z"/>',
+ 'hình chữ nhật':'<rect x="8" y="26" width="84" height="48" rx="4"/>'
+};
+const SHPC=['#ff7a45','#3a86ff','#2bb673','#ffd60a','#e8457c','#9b5de5'];
+const NUM=['một','hai','ba','bốn','năm','sáu','bảy','tám','chín','mười'];
+function apples(n){let pos=[[[50,50]],[[30,50],[70,50]],[[50,28],[30,68],[70,68]],[[30,30],[70,30],[30,70],[70,70]],[[28,28],[72,28],[50,50],[28,72],[72,72]]][n-1];let k=n<5?1:n===5?.85:n<=6?.62:n<=8?.52:.44;
+ if(n>5){const c=n<=6?3:n<=8?4:5;pos=[];for(let i=0;i<n;i++){const r=Math.floor(i/c),cc=i%c,rowN=Math.min(c,n-r*c);pos.push([50+(cc-(rowN-1)/2)*(84/c),r?70:32])}}
+ return pos.map(([x,y])=>`<g transform="translate(${x} ${y}) scale(${k}) translate(${-x} ${-y})">`+`<circle cx="${x}" cy="${y+3}" r="15" fill="#e63946"/><circle cx="${x-5}" cy="${y-2}" r="4" fill="#fff" opacity=".5"/><path d="M${x} ${y-12}q4-8 10-8" stroke="#2bb673" stroke-width="4" fill="none" stroke-linecap="round"/></g>`).join('')}
+const GAMES={
+ convat:{name:'Con vật',bg:'#ffd84d',items:[['meo','Con mèo','Con mèo kêu meo meo'],['cho','Con chó','Con chó kêu gâu gâu'],['vit','Con vịt','Con vịt kêu cạp cạp'],['bo','Con bò','Con bò kêu ụm bò'],['lon','Con lợn','Con lợn kêu ụt ịt'],['ca','Con cá','Con cá bơi tung tăng']].map(([k,n,s])=>({n,s,svg:ANIM[k]})),ask:n=>n+' đâu?'},
+ mausac:{name:'Màu sắc',bg:'#ff9f80',items:Object.entries(COL).map(([n,c])=>({n:'Màu '+n,s:'Đây là màu '+n,svg:`<path d="M50 12c18 0 30 14 30 32 0 20-16 34-30 38-14-4-30-18-30-38 0-18 12-32 30-32z" fill="${c}"/><ellipse cx="40" cy="32" rx="7" ry="11" fill="#fff" opacity=".45"/><path d="M50 82l-4 6h8z" fill="${c}"/><path d="M50 88q-6 6 0 10" stroke="#6a6458" stroke-width="1.5" fill="none"/>`})),ask:n=>'Tìm '+n.toLowerCase()},
+ hinh:{name:'Hình khối',bg:'#8fc5ff',items:Object.entries(SHP).map(([n,p],i)=>({n:n[0].toUpperCase()+n.slice(1),s:'Đây là '+n,svg:`<g fill="${SHPC[i]}">${p}</g>`})),ask:n=>'Tìm '+n.toLowerCase()},
+ dem:{name:'Đếm số',bg:'#9be0b8',items:[1,2,3,4,5,6,7,8,9,10].map(k=>({n:k+' quả táo',s:NUM.slice(0,k).join(', ')+'. Có '+NUM[k-1]+' quả táo',svg:apples(k)})),ask:n=>'Tìm '+n,max:()=>ageMonths()<36?5:10},
+ chuso:{name:'Chữ số',bg:'#d7b8ff',from:42,items:[1,2,3,4,5,6,7,8,9,10].map(k=>({n:'Số '+k,s:'Đây là số '+NUM[k-1],svg:`<circle cx="50" cy="50" r="44" fill="${SHPC[(k-1)%6]}"/><text x="50" y="68" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="${k>9?50:60}" fill="#fff">${k}</text>`})),ask:n=>'Tìm '+n.toLowerCase(),max:()=>ageMonths()<48?5:10}
+};
+function items(g){return g.max?g.items.slice(0,g.max()):g.items}
+function renderGames(){$('#games').innerHTML=Object.entries(GAMES).map(([k,g])=>`<button class="gtile" data-g="${k}" style="background:${g.bg}"><svg viewBox="0 0 100 100">${g.items[k==='dem'?2:0].svg}</svg><b>${g.name}</b><span>${g.from&&ageMonths()<g.from?'Hợp với bé từ 3,5 tuổi · ':''}Chạm để nghe · ${items(g).length} hình</span></button>`).join('')}
+renderGames();
+
+/* ---------- computer games (mouse, keyboard, big screen) ---------- */
+const PC={
+ ve:{name:'Vẽ tranh',bg:'#ffb38a',from:24,dom:'tinh',age:'Từ 2 tuổi',tip:'Bố mẹ hỏi “Con đang vẽ gì?”, gọi tên màu bé chọn. Bé tập cầm chuột, rê tay có chủ đích.',icon:'<circle cx="30" cy="40" r="16" fill="#e63946"/><circle cx="62" cy="34" r="14" fill="#3a86ff"/><circle cx="48" cy="66" r="15" fill="#ffd60a"/><path d="M58 92l30-48 8 5-30 48z" fill="#1d1a14"/>'},
+ ghep:{name:'Ghép hình',bg:'#ffe066',from:30,dom:'nhan',age:'Từ 2,5 tuổi',tip:'Bé kéo hình vào đúng bóng của nó. Bố mẹ gợi ý “Con mèo có tai nhọn, bóng nào có tai nhọn?”.',icon:'<g opacity=".25">'+'<circle cx="34" cy="34" r="22"/></g><g fill="#3a86ff"><rect x="50" y="50" width="40" height="40" rx="6"/></g><path d="M44 44l14 14" stroke="#1d1a14" stroke-width="4" stroke-linecap="round"/>'},
+ lat:{name:'Lật thẻ',bg:'#a0e7c4',from:36,dom:'nhan',age:'Từ 3 tuổi',tip:'Trò rèn trí nhớ. Chơi lần lượt với bé: mỗi người lật hai thẻ, nói tên con vật khi lật.',icon:'<rect x="8" y="16" width="38" height="52" rx="6" fill="#ffd84d" stroke="#1d1a14" stroke-width="3"/><rect x="54" y="30" width="38" height="52" rx="6" fill="#fff" stroke="#1d1a14" stroke-width="3"/><circle cx="73" cy="56" r="10" fill="#f4a259"/>'},
+ dan:{name:'Đàn màu',bg:'#c9b6ff',from:24,dom:'ngon',age:'Từ 2 tuổi',tip:'Bấm phím màu hoặc gõ bàn phím để nghe nốt nhạc. Có bài “Kìa con bướm vàng” để bố mẹ hát theo cùng bé.',icon:'<g>'+['#e63946','#ff7a1a','#ffd60a','#2bb673','#3a86ff'].map((c,i)=>`<rect x="${8+i*17}" y="22" width="15" height="58" rx="4" fill="${c}"/>`).join('')+'</g>'}
+};
+function renderPC(){$('#games2').innerHTML=Object.entries(PC).map(([k,g])=>`<button class="gtile" data-g="${k}" style="background:${g.bg}"><svg viewBox="0 0 100 100">${g.icon}</svg><b>${g.name}</b><span>${g.age} · ${DOM[g.dom]}</span><span class="gtip">${g.tip}</span></button>`).join('')}
+renderPC();
+const board=$('#board');
+function custom(on){board.classList.toggle('custom',on);board.style.gridTemplateColumns='';$('.mode').style.display=on?'none':''}
+/* paint */
+const PAINTC=['#e63946','#ff7a1a','#ffd60a','#2bb673','#3a86ff','#9b5de5','#f8a5c2','#1d1a14','#ffffff'];
+const OUT={
+ ca:'<path d="M14 35c14-22 46-22 60 0-14 22-46 22-60 0z M74 35l16-14v28z" /><circle cx="28" cy="31" r="3"/><path d="M44 22q6 13 0 26"/>',
+ nha:'<path d="M18 34L50 10 82 34 M26 30v32h48V30 M44 62V46h12v16"/><rect x="30" y="38" width="9" height="9"/><rect x="61" y="38" width="9" height="9"/>',
+ hoa:'<circle cx="50" cy="24" r="7"/><circle cx="50" cy="11" r="7"/><circle cx="62" cy="24" r="7"/><circle cx="38" cy="24" r="7"/><circle cx="50" cy="37" r="7"/><path d="M50 44v24 M50 58q-12-10-18 0q8 6 18 0 M50 54q12-10 18 0q-8 6-18 0"/>'
+};
+let pc={c:'#e63946',w:18,ol:-1};
+function initPaint(){custom(true);setPrompt('Vẽ tranh nào!');
+ board.innerHTML=`<div class="paint"><div class="pal">${PAINTC.map(c=>`<button class="sw${c===pc.c?' on':''}" data-c="${c}" style="background:${c}" aria-label="Màu"></button>`).join('')}
+ <button class="tb" data-w="10">Bút nhỏ</button><button class="tb" data-w="28">Bút to</button><button class="tb" data-ol>Tranh tô</button><button class="tb" data-clr>Xoá hết</button></div>
+ <div class="cv"><canvas id="cv"></canvas><svg id="ol" viewBox="0 0 100 70" preserveAspectRatio="xMidYMid meet"></svg></div></div>`;
+ const cv=$('#cv'),box=cv.parentElement,r=box.getBoundingClientRect(),dpr=window.devicePixelRatio||1;
+ cv.width=r.width*dpr;cv.height=r.height*dpr;const x=cv.getContext('2d');x.scale(dpr,dpr);x.fillStyle='#fff';x.fillRect(0,0,r.width,r.height);x.lineCap='round';x.lineJoin='round';
+ let last=null;const pt=e=>{const b=cv.getBoundingClientRect();return [e.clientX-b.left,e.clientY-b.top]};
+ cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);last=pt(e);x.beginPath();x.fillStyle=pc.c;x.arc(last[0],last[1],pc.w/2,0,7);x.fill()};
+ cv.onpointermove=e=>{if(!last)return;const p=pt(e);x.strokeStyle=pc.c;x.lineWidth=pc.w;x.beginPath();x.moveTo(last[0],last[1]);x.lineTo(p[0],p[1]);x.stroke();last=p};
+ cv.onpointerup=cv.onpointercancel=()=>{last=null};
+ board.querySelector('.pal').onclick=e=>{const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.c){pc.c=t.dataset.c;board.querySelectorAll('.sw').forEach(s=>s.classList.toggle('on',s===t));const n={'#e63946':'đỏ','#ff7a1a':'cam','#ffd60a':'vàng','#2bb673':'xanh lá','#3a86ff':'xanh dương','#9b5de5':'tím','#f8a5c2':'hồng','#1d1a14':'đen','#ffffff':'trắng'}[pc.c];if(n)say('Màu '+n)}
+  else if(t.dataset.w)pc.w=+t.dataset.w;
+  else if(t.hasAttribute('data-ol')){const ks=Object.keys(OUT);pc.ol=(pc.ol+1)%(ks.length+1);$('#ol').innerHTML=pc.ol<ks.length?`<g fill="none" stroke="#1d1a14" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${OUT[ks[pc.ol]]}</g>`:''}
+  else if(t.hasAttribute('data-clr')){x.fillStyle='#fff';x.fillRect(0,0,r.width,r.height)}};
+}
+/* drag to silhouette */
+function pool2(){const an=Object.keys(ANIM).map(k=>GAMES.convat.items.find(i=>i.svg===ANIM[k]));const sh=GAMES.hinh.items;const a=ageMonths();return a<48?an:an.concat(sh)}
+function initGhep(){custom(true);const a=ageMonths(),n=a<36?3:a<48?4:5;const set=shuffle(pool2()).slice(0,n);let left=n;
+ setPrompt('Kéo hình vào đúng bóng');
+ board.innerHTML=`<div class="drag"><div class="row">${set.map(it=>`<div class="slot" data-n="${esc(it.n)}"><svg viewBox="0 0 100 100" class="sil">${it.svg}</svg></div>`).join('')}</div>
+ <div class="row">${shuffle(set).map(it=>`<div class="piece" data-n="${esc(it.n)}"><svg viewBox="0 0 100 100">${it.svg}</svg></div>`).join('')}</div></div>`;
+ board.querySelectorAll('.piece').forEach(pe=>{let sx=0,sy=0,on=false;
+  pe.onpointerdown=e=>{on=true;sx=e.clientX;sy=e.clientY;pe.setPointerCapture(e.pointerId);pe.classList.add('lift')};
+  pe.onpointermove=e=>{if(on)pe.style.transform=`translate(${e.clientX-sx}px,${e.clientY-sy}px) scale(1.08)`};
+  pe.onpointerup=e=>{if(!on)return;on=false;pe.classList.remove('lift');pe.style.visibility='hidden';const el=document.elementFromPoint(e.clientX,e.clientY);pe.style.visibility='';
+   const sl=el&&el.closest('.slot');const it=set.find(i=>i.n===pe.dataset.n);
+   if(sl&&sl.dataset.n===pe.dataset.n&&!sl.classList.contains('ok')){sl.classList.add('ok');sl.querySelector('svg').classList.remove('sil');pe.remove();chime(true);say(it.s||it.n);left--;
+    if(!left){setPrompt('Giỏi quá!');setTimeout(()=>{if(P.g==='ghep'&&P.left>0)initGhep()},2600)}}
+   else{pe.style.transform='';if(sl){chime(false);say('Chưa đúng, thử lại nhé')}}};
+ });
+}
+/* memory */
+function initLat(){custom(true);const a=ageMonths(),pairs=a<48?3:a<54?4:6;
+ const set=shuffle(GAMES.convat.items).slice(0,pairs);const cards=shuffle(set.concat(set).map((it,i)=>({it,i})));let open=[],found=0,lock=false;
+ setPrompt('Tìm hai thẻ giống nhau');
+ const c=pairs<=3?3:4;
+ board.innerHTML=`<div class="mem" style="grid-template-columns:repeat(${c},minmax(0,1fr))">${cards.map((k,j)=>`<button class="card" data-j="${j}" aria-label="Thẻ"></button>`).join('')}</div>`;
+ const els=[...board.querySelectorAll('.card')];
+ const show=(j,on)=>{els[j].classList.toggle('up',on);els[j].innerHTML=on?`<svg viewBox="0 0 100 100">${cards[j].it.svg}</svg>`:''};
+ els.forEach((el,j)=>el.onclick=()=>{if(lock||el.classList.contains('up'))return;show(j,true);open.push(j);say(cards[j].it.n);
+  if(open.length===2){const [p,q]=open;open=[];
+   if(cards[p].it===cards[q].it){found++;chime(true);els[p].classList.add('got');els[q].classList.add('got');
+    if(found===pairs){setPrompt('Con nhớ giỏi quá!');setTimeout(()=>{if(P.g==='lat'&&P.left>0)initLat()},2600)}}
+   else{lock=true;setTimeout(()=>{show(p,false);show(q,false);lock=false},1100)}}});
+}
+/* colour piano */
+const KEYS=[['Đô',262,'#e63946','A'],['Rê',294,'#ff7a1a','S'],['Mi',330,'#ffd60a','D'],['Fa',349,'#2bb673','F'],['Son',392,'#3a86ff','G'],['La',440,'#5e60ce','H'],['Si',494,'#9b5de5','J'],['Đố',523,'#f15bb5','K']];
+const SONG=[0,1,2,0,0,1,2,0,2,3,4,2,3,4];
+let song=-1;
+function playNote(f){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.35,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.9);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.95)}catch(e){}}
+function initDan(){custom(true);song=-1;setPrompt('Bấm phím màu nhé!');
+ board.innerHTML=`<div class="piano"><div class="keys">${KEYS.map((k,i)=>`<button class="key" data-k="${i}" style="background:${k[2]}"><b>${k[0]}</b><small>${k[3]}</small></button>`).join('')}</div>
+ <div class="pal" style="justify-content:center"><button class="tb" id="songBtn">Chơi theo bài “Kìa con bướm vàng”</button></div></div>`;
+ board.querySelector('.keys').onpointerdown=e=>{const t=e.target.closest('.key');if(t)hit(+t.dataset.k)};
+ $('#songBtn').onclick=()=>{song=0;setPrompt('Bấm phím đang nhảy nhé');mark()};
+}
+function mark(){board.querySelectorAll('.key').forEach((k,i)=>k.classList.toggle('next',song>=0&&SONG[song]===i))}
+function hit(i){const k=board.querySelectorAll('.key')[i];if(!k)return;playNote(KEYS[i][1]);k.classList.remove('hitk');void k.offsetWidth;k.classList.add('hitk');
+ if(song>=0){if(SONG[song]===i){song++;if(song>=SONG.length){song=-1;setPrompt('Hay quá! Cả nhà vỗ tay!');setTimeout(()=>chime(true),500)}}mark()}}
+document.addEventListener('keydown',e=>{if(!$('#play').classList.contains('on')||P.g!=='dan'||$('#rest').classList.contains('on'))return;
+ if(e.ctrlKey||e.metaKey||e.altKey)return;const u=e.key.toUpperCase();let i=KEYS.findIndex(k=>k[3]===u);
+ if(i<0&&/^[1-8]$/.test(e.key))i=+e.key-1;if(i<0&&e.key.length===1)i=Math.abs(hash(u))%8;if(i>=0){e.preventDefault();if(!e.repeat)hit(i)}});
+
+/* ---------- videos: curated by skill + parent-added ---------- */
+const VLS='be-lon-moi-ngay-video-v1';
+const V={pin:'',list:[],bad:{},swaps:[],hide:{}};
+try{Object.assign(V,JSON.parse(localStorage.getItem(VLS)||'{}'))}catch(e){}
+V.bad=V.bad||{};V.swaps=V.swaps||[];V.hide=V.hide||{};
+const vSave=()=>{try{localStorage.setItem(VLS,JSON.stringify(V))}catch(e){}};
+const LOCAL=(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&location.protocol==='http:')||(location.protocol==='https:'&&/\.github\.io$/.test(location.hostname));
+/* Each topic: main video first, then backups. Checked 13/12/2026: exists, embeddable, under 11 minutes. */
+const CUR=[
+ {k:'tho24',d:'tho',a:24,t:'Nhảy theo nhạc',tip:'Đứng dậy nhảy cùng bé, bắt chước động tác.',c:[['cuP5kAj_-24','Điệu nhảy chim cánh cụt'],['nIB1h3XxvXU','Điệu nhảy rừng xanh'],['C_nELcdB11A','Bánh xe của xe buýt'],['TGuemrisnJE','Bánh xe của xe buýt (bản khác)']]},
+ {k:'tinh24',d:'tinh',a:24,t:'Ngón tay khéo léo',tip:'Giơ từng ngón tay theo bài hát.',c:[['Qbac5fzw-iM','Gia đình ngón tay'],['PMZ8F_5o57k','Gia đình ngón tay cá mập']]},
+ {k:'ngon24',d:'ngon',a:24,t:'Con vật quanh bé',tip:'Dừng lại hỏi bé “Con gì đây? Kêu thế nào?”.',c:[['b-6R9naS-9A','Chú chó Bingo'],['MKoxImr0YgI','Bingo ở nông trại'],['kEGjihYOtgI','Động vật biển']]},
+ {k:'nhan24',d:'nhan',a:24,t:'Màu sắc',tip:'Sau khi xem, tìm đồ vật cùng màu trong nhà.',c:[['tndC5XjCpQM','Bài hát màu sắc'],['NRFg5xapZQA','Học sắc màu cùng Hogi'],['ie_g8WqRpgI','Những màu sắc đẹp xinh'],['GnoZJnE1STs','Nhịp điệu sắc màu']]},
+ {k:'camxuc24',d:'camxuc',a:24,t:'Cảm xúc của bé',tip:'Làm mặt vui, buồn theo video và gọi tên cảm xúc.',c:[['dd8EMmYcYsU','Khuôn mặt hài hước'],['FzJ_U3RTutc','Sẻ chia cảm xúc'],['HWsnJOf54z0','Vui lên đi!']]},
+ {k:'tulap24a',d:'tulap',a:24,t:'Đánh răng, rửa tay',tip:'Xem xong cùng bé đi đánh răng hoặc rửa tay thật.',c:[['JkwVpNnlNiM','Vâng vâng, chải răng nào'],['VpirhfUAaLk','Chải răng nào (bản khác)'],['AV0ATYpK9mo','Cùng rửa tay'],['UnvRPTFlTlE','Rửa tay với Cá mập con']]},
+ {k:'tulap24b',d:'tulap',a:24,t:'Đi tắm, ngồi bô',tip:'Xem trước giờ tắm hoặc khi bé tập ngồi bô.',c:[['W7Rqo6IRuBg','Bé đi tắm sạch sẽ'],['9GxQ-CPUDBg','Tập ngồi bô']]},
+ {k:'tho36',d:'tho',a:36,t:'Bé chơi thể thao',tip:'Ra sân thử động tác trong video.',c:[['sWxfP-ITyos','Bài hát Taekwondo'],['SefIqrQ7ZMc','Bài hát bóng đá'],['bb_jn4HdYK4','Điệu nhảy đóng băng']]},
+ {k:'tinh36',d:'tinh',a:36,t:'Vẽ tranh cùng bố mẹ',tip:'Chuẩn bị giấy bút, xem từng bước rồi dừng lại vẽ theo.',c:[['UpSS4kOmVrE','Học vẽ: ngôi nhà'],['s5q6f4kad9s','Học vẽ: thuyền buồm']]},
+ {k:'ngon36',d:'ngon',a:36,t:'Làm quen chữ cái',tip:'Tìm chữ vừa học trên bao bì, sách báo.',c:[['wNL8V_MlmTA','ABC vui từng giờ: chữ Â'],['3K8PMrXr0eA','ABC vui từng giờ: chữ G'],['J_TUD3sMODw','ABC vui từng giờ: ôn tập']]},
+ {k:'nhan36',d:'nhan',a:36,t:'Tập đếm',tip:'Đếm đồ vật thật sau khi xem.',c:[['vdeKLEzPCis','Tập đếm cùng chú Kiến Tím'],['RFXrPwsV1kM','123 ta cùng đếm: số 1'],['z7R92jNvfEk','123 ta cùng đếm: ôn tập'],['FvigNo3aD3Y','123 ta cùng đếm: số 10']]},
+ {k:'camxuc36',d:'camxuc',a:36,t:'Mẹ kể bé nghe',tip:'Hỏi bé “Nếu là con thì con làm gì?”.',c:[['AJM57jqmv5g','Bài học về phép lịch sự'],['QZGlLPBwjoY','Học cách lắng nghe'],['Ht_z0Vsnl2g','Vượt qua nỗi sợ'],['EsqheUKC6gs','Không chê cười người khác']]},
+ {k:'tulap36',d:'tulap',a:36,t:'Tự lập, làm việc nhà',tip:'Giao bé một việc nhà nhỏ ngay sau khi xem.',c:[['vGxK016OjNw','Chủ động làm việc nhà'],['O8mRPznBhCM','Tự phục vụ khi ở lớp']]},
+ {k:'antoan36',d:'tulap',a:36,t:'Kỹ năng an toàn',tip:'Bố mẹ xem cùng và nhắc lại quy tắc an toàn của nhà mình.',c:[['WU_ZOAKa47A','Khi bị lạc'],['Tvd_vH1qGAc','Khi bị bỏng'],['twdypKweTkw','Phòng tránh đuối nước']]}
+];
+const TV=[["truong",24,"jRe_Pz3ruE8","Ngày đầu tiên đi học"],["truong",24,"ZSO-YQhYZwA","Bài hát chuẩn bị đi học"],["truong",24,"4xKbKGnkOE4","Bài hát thầy cô giáo"],["truong",24,"KZBt73pgd10","Bài hát bữa trưa ở lớp"],["truong",24,"NvbOaa-1EWo","Thú cưng của lớp về nhà bạn"],["truong",24,"D8J-iMhO9Dw","Nếu bạn vui hãy vỗ tay"],["truong",24,"IBD-blfNlWc","Ngày đầu tiên đi học (bản khác)"],["truong",36,"A7DdDsoflDU","Ai đã lấy những tấm sticker?"],["banthan",36,"uM7R-WWfO3Q","Đôi bàn tay ngoan"],["banthan",36,"it9PkVrRBEo","Em Bống không rửa tay"],["truong",36,"N1Xl45DQCo8","Đi học đúng giờ"],["truong",36,"zm-zrqDtCtE","Học cách chào hỏi"],["truong",36,"IoJ5Nk_2dRs","Tình bạn"],["truong",36,"qAVecn8Qr_E","Ghen tị với bạn bè"],["truong",36,"Vy2se1-bBD8","Kỹ năng giao tiếp"],["truong",36,"RYP8Clr3PRo","Người bạn đặc biệt"],["banthan",24,"RCS_smPiC2s","Bài hát về cơ thể em bé"],["banthan",24,"Zqqfj4JLohs","Bài hát tắm"],["banthan",24,"mIdn4uHCtR0","Bài hát đi tắm"],["banthan",24,"sbTE6iZTM-k","Vâng vâng, bài hát rau"],["banthan",24,"iQDYwnSokds","Bài hát bữa sáng"],["banthan",24,"BtorAYtSCHU","Đuôi của Pinkfong đâu nhỉ?"],["banthan",24,"vtpeUy00lqg","Bài hát khuôn mặt hài hước"],["banthan",36,"hXfEH7iwRXo","Giữ gìn vệ sinh cơ thể"],["banthan",36,"Zimzq2I3etg","Hình tròn tự tin"],["banthan",36,"xE48kAOkfjQ","Đánh bạn là sai"],["banthan",36,"TxtwlOqeg5w","Con có thể đi cùng ai?"],["banthan",36,"0jNjA63fwmM","Không thay đồ nơi công cộng"],["giadinh",24,"judJmDw0Zr0","Bé muốn được như mẹ"],["giadinh",24,"FjtmixfKupw","Bữa sáng dành cho mẹ"],["giadinh",24,"vNB7GWOsmWY","Bài hát con gái của mẹ"],["giadinh",24,"5OxKaj0l5DY","Bài hát của chị"],["giadinh",24,"QkT5xO6fJQA","Ta đã đến nơi chưa?"],["giadinh",24,"yNRd4if7CAY","Ú òa"],["giadinh",24,"Mkk2jR2pyDQ","Đêm trước sinh nhật của JJ"],["giadinh",36,"Vdf2OYavx0o","Một ngày của mẹ"],["giadinh",36,"rYvOlBLnYnA","Giới thiệu người trong gia đình"],["giadinh",36,"1k9YUJ8OWag","Gọi tên người trong gia đình"],["giadinh",36,"ouwgvQqlo0Y","Học cách nhường nhịn"],["giadinh",36,"G89--VB8E_o","Múa cho mẹ xem"],["giadinh",36,"Y1frVUmhGn4","Tập múa: Múa cho mẹ xem"],["giadinh",36,"F-AK2UnHbVw","Giúp bố mẹ làm việc nhà"],["nghe",24,"1d6EyYb7grw","Bài hát bé bị ốm"],["nghe",24,"CFEifALk8pE","Bài hát khám bác sĩ"],["nghe",24,"Qyd3UHvJBrk","Khám bác sĩ ở trường"],["nghe",24,"nEFjIgiuct4","Hôm nay tôi làm đầu bếp"],["nghe",24,"ZGoSDox6axQ","Cá mập con thử các nghề"],["nghe",36,"V2pEkZlp0GY","Nghề nông dân"],["nghe",36,"h8z4eNXbtbE","Nghề bác sĩ"],["nghe",36,"BnSIqiOS994","Nghề công nhân xây dựng"],["nghe",36,"7HALFANL7N4","Nghề đầu bếp"],["nghe",36,"XR_I12E9tnA","Nghề giáo viên"],["nghe",36,"g7X6ym1KKq4","Nghề lính cứu hỏa"],["nghe",36,"zCxpVis59lo","Nghề phi công"],["nghe",36,"Ql945ITilgg","Nghề họa sĩ"],["nghe",36,"dqMCM_Nv_Yw","Nghề cầu thủ bóng đá"],["thucvat",24,"uryMT741_vc","Rap trái cây"],["thucvat",24,"YkDPr4nYDKI","Ăn chuối cùng gia đình khỉ"],["thucvat",24,"tuU2wOjLBg8","Biến hình thành trái cây"],["thucvat",24,"Udj6wFHXN9E","Món hầm rau thu hoạch"],["thucvat",36,"3Thyo5Eoo54","Cây húng chanh kì diệu"],["thucvat",36,"4YSRE3ZA1ms","Không ngắt hoa bẻ cành"],["thucvat",36,"PgH8rrz5yDY","Chuyện cây khế"],["thucvat",36,"LmMwdGb4kYQ","Cây tre trăm đốt"],["thucvat",36,"KE31JWJtWcE","Dạy bé yêu thiên nhiên"],["thucvat",36,"rt6Wjy7edjc","Cây ngọc lan trong vườn ông"],["tet",24,"EkOSW1VJBRM","Bài hát sinh nhật"],["tet",24,"vGL-YNpG0Dc","Sinh nhật JJ"],["tet",24,"b09FLk6rwmk","Chúc mừng năm mới, Cá mập con"],["tet",24,"D67HHYy2MRI","Quyết tâm năm mới của JJ"],["tet",36,"Q0xp4XIgpXo","Sự tích cây nêu ngày Tết"],["tet",36,"TZjAxi7z9qo","Bài hát Bé mở hội mừng xuân"],["tet",36,"fEvykthTIiM","Bài hát 12 con giáp"],["tet",36,"pcrp8AvU_vc","Trò chơi bốn mùa"],["dongvat",24,"tJsVdarKU1k","Động vật săn đêm"],["dongvat",24,"WBleOTLGvMQ","Thế giới động vật"],["dongvat",24,"DP9nqAaWzWE","Sư tử"],["dongvat",24,"N7h3ol8vf3g","Gia đình động vật"],["dongvat",24,"NbuJLBg5K0o","Con vật dễ thương"],["dongvat",24,"8d3z4QpUnrQ","Chú khỉ tinh nghịch"],["dongvat",24,"TNvwM_aWSu4","Ông MacDonald có trang trại"],["dongvat",24,"R1p2wVOWpOA","Baa baa cừu đen"],["dongvat",24,"hnOiPorOXyw","Khủng long bạo chúa"],["dongvat",24,"SHGWEUaljOI","Hoang mạc diệu kỳ"],["dongvat",36,"C1VnO31-e40","Thế giới kỳ diệu của Bool Bool (1)"],["dongvat",36,"PmMnzp27kxs","Thế giới kỳ diệu của Bool Bool (2)"],["dongvat",36,"TKx7ewSwuTY","Thế giới kỳ diệu của Bool Bool (3)"],["dongvat",36,"xurMe7afcZQ","Thế giới kỳ diệu của Bool Bool (4)"],["dongvat",36,"x6KmWe4B9fw","Thế giới kỳ diệu của Bool Bool (5)"],["dongvat",36,"JK1nl5wWmWI","Thế giới kỳ diệu của Bool Bool (6)"],["dongvat",36,"GSVNupPHndA","Tạo hình con vật bằng bàn tay"],["dongvat",36,"S096jSXZAF8","Đố vui động vật trong rừng"],["dongvat",36,"W96FAjPgZlU","Động vật nào hát cao nhất?"],["giaothong",24,"wydUSEQUB_c","Bánh xe của xe buýt"],["giaothong",24,"vZ_f8h1GmZQ","Xe buýt cá mập"],["giaothong",24,"XXpQbhhAZ40","Xe cảnh sát"],["giaothong",24,"DxvtOQmGcmg","Xe lửa"],["giaothong",24,"fuhj1u90N-A","Tàu hỏa siêu tốc"],["giaothong",24,"HpBkZ1i95iA","Cá mập con lái xe"],["giaothong",24,"enKqerSsXLI","Xe tải quái vật"],["giaothong",36,"Peycuu0ldog","Bài hát Từ một ngã tư đường phố"],["tunhien",24,"Yl17hYlyQCw","Mưa ơi hãy đi đi"],["tunhien",24,"uW6AhE9vS5A","Vâng vâng, mặc đồ đi mưa"],["tunhien",24,"KybSQupZTXI","Ngôi sao nhỏ lấp lánh"],["tunhien",24,"v1H_aMQHmhQ","Bài hát ngủ trưa"],["tunhien",36,"qWBrW2RdCAA","Thí nghiệm tạo mưa trong nhà"],["tunhien",36,"Gf3RmvbYyqo","Nước bốc hơi thế nào?"],["tunhien",36,"x1gqQcT9REs","Bài hát xứ sở cầu vồng"],["tunhien",36,"8YRpQ09CY-g","Bài hát đếm sao"],["tunhien",36,"R6kNV4FK5n8","Vòng tuần hoàn của nước"],["mauhe",24,"bXM22CNyLUU","Bài hát bãi biển"],["mauhe",24,"Y-EIhko4EXk","Bài hát bơi lội"],["mauhe",24,"H48bEPTXg-8","Vâng vâng, bài hát sân chơi"],["mauhe",24,"edFdrdwBgWU","Rối bóng"],["mauhe",24,"e1ajS2gRLAE","Cùng đi bắt cá"],["mauhe",24,"cDm_0a2kVh0","Cá mập con"],["mauhe",36,"HOTXvzIpQrw","Bài hát Bé yêu biển lắm"],["mauhe",36,"zgcKFj9Hh-I","Phòng tránh đuối nước ở nhà"],["mauhe",36,"ENRhOdrNabk","An toàn khi đi bơi mùa hè"],["mauhe",36,"WZxbkFojHtE","Đội cứu hộ biển xanh"],["mauhe",36,"D6MZWfmbqs0","Bài hát năm ngón tay xinh"],["amnhac",24,"7Tej7ydlARg","Những cây bút chì màu"],["amnhac",24,"TYHmCrDDzmk","Cùng lắc lư"],["amnhac",24,"msHJb8RFR7Y","Nhún nhảy: Nụ cười"],["amnhac",24,"oArMk1AOIkk","Bảy nốt nhạc vui"],["amnhac",36,"_Bo2WRT8JK4","Nốt Đô"],["amnhac",36,"5TuoEZ2rW3Y","Nốt Rê"],["amnhac",36,"LY-eshdRG9o","Nốt Mi"],["amnhac",36,"006FSAeLQY0","Nốt Sol"],["amnhac",36,"vwNKcU_22VE","Nốt La"],["amnhac",36,"nSPciYDLSaU","Bài hát Đồ Rê Mi"],["so",36,"E4SNFuVgIeY","123 ta cùng đếm: số 3"],["so",36,"CewVYdjJND0","123 ta cùng đếm (tập a)"],["so",36,"cczXFFEMf7c","123 ta cùng đếm (tập b)"],["so",36,"TBE98yMBkW4","123 ta cùng đếm (tập c)"],["so",36,"VazokgODwHI","123 ta cùng đếm (tập d)"],["so",36,"2UQLkqu_FWE","123 ta cùng đếm (tập e)"],["so",36,"iTRqqtfJ6d8","123 ta cùng đếm (tập f)"],["so",36,"v0leH574zk8","123 ta cùng đếm: số 7"],["chu",48,"TMj5RkpKsVk","Học chữ A"],["chu",48,"waszboqAEeY","Học chữ Ă"],["chu",48,"U7DG3s_BJYw","Học chữ B"],["chu",48,"7-A1EOpMOrE","Học chữ C"],["chu",48,"sud5FXR3Izw","Học chữ D"],["chu",48,"MRQhj79BvBo","Học chữ Đ"],["chu",48,"0qs3vIp-U4k","Học chữ E"],["chu",48,"6mLKDH0lBTY","Học chữ Ê"],["chu",48,"eaAMPkAaTNk","Học chữ G"],["chu",48,"1UYc1TomUSg","Học chữ I"],["chu",48,"NaMbSmZ1sCI","Học chữ K"],["chu",48,"LkAeTVZM38c","Học chữ L"],["chu",48,"wIXU3B0DB5A","Học chữ M"],["chu",48,"0jChQFbcAwY","Học chữ N"],["chu",48,"hpaaPclF7No","Học chữ O"],["chu",48,"tblYr-5RQpQ","Học chữ Ô"],["chu",48,"hwwEYQTPSrU","Học chữ U"],["chu",48,"Hcb3veDzKak","Học chữ Ư"],["chu",48,"hUZrD3OVlAU","Học chữ V"],["chu",48,"RrolarZsWDw","Học chữ CH"],["chu",48,"cpraH_pFGzs","Học chữ KH"],["chu",48,"2YeW2ar-_B0","Học chữ TR"],["chu",48,"rkhWuV0tHRE","Học chữ NGH"],["chu",48,"nQAhuoH0SYU","Ôn tập bảng chữ cái"]];
+const THEME={truong:{n:'Bé đến trường',m:[9]},banthan:{n:'Bản thân bé',m:[10]},giadinh:{n:'Gia đình',m:[11]},nghe:{n:'Nghề nghiệp',m:[12]},thucvat:{n:'Cây, hoa, quả',m:[1]},tet:{n:'Tết và mùa xuân',m:[2]},dongvat:{n:'Thế giới động vật',m:[3]},giaothong:{n:'Giao thông',m:[4]},tunhien:{n:'Nước và thiên nhiên',m:[5]},mauhe:{n:'Mùa hè vui khoẻ',m:[6,7,8]}};
+const QUARTER=[{n:'Khám phá thế giới xung quanh',d:['nhan','ngon']},{n:'An toàn và vận động',d:['tho','tulap']},{n:'Sẵn sàng đến trường',d:['tinh','tulap']},{n:'Bản thân và gia đình',d:['camxuc','ngon']}];
+let viewMonth=0;
+function curMonth(){return viewMonth||new Date().getMonth()+1}
+function themeOf(m){return Object.keys(THEME).find(k=>THEME[k].m.includes(m))}
+function quarterOf(m){return QUARTER[Math.floor((m-1)/3)]}
+function tvAgeOk(a){const g=ageMonths();return a===24?g<48:a===36?g>=36:g>=48}
+function themeList(t){const all=TV.filter(x=>x[0]===t&&!V.bad[x[2]]);const ok=all.filter(x=>tvAgeOk(x[1]));return ok.length>=6?ok:ok.concat(all.filter(x=>!tvAgeOk(x[1])&&x[1]!==48)).slice(0,Math.max(6,ok.length))}
+function rot(list,m,n){if(list.length<=n)return list;const s=((m-1)*n)%list.length;return list.slice(s).concat(list.slice(0,s)).slice(0,n)}
+const BADWHY={thumb:'Video không còn trên YouTube',100:'Video đã bị xoá hoặc để riêng tư',101:'Kênh không cho phát trong ứng dụng khác',150:'Kênh không cho phát trong ứng dụng khác',2:'Link video không hợp lệ',5:'Trình duyệt không phát được video'};
+function active(s){return s.c.find(([id])=>!V.bad[id])||null}
+function slotAgeOk(s){const a=ageMonths();return a<36?s.a===24:a<48?true:s.a===36}
+function markBad(id,why){if(V.bad[id])return;V.bad[id]={why:String(why),d:today()};
+ const s=CUR.find(x=>x.c.some(c=>c[0]===id));if(s){const nx=active(s);const old=s.c.find(c=>c[0]===id);V.swaps.unshift({d:today(),topic:s.t,from:old[1],to:nx?nx[1]:'',why:BADWHY[why]||'Lỗi phát video'})}
+ else{const tv=TV.find(x=>x[2]===id);if(tv){const left=TV.filter(x=>x[0]===tv[0]&&!V.bad[x[2]]).length;V.swaps.unshift({d:today(),topic:(THEME[tv[0]]||{n:tv[0]==='amnhac'?'Âm nhạc':tv[0]==='so'?'Tập đếm':'Chữ cái'}).n,from:tv[3],to:'video khác cùng chủ đề (còn '+left+')',why:BADWHY[why]||'Lỗi phát video'})}}
+ V.swaps=V.swaps.slice(0,30);
+ vSave();renderVideos()}
+const VCATS=[
+ {k:'tienganh',n:'Tiếng Anh',re:/tiếng anh|english|phonics|\babc song\b/i},
+ {k:'mausac',n:'Màu sắc, hình khối',re:/màu|sắc|cầu vồng|hình tròn|hình vuông|hình khối/i},
+ {k:'so',n:'Số đếm',th:['so'],re:/đếm|\bsố \d|123/i},
+ {k:'chu',n:'Chữ cái',th:['chu'],re:/chữ|abc/i},
+ {k:'dongvat',n:'Con vật',th:['dongvat'],re:/con vật|động vật|thú|chó|mèo|vịt|cá mập|khỉ|sư tử|cừu|khủng long|chim|kiến|bingo|trang trại|nông trại/i},
+ {k:'amnhac',n:'Âm nhạc, vận động',th:['amnhac'],re:/nhảy|múa|nốt|đồ rê mi|lắc lư|nhạc|taekwondo|bóng đá|thể thao/i},
+ {k:'kynang',n:'Kỹ năng sống',re:/rửa tay|chải răng|đánh răng|tắm|ngồi bô|vệ sinh|chào|lịch sự|lắng nghe|nhường|chia sẻ|sẻ chia|việc nhà|tự phục vụ|bạn|cảm xúc|vui lên|sợ|ghen|chê|đánh bạn|giúp|đúng giờ|giao tiếp|ngủ/i},
+ {k:'antoan',n:'An toàn',th:['giaothong'],re:/an toàn|lạc|bỏng|đuối nước|nguy hiểm|đi cùng ai|nơi công cộng|ngã tư|cứu hộ|cứu hỏa|cảnh sát/i},
+ {k:'giadinh',n:'Gia đình, trường lớp',th:['giadinh','truong','banthan'],re:/gia đình|mẹ|bố|chị|em bé|đi học|lớp|thầy cô/i},
+ {k:'tet',n:'Lễ, Tết, sinh nhật',th:['tet'],re:/tết|năm mới|trung thu|giáng sinh|sinh nhật/i},
+ {k:'nghe',n:'Nghề nghiệp, xe cộ',th:['nghe','giaothong'],re:/nghề|bác sĩ|đầu bếp|xe|tàu|phi công/i},
+ {k:'tunhien',n:'Thiên nhiên, khoa học',th:['thucvat','tunhien','mauhe','tet'],re:/cây|hoa|quả|trái cây|rau|mưa|nước|biển|sao|mùa|thí nghiệm|hoang mạc/i}];
+let vCat='',vShown=48;
+const LIB=window.LIB||[];
+const LCAT={f:'phim',E:'tienganh',m:'mausac',s:'so',c:'chu',d:'dongvat',n:'amnhac',k:'kynang',a:'antoan',g:'giadinh',j:'nghe',t:'tunhien',h:'tet'};
+const LCH={v:'VTV7 Kids',c:'CoComelon Tiếng Việt',m:'Moonbug Kids Tiếng Việt',p:'Pinkfong Tiếng Việt',b:'BabyBus Tiếng Việt',l:'Little Angel Tiếng Việt',S:'Super Simple Songs',P:'Pinkfong',H:'Hogi Pinkfong',N:'Numberblocks',E:'Sesame Street',q:'Heo Peppa Tiếng Việt',y:'Tayo Tiếng Việt',o:'Pororo Tiếng Việt',r:'Robocar POLI Tiếng Việt',Q:'Peppa Pig',B:'Bluey',D:"Daniel Tiger's Neighbourhood",G:'Hey Duggee',U:'Puffin Rock',O:'Octonauts',A:'Sarah and Duck',C:'Pocoyo',R:'Robocar POLI',L:'Blippi'};
+const libAgeOk=a=>ageMonths()>=a*12-6;
+const THCAT={truong:'giadinh',banthan:'kynang',giadinh:'giadinh',nghe:'nghe',thucvat:'tunhien',tet:'tet',dongvat:'dongvat',giaothong:'nghe',tunhien:'tunhien',mauhe:'tunhien'};
+function mix(list,seed){const a=list.slice();let x=seed*9301+49297;for(let i=a.length-1;i>0;i--){x=(x*9301+49297)%233280;const j=Math.floor(x/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function allVideos(){const seen=new Set(),out=[];const add=(id,t,th)=>{if(!id||seen.has(id)||V.bad[id])return;seen.add(id);out.push({id,t,th})};
+ TV.filter(x=>tvAgeOk(x[1])).forEach(x=>add(x[2],x[3],x[0]));
+ CUR.filter(s=>slotAgeOk(s)).forEach(s=>(s.c||[]).forEach(c=>add(c[0],c[1],s.d)));
+ TV.forEach(x=>add(x[2],x[3],x[0]));CUR.forEach(s=>(s.c||[]).forEach(c=>add(c[0],c[1],s.d)));
+ V.list.forEach(v=>add(v.id,v.t,'own'));
+ LIB.forEach(x=>{if(x[3][0]!=='f'&&libAgeOk(x[2])&&!seen.has(x[0])&&!V.bad[x[0]]){seen.add(x[0]);out.push({id:x[0],t:x[4],th:'lib',cs:x[3].split('').map(k=>LCAT[k])})}});return out}
+function catOf(v){if(v.cs)return v.cs;return VCATS.filter(c=>(c.th&&c.th.includes(v.th))||c.re.test(v.t||'')).map(c=>c.k)}
+function catItems(k){const c=VCATS.find(x=>x.k===k);const all=allVideos().filter(v=>catOf(v).includes(k));const mine=all.filter(v=>v.th!=='lib'),lib=mix(all.filter(v=>v.th==='lib'),curMonth()+new Date().getFullYear()*12);
+ return mine.concat(lib).map(v=>({id:v.id,t:v.t,own:v.th==='own'?1:0,sec:c.n}))}
+function hocItems(){return vCat?catItems(vCat):monthItems()}
+let vSrc='hoc',pCat='',pShown=48,bigPref=false;
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&$('#play').classList.contains('vmode')&&yt.it)$('#play').classList.toggle('vplay',bigPref)});
+const PVI='qyor';
+const PCATS=[{k:'',n:'Mới tháng này'},{k:'vi',n:'Lồng tiếng Việt'},{k:'en',n:'Tiếng Anh'},{k:'k',n:'Kỹ năng sống, cảm xúc'},{k:'a',n:'An toàn'}];
+function phimAll(){return LIB.filter(x=>x[3][0]==='f'&&libAgeOk(x[2])&&!V.bad[x[0]])}
+function phimItems(){const all=phimAll(),seed=curMonth()+new Date().getFullYear()*12;let l;
+ if(!pCat){const by={};mix(all,seed).forEach(x=>(by[x[1]]=by[x[1]]||[]).push(x));const ks=Object.keys(by).sort((a,b)=>(PVI.includes(b)?1:0)-(PVI.includes(a)?1:0));l=[];for(let i=0;l.length<all.length&&i<400;i++)ks.forEach(k=>{if(by[k][i])l.push(by[k][i])})}
+ else if(pCat==='vi')l=mix(all.filter(x=>PVI.includes(x[1])),seed);
+ else if(pCat==='en')l=mix(all.filter(x=>!PVI.includes(x[1])),seed);
+ else if(pCat==='k'||pCat==='a')l=mix(all.filter(x=>x[3].includes(pCat)),seed);
+ else l=mix(all.filter(x=>x[1]===pCat),seed);
+ return l.map(x=>({id:x[0],t:x[4],sec:LCH[x[1]]}))}
+let vList=[];
+function kidItems(){return vSrc==='phim'?phimItems():vSrc==='list'?vList:hocItems()}
+const MSV=[
+ [/đau hoặc buồn|an ủi|bình tĩnh|bố mẹ rời/i,/cảm xúc|feelings?|emotions?|buồn|khóc|vui lên|an ủi|calm|kind|daniel|đi học|mầm non|first day|sợ/i],
+ [/nhìn mặt bố mẹ/i,/cảm xúc|feelings?|khuôn mặt|face|vui|buồn/i],
+ [/sách|truyện|trang sách|kể/i,/truyện|kể chuyện|stor(y|ies)|book|cổ tích|sự tích/i],
+ [/bộ phận cơ thể|người có/i,/cơ thể|body|head|shoulders|khuôn mặt|face|tay|chân|eyes/i],
+ [/từ ghép|từ trở lên|50 từ|câu|nói|trò chuyện|hỏi|cử chỉ|từ chỉ mình|vần|bài hát, truyện/i,/tập nói|học nói|từ vựng|first words|words|talk|hello|xin chào|chào hỏi|đồng dao|vần|rhym/i],
+ [/màu/i,/màu|sắc màu|colou?rs?|rainbow|cầu vồng/i],
+ [/đếm|chữ số/i,/đếm|con số|số \d|count|numbers?|numberblock|123/i],
+ [/chữ cái/i,/chữ|abc|alphabet|phonics|letters?/i],
+ [/bóng/i,/bóng|ball|soccer|football/i],
+ [/chạy|nhảy|cầu thang|lò cò|bật/i,/nhảy|jump|run|dance|exercise|thể dục|vận động|hop|move|freeze/i],
+ [/thìa|dĩa|ăn|thức ăn|rót/i,/ăn|bữa|eat|lunch|breakfast|dinner|food|rau|vegetables?|yes yes/i],
+ [/quần áo|cúc|mặc|cởi/i,/mặc|quần áo|dressed|clothes|button|áo/i],
+ [/dọn|việc nhà|giúp|nếp quen/i,/dọn|việc nhà|clean ?up|tidy|giúp|help|chores/i],
+ [/chơi cạnh|chơi cùng|bạn|lượt|luật/i,/bạn|friends?|share|sharing|chia sẻ|nhường|lượt|turns?|play together/i],
+ [/giả vờ|nhân vật|khoe/i,/nghề|giả vờ|pretend|doctor|chef|bác sĩ|đầu bếp|make-believe/i],
+ [/nóng|nguy hiểm|tránh/i,/an toàn|safety|nóng|bỏng|nguy hiểm|careful|hot/i],
+ [/vẽ|bút|vòng tròn/i,/vẽ|draw|tô màu|bút|crayon|paint/i],
+ [/xâu|vặn|nút|công tắc|cầm|tay nắm|mở nắp/i,/ngón tay|finger|hands?|craft|thủ công|ghép|puzzle|block/i],
+ [/hát, múa|diễn|hát/i,/hát|múa|nhảy|dance|sing/i],
+ [/thời gian|hôm qua|buổi|việc đã xảy ra/i,/ngày|days?|morning|buổi sáng|thời gian|time|week|tuần/i],
+ [/tên mình/i,/tên|name|hello|chào/i],
+ [/giải quyết vấn đề|yêu cầu 2 bước|tập trung|điều gì xảy ra tiếp|dùng để làm gì/i,/vì sao|tại sao|khám phá|thí nghiệm|science|puzzle|đố|quiz|think|learn/i]];
+const DREG={tho:/nhảy|vận động|thể dục|dance|exercise|move/i,tinh:/vẽ|ngón tay|finger|craft|thủ công|draw/i,ngon:/từ vựng|words|bài hát|song|truyện|story/i,nhan:/màu|hình|đếm|count|shape|colou?r/i,camxuc:/cảm xúc|feelings?|bạn|friend|share/i,tulap:/rửa tay|đánh răng|chải răng|tắm|mặc|wash|brush|potty|ngồi bô|dọn/i};
+const PARENT=/dạy con|dạy bé|cha mẹ|bố mẹ nên|hướng dẫn/i;
+function vidsFor(re,maxAge,n,seed,cart){const pool=LIB.filter(x=>re.test(x[4])&&x[2]*12<=maxAge&&!V.bad[x[0]]&&(cart||x[3][0]!=='f'));const extra=TV.filter(x=>re.test(x[3])&&!V.bad[x[2]]).map(x=>[x[2],'t',x[1]/12,'',x[3]]);
+ const all=mix(extra.concat(pool),seed);const by={},out=[];all.forEach(x=>(by[x[1]]=by[x[1]]||[]).push(x));const VN='tvcmpblqyor';const ks=Object.keys(by).sort((a,b)=>(VN.includes(b)?1:0)-(VN.includes(a)?1:0));
+ all.filter(x=>PARENT.test(x[4])).slice(0,3).forEach(x=>out.push(x));
+ for(let i=0;out.length<n&&i<50;i++)ks.forEach(k=>{const x=by[k][i];if(x&&out.length<n&&!out.includes(x))out.push(x)});
+ return out.map(x=>({id:x[0],t:x[4],sec:PARENT.test(x[4])?'Hướng dẫn cho bố mẹ':'Cho bé xem'}))}
+function msVids(m){const hit=MSV.filter(([a])=>a.test(m.t)).map(([,b])=>b);const re=hit.length?new RegExp(hit.map(r=>r.source).join('|'),'i'):DREG[m.d];return vidsFor(re,Math.max(m.mo,36),10,m.mo+m.t.length,m.d==='camxuc')}
+const GV={convat:[/con vật|động vật|animals?|chó|mèo|vịt|farm|nông trại|bingo/i,24],mausac:[/màu|colou?rs?|rainbow|cầu vồng/i,24],hinh:[/hình|shapes?|circle|square|triangle/i,24],dem:[/đếm|count|numbers?|123|numberblock/i,36],chuso:[/số|numbers?|numberblock|count/i,48],
+ ve:[/vẽ|draw|tô màu|paint|crayon|bút/i,36],ghep:[/ghép|puzzle|hình|shapes?/i,36],lat:[/trí nhớ|memory|matching|con vật|animals?/i,36],dan:[/đàn|nốt|đồ rê mi|piano|instruments?|nhạc cụ|xylophone|drum/i,36]};
+function openPick(title,list){vList=list;$('#vPickT').textContent=title;$('#vPickN').textContent=LOCAL?`${list.length} video. Video có nhãn “Hướng dẫn cho bố mẹ” để bố mẹ xem trước rồi làm theo cùng bé.`:'Trang online này không phát được video. Mở app bằng Mo app.bat trong thư mục be-lon-moi-ngay.';
+ $('#vPickG').innerHTML=list.map((v,i)=>`<button class="vt" data-v="${i}">${thumb(v.id)}<small class="vtag">${esc(v.sec)}</small><span>${esc(v.t||'Video')}</span></button>`).join('')||'<p class="mut">Chưa có video phù hợp.</p>';$('#vPick').hidden=false}
+$('#vPickX').addEventListener('click',()=>{$('#vPick').hidden=true});
+$('#vPickG').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b||!LOCAL)return;const it=vList[+b.dataset.v];$('#vPick').hidden=true;vSrc='list';if(it)startPlay('video',it)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-msv],[data-gv]');if(!b)return;e.preventDefault();
+ if(b.dataset.msv){const m=M.find(x=>x.id===b.dataset.msv);if(m)openPick('Mốc: '+m.t,msVids(m))}
+ else{const k=b.dataset.gv,g=GAMES[k]||PC[k],[re,mx]=GV[k];openPick('Video cho trò '+g.name,vidsFor(re,Math.max(mx,ageMonths()+6),12,k.length*7))}});
+$('#gvids').innerHTML=Object.keys(GV).map(k=>`<button class="chip" type="button" data-gv="${k}">▶ ${esc((GAMES[k]||PC[k]).name)}</button>`).join('');
+
+function renderPhim(){$('#pNote').hidden=LOCAL;const all=phimAll(),cnt={};all.forEach(x=>{cnt[x[1]]=(cnt[x[1]]||0)+1;cnt[PVI.includes(x[1])?'vi':'en']=(cnt[PVI.includes(x[1])?'vi':'en']||0)+1;if(x[3].includes('k'))cnt.k=(cnt.k||0)+1;if(x[3].includes('a'))cnt.a=(cnt.a||0)+1});cnt['']=all.length;
+ const shows=Object.keys(LCH).filter(k=>cnt[k]&&'qyorQBDGUOACRL'.includes(k)).sort((a,b)=>(PVI.includes(b)?1:0)-(PVI.includes(a)?1:0));
+ $('#pCats').innerHTML=PCATS.concat(shows.map(k=>({k,n:LCH[k]}))).filter(c=>cnt[c.k]).map(c=>`<button data-cat="${c.k}"${pCat===c.k?' class="on"':''}>${esc(c.n)}<small>${cnt[c.k]}</small></button>`).join('');
+ const l=phimItems();$('#pGrid').innerHTML=l.length?l.slice(0,pShown).map((v,i)=>`<button class="vt" data-v="${i}">${thumb(v.id)}${pCat&&pCat.length===1&&!'ka'.includes(pCat)?'':`<small class="vtag">${esc(v.sec)}</small>`}<span>${esc(v.t||'Video')}</span></button>`).join('')+(l.length>pShown?`<button class="btn ghost vmore" id="pMore">Xem thêm phim (còn ${l.length-pShown})</button>`:''):'<p class="mut">Chưa có phim phù hợp tuổi bé.</p>'}
+$('#pCats').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;pCat=b.dataset.cat;pShown=48;renderPhim()});
+$('#pGrid').addEventListener('click',e=>{if(e.target.closest('#pMore')){pShown+=48;renderPhim();return}const b=e.target.closest('[data-v]');if(!b)return;
+ if(!LOCAL){$('#pNote').scrollIntoView({block:'center'});return}vSrc='phim';const it=phimItems()[+b.dataset.v];if(it)startPlay('video',it)});
+function monthItems(){const l=[],m=curMonth(),th=themeOf(m),q=quarterOf(m);
+ if(!V.hide['m_'+th])themeList(th).slice(0,12).forEach(x=>l.push({id:x[2],t:x[3],sec:'Chủ đề tháng '+m+': '+THEME[th].n}));
+ const cs=CUR.filter(s=>!V.hide[s.k]&&slotAgeOk(s)).sort((a,b)=>(q.d.includes(b.d)?1:0)-(q.d.includes(a.d)?1:0));
+ for(const s of cs){const v=active(s);if(v)l.push({id:v[0],t:v[1],k:s.k,d:s.d,topic:s.t+(q.d.includes(s.d)?' · trọng tâm quý':''),tip:s.tip,sec:'Kỹ năng · quý '+Math.ceil(m/3)+': '+q.n})}
+ const pick=(k,n,sec)=>{if(V.hide['m_'+k])return;rot(TV.filter(x=>x[0]===k&&tvAgeOk(x[1])&&!V.bad[x[2]]),m,n).forEach(x=>l.push({id:x[2],t:x[3],sec}))};
+ pick('amnhac',3,'Âm nhạc tháng này');pick('so',3,'Chữ và số tháng này');pick('chu',3,'Chữ và số tháng này');
+ const have=new Set(l.map(v=>v.id));const lk=THCAT[th];
+ const lb=(code,n,sec)=>rot(mix(LIB.filter(x=>x[3].includes(code)&&libAgeOk(x[2])&&!V.bad[x[0]]&&!have.has(x[0])),new Date().getFullYear()),m,n).forEach(x=>{have.add(x[0]);l.push({id:x[0],t:x[4],sec})});
+ if(!V.hide['m_'+th]){const code=Object.keys(LCAT).find(k=>LCAT[k]===lk);if(code)lb(code,12,'Thêm video chủ đề '+THEME[th].n)}
+ lb('E',8,'Tiếng Anh tháng này');
+ V.list.forEach(v=>{if(!V.bad[v.id])l.push({id:v.id,t:v.t,own:1,sec:'Bố mẹ thêm'})});return l}
+function checkThumbs(){if(!LOCAL)return;const now=today();
+ for(const [id,b] of Object.entries(V.bad))if(b.why==='thumb'&&(new Date(now)-new Date(b.d))/864e5>=14)delete V.bad[id];
+ const seen=new Set();CUR.forEach(s=>s.c.forEach(c=>seen.add(c[0])));hocItems().slice(0,vShown).forEach(v=>seen.add(v.id));
+ seen.forEach(id=>{if(V.bad[id])return;const im=new Image();im.onload=()=>{if(im.naturalWidth===120)markBad(id,'thumb')};im.src=`https://i.ytimg.com/vi/${id}/mqdefault.jpg`})}
+function ytId(u){u=String(u).trim();if(/^[\w-]{11}$/.test(u))return u;const m=u.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/);return m?m[1]:''}
+let unlocked=false;
+function thumb(id){return LOCAL?`<img src="https://i.ytimg.com/vi/${esc(id)}/mqdefault.jpg" alt="">`:'<span class="vph">▶</span>'}
+function renderVideos(){
+ $('#vNote').hidden=LOCAL;
+ const av=allVideos(),cnt={};av.forEach(v=>catOf(v).forEach(k=>cnt[k]=(cnt[k]||0)+1));
+ $('#vCats').innerHTML=`<button data-cat=""${vCat?'':' class="on"'}>Gợi ý tháng này</button>`+VCATS.filter(c=>cnt[c.k]).map(c=>`<button data-cat="${c.k}"${vCat===c.k?' class="on"':''}>${esc(c.n)}<small>${cnt[c.k]}</small></button>`).join('');
+ const l=hocItems();
+ let last='';$('#vGrid').innerHTML=l.length?l.slice(0,vShown).map((v,i)=>{const h=v.sec!==last?`<h4 class="vsec">${esc(v.sec)}</h4>`:'';last=v.sec;return h+`<button class="vt" data-v="${i}" ${v.d?`style="--c:var(--${v.d})"`:''}>${thumb(v.id)}${v.topic?`<small class="vtag">${esc(v.topic)}</small>`:''}<span>${esc(v.t||'Video')}</span>${v.tip?`<small class="vtip">${esc(v.tip)}</small>`:''}</button>`}).join('')+(l.length>vShown?`<button class="btn ghost vmore" id="vMore">Xem thêm video (còn ${l.length-vShown})</button>`:''):'<p class="mut">Chưa có video nào.</p>';
+ const m=curMonth();$('#vNow').textContent=`Tháng ${m}: ${THEME[themeOf(m)].n} · Quý ${Math.ceil(m/3)}: ${quarterOf(m).n} · ${l.length} video cho bé`;
+ $('#vPlan').innerHTML=Array.from({length:12},(_,i)=>i+1).map(mm=>{const t=themeOf(mm);const n=themeList(t).length;return `<tr${mm===m?' class="cur"':''}><td>Tháng ${mm}</td><td>Quý ${Math.ceil(mm/3)}: ${esc(quarterOf(mm).n)}</td><td>${esc(THEME[t].n)}</td><td class="num">${n}</td><td><label class="mut"><input type="checkbox" data-vshow="m_${t}"${V.hide['m_'+t]?'':' checked'}> hiện</label></td></tr>`}).join('');
+ $('#vAdmin').hidden=!unlocked;
+ $('#vLock').textContent=unlocked?'Khoá lại':'Quản lý video (bố mẹ)';
+ $('#vCur').innerHTML=CUR.map(s=>{const v=active(s);const left=s.c.filter(c=>!V.bad[c[0]]).length;
+  return `<li><label style="display:flex;gap:8px;align-items:center;flex:1"><input type="checkbox" data-vshow="${s.k}"${V.hide[s.k]?'':' checked'}><span><b>${esc(s.t)}</b> <small class="mut">${s.a===24?'2–3 tuổi':'3–5 tuổi'} · ${DOM[s.d]} · ${v?esc(v[1]):'hết video dự phòng'} · còn ${left}/${s.c.length}</small></span></label></li>`}).join('');
+ $('#vSwaps').innerHTML=V.swaps.length?V.swaps.map(w=>`<li>${esc(fmtD(w.d))} · <b>${esc(w.topic)}</b>: “${esc(w.from)}” lỗi (${esc(w.why)}) → ${w.to?'đã thay bằng “'+esc(w.to)+'”':'hết video dự phòng, bố mẹ hãy thêm video thay thế'}</li>`).join(''):'<li class="mut">Chưa có video nào phải thay.</li>';
+ $('#vList').innerHTML=V.list.map((v,i)=>`<li><span>${esc(v.t||'Video '+(i+1))} <small class="mut">${esc(v.ch||v.id)}${v.ok?' · bố mẹ tự duyệt':''}${V.bad[v.id]?' · lỗi: '+esc(BADWHY[V.bad[v.id].why]||'không phát được'):''}</small></span><button class="btn ghost" data-vup="${i}" aria-label="Lên">↑</button><button class="btn ghost" data-vdel="${i}">Xoá</button></li>`).join('')||'<li class="mut">Chưa thêm video riêng.</li>';
+}
+function pinDlg(){const d=$('#pinDlg');$('#pinMsg').textContent=V.pin?'Nhập mã PIN của bố mẹ':'Đặt mã PIN 4 số cho bố mẹ (bé không biết)';$('#pinIn').value='';d.hidden=false;$('#pinIn').focus()}
+$('#vLock').addEventListener('click',()=>{if(unlocked){unlocked=false;renderVideos()}else pinDlg()});
+$('#pinCancel').addEventListener('click',()=>{$('#pinDlg').hidden=true});
+$('#pinForm').addEventListener('submit',e=>{e.preventDefault();const p=$('#pinIn').value.trim();if(!/^\d{4}$/.test(p)){$('#pinMsg').textContent='PIN gồm đúng 4 chữ số';return}
+ if(!V.pin){V.pin=p;vSave()}else if(p!==V.pin){$('#pinMsg').textContent='Sai mã PIN, thử lại';$('#pinIn').value='';return}
+ unlocked=true;$('#pinDlg').hidden=true;renderVideos()});
+$('#vForm').addEventListener('submit',async e=>{e.preventDefault();if(!unlocked)return;const id=ytId($('#vUrl').value);
+ if(!id){$('#vMsg').textContent='Không đọc được link. Dán link dạng youtube.com/watch?v=… hoặc youtu.be/…';return}
+ if(V.list.some(v=>v.id===id)){$('#vMsg').textContent='Video này đã có trong danh sách.';return}
+ let t=$('#vTitle').value.trim(),ch='',known=false;$('#vMsg').textContent='Đang kiểm tra kênh…';
+ try{const r=await fetch('https://www.youtube.com/oembed?format=json&url='+encodeURIComponent('https://www.youtube.com/watch?v='+id));if(r.ok){const j=await r.json();known=true;ch=String(j.author_name||'').slice(0,80);if(!t)t=String(j.title||'').slice(0,80);if(!OKCH.test((j.author_name||'')+' '+(j.author_url||'')))ch=ch||'kênh lạ';else ch='✓ '+ch}}catch(err){}
+ const okCh=ch.startsWith('✓ '),own=$('#vOk').checked;
+ if(!okCh&&!own){$('#vMsg').textContent=known?`Video thuộc kênh “${ch}”, không nằm trong danh sách kênh đã duyệt. Nếu bố mẹ đã xem hết và đồng ý, đánh dấu ô xác nhận rồi bấm Thêm lại.`:'Không kiểm tra được kênh của video này (mạng hoặc video bị chặn nhúng). Nếu bố mẹ đã xem hết và đồng ý, đánh dấu ô xác nhận rồi bấm Thêm lại.';return}
+ delete V.bad[id];V.list.push({id,t,ch:ch.replace(/^✓ /,''),ok:!okCh});$('#vOk').checked=false;vSave();$('#vUrl').value='';$('#vTitle').value='';$('#vMsg').textContent='Đã thêm.';renderVideos();checkThumbs()});
+$('#vList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!unlocked)return;
+ if(b.dataset.vdel){V.list.splice(+b.dataset.vdel,1)}else if(b.dataset.vup){const i=+b.dataset.vup;if(i>0)[V.list[i-1],V.list[i]]=[V.list[i],V.list[i-1]]}vSave();renderVideos()});
+$('#vCur').addEventListener('change',e=>{const k=e.target.dataset.vshow;if(!k||!unlocked)return;if(e.target.checked)delete V.hide[k];else V.hide[k]=true;vSave();renderVideos()});
+$('#vCats').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;vCat=b.dataset.cat;vShown=48;renderVideos();checkThumbs()});
+$('#vMonth').addEventListener('change',e=>{viewMonth=+e.target.value;renderVideos();checkThumbs()});
+$('#vPlan').addEventListener('change',e=>{const k=e.target.dataset.vshow;if(!k||!unlocked)return;if(e.target.checked)delete V.hide[k];else V.hide[k]=true;vSave();renderVideos()});
+$('#vReset').addEventListener('click',()=>{if(!unlocked)return;V.bad={};vSave();renderVideos();checkThumbs()});
+$('#vPinNew').addEventListener('click',()=>{if(!unlocked)return;V.pin='';vSave();unlocked=false;renderVideos();pinDlg()});
+$('#vGrid').addEventListener('click',e=>{if(e.target.closest('#vMore')){vShown+=48;renderVideos();checkThumbs();return}const b=e.target.closest('[data-v]');if(!b)return;
+ if(!LOCAL){$('#vNote').scrollIntoView({block:'center'});return}vSrc='hoc';const it=hocItems()[+b.dataset.v];if(it)startPlay('video',it)});
+let ytReady=null,player=null;
+function loadYT(){if(ytReady)return ytReady;ytReady=new Promise(res=>{if(window.YT&&YT.Player)return res(true);window.onYouTubeIframeAPIReady=()=>res(true);const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>res(false);document.head.appendChild(s);setTimeout(()=>res(!!(window.YT&&YT.Player)),8000)});return ytReady}
+function endScreen(msg){$('#play').classList.remove('vplay','vpaused');board.style.gridTemplateColumns='';const cur=yt.it;player=null;clearInterval(yt.iv);clearTimeout(yt.to);yt.win=null;yt.it=null;yt.ended=true;setPrompt(msg||'Xem tiếp video nào?');const l=kidItems();
+ let s=cur?l.findIndex(v=>v.id===cur.id)+1:0;if(s<0||s>=l.length)s=0;const ord=l.map((v,i)=>i).slice(s).concat(l.map((v,i)=>i).slice(0,s)).slice(0,24);
+ board.innerHTML=`<div class="vend"><div class="vg">${ord.map((i,n)=>{const v=l[i];return `<button class="vt${n<3?' next':''}" data-pick="${i}">${thumb(v.id)}<span>${esc(v.t||'Video')}</span></button>`}).join('')}</div></div>`;
+ board.querySelector('.vg').onclick=e=>{const b=e.target.closest('[data-pick]');if(b)initVideo(kidItems()[+b.dataset.pick])}}
+/* player: YouTube embed driven by postMessage; every click lands on our shield, never on YouTube's own UI */
+const YTO='https://www.youtube-nocookie.com';
+const OKCH=/vtv7|cocomelon|moonbug|pinkfong/i;
+let yt={win:null,state:-1,t:0,d:0,ready:false,iv:null,it:null};
+function ytCmd(func,args){try{yt.win&&yt.win.postMessage(JSON.stringify({event:'command',func,args:args||[]}),YTO)}catch(e){}}
+function vFail(code){const it=yt.it;if(!it)return;markBad(it.id,code);if(P.g!=='video')return;
+ if(it.k){const s=CUR.find(x=>x.k===it.k);const nx=s&&active(s);if(nx)return initVideo({id:nx[0],t:nx[1],k:s.k})}
+ endScreen('Video này không xem được, chọn video khác nhé')}
+window.addEventListener('message',e=>{if(e.origin!==YTO||!yt.win||e.source!==yt.win)return;let d;try{d=JSON.parse(e.data)}catch(err){return}
+ if(d.event==='onReady'){yt.ready=true;clearInterval(yt.iv)}
+ const inf=d.info;
+ if(d.event==='onError')return vFail(inf);
+ let st=null;if(d.event==='onStateChange')st=inf;else if(d.event==='infoDelivery'&&inf){if(typeof inf.playerState==='number')st=inf.playerState;if(typeof inf.currentTime==='number')yt.t=inf.currentTime;if(typeof inf.duration==='number'&&inf.duration>0)yt.d=inf.duration;yt.ready=true;clearInterval(yt.iv)}
+ if(st!==null&&st!==yt.state){yt.state=st;vUi()}
+ if(yt.seeking)return;
+ const bar=$('#vProg');if(bar&&yt.d)bar.style.width=Math.min(100,yt.t/yt.d*100)+'%';
+ const tm=$('#vTime');if(tm&&yt.d)tm.textContent=fmt(Math.floor(yt.t))+' / '+fmt(Math.floor(yt.d));
+ if(st===0||(yt.state===1&&yt.d>20&&yt.d-yt.t<=(yt.d>90?15:4))){ytCmd('pauseVideo');endScreen()}});
+function vUi(){const c=$('#vCover'),b=$('#vPP');if(!c)return;const playing=yt.state===1||yt.state===3;c.hidden=playing;$('#play').classList.toggle('vpaused',!playing);if(b)b.innerHTML=playing?'<svg viewBox="0 0 24 24" width="30" height="30"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg>':'<svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>'}
+function vToggle(){if(yt.state===1||yt.state===3)ytCmd('pauseVideo');else ytCmd('playVideo')}
+function initVideo(it){custom(true);$('#play').classList.add('vmode');board.style.gridTemplateColumns='';if(it){$('#play').classList.toggle('vplay',bigPref||!!document.fullscreenElement)}if(!it)return endScreen();P.vid=it;setPrompt(it.t||'Video');clearInterval(yt.iv);
+ clearTimeout(yt.to);yt={win:null,state:-1,t:0,d:0,ready:false,iv:null,it,to:null};
+ yt.to=setTimeout(()=>{if(!yt.ready&&yt.it===it&&P.g==='video')endScreen('Video chưa tải được, chọn video khác nhé')},12000);
+ const src=`${YTO}/embed/${encodeURIComponent(it.id)}?rel=0&fs=0&controls=0&disablekb=1&playsinline=1&iv_load_policy=3&cc_load_policy=0&enablejsapi=1&autoplay=1&origin=${encodeURIComponent(location.origin)}`;
+ board.innerHTML=`<div class="vwrap"><div class="vbox"><iframe id="yt" src="${src}" title="Video" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-presentation"></iframe>
+ <div class="vshield" id="vShield" aria-hidden="true"></div>
+ <button class="vpause" id="vCover" aria-label="Xem"><svg viewBox="0 0 100 100" width="130" height="130"><circle cx="50" cy="50" r="46" fill="#ffd84d"/><path d="M40 30l32 20-32 20z" fill="#1d1a14"/></svg><span>${esc(it.t||'Xem video')}</span></button></div>
+ <div class="vctl"><button class="vb" id="vPP" aria-label="Phát hoặc tạm dừng"></button><button class="vb" id="vRe" aria-label="Xem lại từ đầu"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M12 5a7 7 0 1 1-6.6 4.7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M4 4v6h6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+ <button class="vb" id="vBk" aria-label="Lùi 10 giây"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M11 6L5 12l6 6M19 6l-6 6 6 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="vseek" id="vSeek"><div class="vtrack"><i id="vProg"></i></div></div><button class="vb" id="vFw" aria-label="Tới 10 giây"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M13 6l6 6-6 6M5 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span id="vTime" class="vtime"></span>
+ <button class="vb" id="vList2" aria-label="Danh sách video"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+ <button class="vb" id="vBig" aria-label="Phóng to gần hết cửa sổ" title="Phóng to / thu nhỏ"><svg viewBox="0 0 24 24" width="28" height="28"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="2.2" fill="none"/><path d="M8 12h8M12 8v8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><button class="vb" id="vFs" aria-label="Toàn màn hình" title="Toàn màn hình"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>`;
+ vUi();
+ const ifr=$('#yt');
+ ifr.addEventListener('load',()=>{yt.win=ifr.contentWindow;let n=0;clearInterval(yt.iv);yt.iv=setInterval(()=>{if(yt.ready||++n>40)return clearInterval(yt.iv);try{yt.win.postMessage(JSON.stringify({event:'listening',id:1,channel:'widget'}),YTO)}catch(e){}},250)});
+ $('#vShield').onclick=vToggle;$('#vCover').onclick=()=>{ytCmd('playVideo');if(!yt.ready)setTimeout(()=>ytCmd('playVideo'),600)};
+ $('#vPP').onclick=vToggle;
+ const sk=$('#vSeek');let drag=false;const at=e=>{const r=sk.getBoundingClientRect();return Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))};
+ const show=f=>{if(!yt.d)return;$('#vProg').style.width=f*100+'%';$('#vTime').textContent=fmt(Math.floor(f*yt.d))+' / '+fmt(Math.floor(yt.d))};
+ sk.onpointerdown=e=>{if(!yt.d)return;drag=true;sk.setPointerCapture(e.pointerId);yt.seeking=true;show(at(e))};
+ sk.onpointermove=e=>{if(drag)show(at(e))};
+ sk.onpointerup=e=>{if(!drag)return;drag=false;const f=at(e),t=Math.min(f*yt.d,Math.max(0,yt.d-20));yt.t=t;ytCmd('seekTo',[t,true]);ytCmd('playVideo');setTimeout(()=>yt.seeking=false,800)};
+ const jump=d=>{if(!yt.d)return;const t=Math.max(0,Math.min(yt.t+d,yt.d-20));yt.t=t;yt.seeking=true;ytCmd('seekTo',[t,true]);setTimeout(()=>yt.seeking=false,800)};
+ $('#vBk').onclick=()=>jump(-10);$('#vFw').onclick=()=>jump(10);$('#vRe').onclick=()=>{ytCmd('seekTo',[0,true]);ytCmd('playVideo')};
+ $('#vList2').onclick=()=>{ytCmd('pauseVideo');endScreen('Chọn video nhé')};
+ $('#vBig').onclick=()=>{bigPref=!$('#play').classList.contains('vplay');$('#play').classList.toggle('vplay',bigPref);if(!bigPref&&document.fullscreenElement)try{document.exitFullscreen()}catch(e){}};
+ $('#vFs').onclick=()=>{const el=$('#play');try{if(document.fullscreenElement){document.exitFullscreen();$('#play').classList.toggle('vplay',bigPref)}else{el.requestFullscreen();$('#play').classList.add('vplay')}}catch(e){}};
+}
+
+/* ---------- play session ---------- */
+const P={g:null,mode:'exp',target:null,left:0,iv:null,busy:false};
+function cols(n){const w=innerWidth,h=innerHeight-170;let best=1,bs=0;for(let c=1;c<=n;c++){const r=Math.ceil(n/c);const s=Math.min(w/c,h/r);if(s>bs){bs=s;best=c}}return {c:best,s:Math.min(bs-24,260)}}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function layout(list){const {c,s}=cols(list.length);const b=$('#board');b.style.gridTemplateColumns=`repeat(${c},${Math.max(90,s)}px)`;
+ b.innerHTML=list.map(it=>`<button class="item" data-n="${esc(it.n)}" aria-label="${esc(it.n)}"><svg viewBox="0 0 100 100">${it.svg}</svg></button>`).join('')}
+function setPrompt(t){$('#ptext').textContent=t}
+function round(){
+ const g=GAMES[P.g];
+ const its=items(g);if(P.mode==='exp'){P.target=null;setPrompt('Chạm vào hình nhé!');layout(its);return}
+ const no=ageMonths()<36?3:4;const opts=shuffle(its).slice(0,no);P.target=opts[Math.floor(Math.random()*no)];
+ const q=g.ask(P.target.n);setPrompt(q);layout(opts);say(q);
+}
+function tap(btn){
+ if(P.busy)return;const g=GAMES[P.g];const it=g.items.find(i=>i.n===btn.dataset.n);if(!it)return;
+ btn.classList.remove('ok','no');void btn.offsetWidth;
+ if(P.mode==='exp'){btn.classList.add('ok');setPrompt(it.n);say(it.s);return}
+ if(it===P.target){btn.classList.add('ok');chime(true);setPrompt('Đúng rồi! '+it.n);say('Đúng rồi! '+it.s);P.busy=true;setTimeout(()=>{P.busy=false;if(P.left>0)round()},2200)}
+ else{btn.classList.add('no');chime(false);say('Chưa đúng, thử lại nhé')}
+}
+function fmt(s){return Math.floor(s/60)+':'+pad(s%60)}
+function startPlay(k,vi){
+ P.g=k;P.left=(S.profile.limit||10)*60;P.mode='exp';
+ $('#mExp').classList.add('on');$('#mQuiz').classList.remove('on');
+ $('#rest').classList.remove('on');$('#play').classList.add('on');$('#clock').textContent=fmt(P.left);
+ $('#play').classList.remove('vmode');const G=GAMES[k]||PC[k]||{name:'xem video'};
+ if(k==='video'){initVideo(vi)}else if(PC[k]){({ve:initPaint,ghep:initGhep,lat:initLat,dan:initDan})[k]()}else{custom(false);round()}
+ if(k!=='video')say('Mình cùng chơi '+G.name.toLowerCase()+' nhé!');
+ clearInterval(P.iv);
+ P.iv=setInterval(()=>{if(document.hidden)return;P.left--;const t=today();S.screen[t]=(S.screen[t]||0)+1;scrDirty=true;$('#clock').textContent=fmt(Math.max(0,P.left));if(P.left%15===0)saveScreen();
+  if(P.left<=0){clearInterval(P.iv);saveScreen();if(P.g==='video'){player=null;yt.win=null;board.innerHTML=''}$('#rest').classList.add('on');say('Hết giờ chơi rồi! Mình cất máy, đi chơi với bố mẹ nhé.')}},1000);
+}
+function stopPlay(){$('#play').classList.remove('vmode','vplay','vpaused');try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}clearInterval(P.iv);saveScreen();if(P.g==='video'){player=null;yt.win=null;board.innerHTML=''}$('#play').classList.remove('on');try{speechSynthesis.cancel()}catch(e){};if(tts)try{tts.stop()}catch(e){};renderScreen()}
+$('#games').addEventListener('click',e=>{const t=e.target.closest('[data-g]');if(t)startPlay(t.dataset.g)});
+$('#games2').addEventListener('click',e=>{const t=e.target.closest('[data-g]');if(t)startPlay(t.dataset.g)});
+$('#board').addEventListener('click',e=>{if(PC[P.g]||P.g==='video')return;const t=e.target.closest('.item');if(t)tap(t)});
+$('#mExp').addEventListener('click',()=>{P.mode='exp';$('#mExp').classList.add('on');$('#mQuiz').classList.remove('on');round()});
+$('#mQuiz').addEventListener('click',()=>{P.mode='quiz';$('#mQuiz').classList.add('on');$('#mExp').classList.remove('on');round()});
+$('#spk').addEventListener('click',()=>{if(P.target)say(GAMES[P.g].ask(P.target.n));else say($('#ptext').textContent)});
+function holdBtn(el,fn){let t=null;const go=e=>{e.preventDefault();el.classList.add('go');t=setTimeout(()=>{el.classList.remove('go');fn()},1500)};const stop=()=>{clearTimeout(t);el.classList.remove('go')};
+ el.addEventListener('pointerdown',go);['pointerup','pointerleave','pointercancel'].forEach(x=>el.addEventListener(x,stop));
+ el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){if(!el.classList.contains('go'))go(e)}});el.addEventListener('keyup',stop);el.addEventListener('contextmenu',e=>e.preventDefault())}
+holdBtn($('#exit'),stopPlay);holdBtn($('#exit2'),stopPlay);
+window.addEventListener('resize',()=>{if($('#play').classList.contains('on')&&!PC[P.g]&&P.g!=='video'){const n=$('#board').children.length;const {c,s}=cols(n);$('#board').style.gridTemplateColumns=`repeat(${c},${Math.max(90,s)}px)`}});
+
+$('#vMonth').insertAdjacentHTML('beforeend',Array.from({length:12},(_,i)=>`<option value="${i+1}">Tháng ${i+1}</option>`).join(''));
+route();render();initDb();renderVideos();renderPhim();checkThumbs();
+}
+</script>
+</body>
+</html>
