@@ -1,0 +1,17 @@
+AV={
+'t1':r'bóng đá|đá bóng|soccer|football','t2':r'nhảy|jump|hop','t3':r'thăng bằng|balance|đi bộ|walking|tiptoe|kiễng chân','t4':r'bắt chước con vật|animal (moves|dance|actions)|move like|như con|walk like|vịt|ếch|gấu',
+'t5':r'cầu thang|stairs?|leo|climb','t6':r'ném|throw|bóng|ball','f1':r'surprise|bất ngờ|trứng|quà|open shut','f2':r'xâu|hạt|beads?|vòng tay|necklace|thủ công|craft',
+'f3':r'vẽ|draw|crayon|bút sáp|tô màu','f4':r'đất nặn|nặn|play-?doh|clay|dough','f5':r'sticker|dán|craft|thủ công','f6':r'ngón tay|finger|gắp|kẹp|tweez|thủ công',
+'n1':r'con gì|con vật|animals?|sách|book|truyện','n2':r'tập nói|học nói|từ vựng|first words|words|talk','n3':r'đồng dao|một con vịt|nu na|vỗ tay|clap|finger family|gia đình ngón tay','n4':r'trong nhà|ngôi nhà|my house|house|home|đồ vật|phòng',
+'n5':r'một ngày|ngày của|my day|buổi sáng|morning|bedtime|đi ngủ','n6':r'điện thoại|phone|gọi điện|ông bà|grandma|grandpa|bà ơi','c1':r'màu|colou?rs?|rainbow|sắc màu','c2':r'trốn tìm|hide and seek|where is|ở đâu|peek|đâu rồi',
+'c3':r'ghép hình|puzzle|xếp hình|ghép','c4':r'đếm|count(ing)?|numbers? song|123','c5':r'nấu ăn|đầu bếp|cook(ing)?|chef|bếp|kitchen','c6':r'to nhỏ|lớn bé|big and small|big|small|opposites?|trái nghĩa',
+'e1':r'cảm xúc|feelings?|emotions?|khuôn mặt|face|vui lên|buồn','e2':r'đến lượt|lượt|take turns?|turns?|nhường|chia sẻ|share','e3':r'bạn|friends?|play together|chơi cùng','e4':r'hít thở|thở|breath(e|ing)?|bình tĩnh|calm|yoga|thư giãn',
+'e5':r'việc nhà|giúp bố mẹ|giúp mẹ|helping|help|chores|dọn','e6':r'tạm biệt|goodbye|bye|đi học|đi làm|nhớ mẹ|miss','s1':r'tự ăn|bữa ăn|ăn cơm|ăn rau|eat|lunch|breakfast|dinner|food|vegetables?|yes yes',
+'s2':r'mặc|quần áo|cởi|dressed|clothes|getting ready','s3':r'rửa tay|wash (your )?hands|handwash|xà phòng|soap','s4':r'dọn|clean ?up|tidy|cất đồ chơi|dọn dẹp','s5':r'uống nước|uống|drink|water|cốc|cup',
+'s6':r'lựa chọn|chọn|choose|choices?|tự làm|tự lập',
+'T1':r'lò cò|nhảy|hop|jump|hopscotch','T2':r'bắt bóng|bóng|ball|catch','T3':r'vượt chướng ngại|chướng ngại|obstacle|leo|climb|chui|trèo|vận động','T4':r'xe đạp|đạp xe|bike|bicycle|tricycle|xe ba bánh',
+'F7':r'cắt|kéo|scissors|cut|thủ công|craft','F8':r'cúc|nút|button|mặc|dressed','F9':r'vẽ|draw|body|cơ thể|khuôn mặt|face','F10':r'tô màu|colou?ring|vẽ|draw|crayon|paint',
+'N7':r'kể chuyện|truyện|cổ tích|stor(y|ies)','N8':r'truyện|cổ tích|kể chuyện|stor(y|ies)|book','N9':r'vần|rhym|đồng dao|thơ|poem','N10':r'dùng để|đồ dùng|what is it|vì sao|tại sao|khám phá',
+'C7':r'đếm|count(ing)?|numbers?|numberblock','C8':r'trí nhớ|memory|biến mất|where is|ở đâu|trốn tìm','C9':r'quy luật|pattern|xếp|sắp xếp|sort','C10':r'hôm qua|hôm nay|ngày mai|days? of the week|thứ (hai|ba|tư|năm|sáu|bảy)|tuần|week|yesterday|tomorrow',
+'E7':r'trò chơi|games?|luật|rules|chơi cùng|play together|đến lượt','E8':r'bác sĩ|doctor|cô giáo|teacher|nghề|jobs?|đóng vai|pretend','E9':r'an ủi|giúp bạn|kind|tốt bụng|buồn|khóc|cảm xúc|feelings?|vui lên','E10':r'biểu diễn|hát|múa|dance|sing|concert|ca nhạc',
+'S7':r'ghép đôi|cặp|tất|socks?|matching|giống nhau','S8':r'mặc|quần áo|dressed|clothes|getting ready','S9':r'rót|dọn bàn|dọn|clean ?up|tidy|bữa ăn|giúp mẹ','S10':r'đánh răng|chải răng|brush|teeth|nha sĩ|dentist'}
