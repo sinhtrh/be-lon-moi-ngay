@@ -833,7 +833,7 @@ function initTrace(){initPaint();setPrompt('Tô chữ nào!');pc.w=16;
  const pal=board.querySelector('.pal');const ol=pal.querySelector('[data-ol]');if(ol)ol.remove();
  pal.insertAdjacentHTML('beforeend','<button class="tb" data-tr>Chữ khác ▶</button>');
  const cv=$('#cv'),x=cv.getContext('2d');
- const show=()=>{const [c,r]=TRL[trI%TRL.length];$('#ol').innerHTML=`<text x="50" y="58" text-anchor="middle" font-family="Baloo 2,Be Vietnam Pro,sans-serif" font-weight="800" font-size="62" fill="none" stroke="#9a8f74" stroke-width=".9" stroke-dasharray="2.2 1.6">${c}</text>`;setPrompt('Tô '+r);say('Mình cùng tô '+r)};
+ const show=()=>{const [c,r]=TRL[trI%TRL.length],bx=cv.getBoundingClientRect(),tall=bx.height>bx.width*1.1,ol=$('#ol');ol.setAttribute('viewBox',tall?'0 0 100 130':'0 0 100 70');ol.innerHTML=`<text x="50" y="${tall?100:58}" text-anchor="middle" font-family="Baloo 2,Be Vietnam Pro,sans-serif" font-weight="800" font-size="${tall?118:62}" fill="none" stroke="#9a8f74" stroke-width="${tall?1.2:.9}" stroke-dasharray="${tall?'3 2.2':'2.2 1.6'}">${c}</text>`;setPrompt('Tô '+r);say('Mình cùng tô '+r)};
  pal.addEventListener('click',e=>{const t=e.target.closest('[data-tr]');if(!t)return;trI++;const b=cv.getBoundingClientRect();x.fillStyle='#fff';x.fillRect(0,0,b.width,b.height);show()});
  show()}
 /* drag to silhouette */
