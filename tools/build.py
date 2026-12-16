@@ -1,6 +1,18 @@
 import sys, os, shutil, math, hashlib, json
 from PIL import Image, ImageDraw
 src, out = sys.argv[1], sys.argv[2]
+# ---- make the page run on older iPhones (iOS 12+, e.g. iPhone 7 Plus): lower JS syntax and CSS
+import subprocess, re as _re
+ESB='/home/user/jd/node_modules/.bin/esbuild'
+def _esb(code, loader):
+    r=subprocess.run([ESB,'--loader='+loader,'--target=safari12','--supported:destructuring=true','--charset=utf8','--log-level=error'],input=code.encode(),capture_output=True)
+    if r.returncode: raise SystemExit(r.stderr.decode())
+    return r.stdout.decode()
+def lower(html):
+    html=_re.sub(r'<script>([\s\S]*?)</script>',lambda m:'<script>'+_esb(m.group(1),'js')+'</script>',html)
+    html=_re.sub(r'<style>([\s\S]*?)</style>',lambda m:'<style>'+_esb(m.group(1),'css')+'</style>',html)
+    return html
+
 os.makedirs(out, exist_ok=True)
 s = open(os.path.join(src,'index.html'), encoding='utf-8').read()
 old = "const LOCAL=/^(localhost|127\\.0\\.0\\.1)$/.test(location.hostname)&&location.protocol==='http:';"
@@ -20,6 +32,7 @@ head = '''<link rel="manifest" href="manifest.webmanifest">
 assert s.count('</head>')==1
 s = s.replace('</head>', head)
 s = s.replace('content="width=device-width, initial-scale=1"', 'content="width=device-width, initial-scale=1, viewport-fit=cover"',1)
+s=lower(s)
 open(os.path.join(out,'index.html'),'w',encoding='utf-8').write(s)
 shutil.copy(os.path.join(src,'videos.js'), os.path.join(out,'videos.js'))
 aud=sorted(os.listdir(os.path.join(out,'a'))) if os.path.isdir(os.path.join(out,'a')) else []
