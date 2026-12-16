@@ -1663,6 +1663,31 @@ select {
     gap: 8px;
   }
 }
+#printBox {
+  display: none;
+}
+@media print {
+  body > *:not(#printBox) {
+    display: none !important;
+  }
+  #printBox {
+    display: block;
+    color: #000;
+    font: 14px/1.5 sans-serif;
+  }
+  #printBox h1 {
+    font-size: 22px;
+  }
+  #printBox h2 {
+    font-size: 16px;
+    margin: 14px 0 4px;
+  }
+  #printBox ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+}
 details.more {
   margin-top: 18px;
 }
@@ -2192,7 +2217,7 @@ details.more summary {
     <p class="mut" style="margin:0 0 12px">Mỗi lĩnh vực một trò chơi ngắn, không cần màn hình. Làm xong thì đánh dấu.</p>
     <div class="acts" id="todayActs"></div>
     <button class="btn ghost" id="shuffle" style="margin-top:12px">Đổi bộ gợi ý khác</button>
-    <div class="band" style="margin-top:24px"><div class="head"><h3>Cả nhà vừa cập nhật</h3><span class="mut" id="sync"></span></div><ul class="feed" id="feed"></ul></div>
+    <div class="band" id="feedBand" style="margin-top:24px" hidden><div class="head"><h3>Cả nhà vừa cập nhật</h3><span class="mut" id="sync"></span></div><ul class="feed" id="feed"></ul></div>
    </div>
   </div>
  </section>
@@ -2205,7 +2230,7 @@ details.more summary {
  </section>
 
  <section class="view" id="v-moc-phat-trien">
-  <div class="head"><h2>Mốc phát triển</h2><span class="hact"><span class="mut" id="msSum"></span><details class="info"><summary title="Giới thiệu" aria-label="Giới thiệu">i</summary><div class="ipop">Theo danh sách mốc của CDC (Mỹ, bản 2022): đa số trẻ (75%) làm được ở độ tuổi đó. Mỗi bé phát triển một nhịp riêng. Nếu bé chưa đạt nhiều mốc của độ tuổi, hoặc <b>mất đi kỹ năng đã từng có</b>, hãy trao đổi với bác sĩ nhi.</div></details></span></div>
+  <div class="head"><h2>Mốc phát triển</h2><span class="hact"><span class="mut" id="msSum"></span><button class="ib" type="button" id="msPrint" title="Tóm tắt để đưa bác sĩ" aria-label="In tóm tắt cho bác sĩ">🖨️</button><details class="info"><summary title="Giới thiệu" aria-label="Giới thiệu">i</summary><div class="ipop">Theo danh sách mốc của CDC (Mỹ, bản 2022): đa số trẻ (75%) làm được ở độ tuổi đó. Mỗi bé phát triển một nhịp riêng. Nếu bé chưa đạt nhiều mốc của độ tuổi, hoặc <b>mất đi kỹ năng đã từng có</b>, hãy trao đổi với bác sĩ nhi.</div></details></span></div>
   <div class="jump" id="jump"></div><div id="msList"></div>
  </section>
 
@@ -2273,10 +2298,10 @@ details.more summary {
   <div class="form" style="max-width:520px"><label>Giọng tiếng Việt trên máy này<select id="voiceSel"></select></label>
    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn ghost" type="button" id="voiceTest">Nghe thử</button></div>
    <p class="note" id="voiceMsg" style="margin:0" hidden><b>Giọng đọc chưa hay?</b> Trên iPhone, iPad: mở <b>Cài đặt → Trợ năng → Nội dung được đọc → Giọng nói → Tiếng Việt</b>, chọn giọng <b>Linh (Nâng cao)</b> và tải về (khoảng 100 MB), rồi tắt app mở lại. Trên máy tính Windows dùng trình duyệt Edge sẽ có giọng HoaiMy rõ hơn. App phải mở bằng Safari hoặc từ màn hình chính, không mở trong Zalo hay Facebook.</p></div>
-  <h3 style="margin-top:32px">Bố mẹ cùng cập nhật</h3>
-  <p class="mut" id="store">Đang kết nối nơi lưu…</p>
-  <ol style="max-width:640px;padding-left:22px"><li>Bấm nút <b>Share</b> (Chia sẻ) ở góc trên của trang này.</li><li>Mời bố hoặc mẹ bằng email, chọn quyền <b>Contributor</b> hoặc <b>Editor</b> để người đó được đánh dấu. Quyền Viewer chỉ xem được.</li><li>Người được mời mở link và đăng nhập Claude. Mọi đánh dấu của hai người hiện ngay trên máy của nhau, kèm tên người đánh dấu.</li></ol>
-  <p class="mut" id="people"></p>
+  <h3 style="margin-top:32px">Sao lưu dữ liệu</h3>
+  <p class="mut" style="margin:0 0 10px;max-width:640px">Dữ liệu (hồ sơ, mốc đã đạt, bài đã học, video đã ẩn, mã PIN) chỉ lưu trên máy này. Nên <b>thêm app vào màn hình chính</b> và thỉnh thoảng tải file sao lưu. Muốn dùng chung với bố hoặc mẹ: gửi file này qua Zalo rồi mở app trên máy kia, bấm Khôi phục.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn" type="button" id="bkOut">⬇️ Tải file sao lưu</button><label class="btn ghost" style="cursor:pointer">⬆️ Khôi phục từ file<input type="file" id="bkIn" accept=".json,application/json" hidden></label><span class="mut" id="bkMsg"></span></div>
+  <p class="mut" id="store" hidden></p><p class="mut" id="people" hidden></p>
   <button class="btn ghost" id="reset" type="button">Xoá mọi đánh dấu</button>
   <span class="mut" id="resetAsk" hidden> Bấm lần nữa để xoá hẳn.</span>
  </section>
@@ -2309,6 +2334,13 @@ details.more summary {
       r.done[d + "_" + a] = { d, a, by: "", t: (/* @__PURE__ */ new Date(d + "T12:00:00")).getTime() };
     });
     return r;
+  }, bkDump2 = function() {
+    const o = { app: "be-lon-moi-ngay", at: (/* @__PURE__ */ new Date()).toISOString(), data: {} };
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.indexOf("be-") === 0) o.data[k] = localStorage.getItem(k);
+    }
+    return o;
   }, persist2 = function() {
     try {
       localStorage.setItem(LS2, JSON.stringify(S));
@@ -2443,6 +2475,22 @@ details.more summary {
     $("#libEmpty").hidden = l.length > 0;
   }, fmtD2 = function(s) {
     return s.split("-").reverse().join("/");
+  }, msReport2 = function() {
+    const b = band2(), nm = S.profile.name || "Bé", l = M.filter((m) => m.mo <= b);
+    const row = (m) => "<li>".concat(S.ms[m.id] ? "☑" : "☐", " ").concat(esc(m.t)).concat(S.ms[m.id] && S.ms[m.id].at ? " <small>(".concat(esc(fmtD2(S.ms[m.id].at)), ")</small>") : "", "</li>");
+    let h = "<h1>Tóm tắt mốc phát triển</h1><p><b>".concat(esc(nm), "</b> · ").concat(ageMonths2(), " tháng tuổi").concat(S.profile.birth ? " · sinh " + esc(fmtD2(S.profile.birth)) : "", " · in ngày ").concat(esc(fmtD2(today())), "</p><p>Theo danh sách mốc CDC 2022. ☑ đã đạt, ☐ chưa thấy.</p>");
+    BANDS.filter((mo) => mo <= b).forEach((mo) => {
+      const x = M.filter((m) => m.mo === mo);
+      h += "<h2>".concat(BNAME[mo], " (").concat(mo, " tháng): ").concat(x.filter((m) => S.ms[m.id]).length, "/").concat(x.length, "</h2><ul>").concat(x.map(row).join(""), "</ul>");
+    });
+    let d = document.getElementById("printBox");
+    if (!d) {
+      d = document.createElement("div");
+      d.id = "printBox";
+      document.body.appendChild(d);
+    }
+    d.innerHTML = h;
+    window.print();
   }, renderMs2 = function() {
     const b = band2();
     $("#msSum").textContent = "Đã đạt ".concat(M.filter((m) => S.ms[m.id]).length, "/").concat(M.length, " mốc");
@@ -3618,7 +3666,7 @@ details.more summary {
     el.addEventListener("keyup", stop);
     el.addEventListener("contextmenu", (e) => e.preventDefault());
   };
-  var fromV1 = fromV12, persist = persist2, queue = queue2, writeErr = writeErr2, note = note2, setMs = setMs2, setDone = setDone2, saveProfile = saveProfile2, saveScreen = saveScreen2, resolveNames = resolveNames2, who = who2, birth = birth2, ageMonths = ageMonths2, ageLabel = ageLabel2, band = band2, pool = pool3, hash = hash2, picks = picks2, doneRec = doneRec2, weekCount = weekCount2, actCard = actCard2, domPct = domPct2, drawFlower = drawFlower2, renderLib = renderLib2, fmtD = fmtD2, renderMs = renderMs2, renderFeed = renderFeed2, renderScreen = renderScreen2, render = render2, route = route2, vScore = vScore2, pickVoice = pickVoice2, renderVoice = renderVoice2, webSay = webSay2, unlockAudio = unlockAudio2, clipUrl = clipUrl2, playClip = playClip2, say = say2, sayDev = sayDev2, chime = chime2, apples = apples2, items = items2, renderGames = renderGames2, renderPC = renderPC2, placePrompt = placePrompt2, custom = custom2, initPaint = initPaint2, initTrace = initTrace2, pool2 = pool22, initGhep = initGhep2, initLat = initLat2, playNote = playNote2, stopDemo = stopDemo2, initDan = initDan2, prog = prog2, mark = mark2, burst = burst2, hit = hit2, curMonth = curMonth2, themeOf = themeOf2, quarterOf = quarterOf2, tvAgeOk = tvAgeOk2, themeList = themeList2, rot = rot2, active = active2, slotAgeOk = slotAgeOk2, markBad = markBad2, mix = mix2, allVideos = allVideos2, catOf = catOf2, catItems = catItems2, hocItems = hocItems2, phimAll = phimAll2, phimItems = phimItems2, kidItems = kidItems2, vidsFor = vidsFor2, msVids = msVids2, openPick = openPick2, lvAuto = lvAuto2, renderPath = renderPath2, setHocSub = setHocSub2, actVids = actVids2, renderPhim = renderPhim2, monthItems = monthItems2, checkThumbs = checkThumbs2, ytId = ytId2, thumb = thumb2, renderVideos = renderVideos2, pinDlg = pinDlg2, loadYT = loadYT2, endScreen = endScreen2, ytCmd = ytCmd2, vFail = vFail2, vUi = vUi2, related = related2, renderRel = renderRel2, vToggle = vToggle2, initVideo = initVideo2, cols = cols2, shuffle = shuffle2, layout = layout2, setPrompt = setPrompt2, round = round2, tap = tap2, fmt = fmt2, startPlay = startPlay2, hideCurVideo = hideCurVideo2, stopPlay = stopPlay2, holdBtn = holdBtn2;
+  var fromV1 = fromV12, bkDump = bkDump2, persist = persist2, queue = queue2, writeErr = writeErr2, note = note2, setMs = setMs2, setDone = setDone2, saveProfile = saveProfile2, saveScreen = saveScreen2, resolveNames = resolveNames2, who = who2, birth = birth2, ageMonths = ageMonths2, ageLabel = ageLabel2, band = band2, pool = pool3, hash = hash2, picks = picks2, doneRec = doneRec2, weekCount = weekCount2, actCard = actCard2, domPct = domPct2, drawFlower = drawFlower2, renderLib = renderLib2, fmtD = fmtD2, msReport = msReport2, renderMs = renderMs2, renderFeed = renderFeed2, renderScreen = renderScreen2, render = render2, route = route2, vScore = vScore2, pickVoice = pickVoice2, renderVoice = renderVoice2, webSay = webSay2, unlockAudio = unlockAudio2, clipUrl = clipUrl2, playClip = playClip2, say = say2, sayDev = sayDev2, chime = chime2, apples = apples2, items = items2, renderGames = renderGames2, renderPC = renderPC2, placePrompt = placePrompt2, custom = custom2, initPaint = initPaint2, initTrace = initTrace2, pool2 = pool22, initGhep = initGhep2, initLat = initLat2, playNote = playNote2, stopDemo = stopDemo2, initDan = initDan2, prog = prog2, mark = mark2, burst = burst2, hit = hit2, curMonth = curMonth2, themeOf = themeOf2, quarterOf = quarterOf2, tvAgeOk = tvAgeOk2, themeList = themeList2, rot = rot2, active = active2, slotAgeOk = slotAgeOk2, markBad = markBad2, mix = mix2, allVideos = allVideos2, catOf = catOf2, catItems = catItems2, hocItems = hocItems2, phimAll = phimAll2, phimItems = phimItems2, kidItems = kidItems2, vidsFor = vidsFor2, msVids = msVids2, openPick = openPick2, lvAuto = lvAuto2, renderPath = renderPath2, setHocSub = setHocSub2, actVids = actVids2, renderPhim = renderPhim2, monthItems = monthItems2, checkThumbs = checkThumbs2, ytId = ytId2, thumb = thumb2, renderVideos = renderVideos2, pinDlg = pinDlg2, loadYT = loadYT2, endScreen = endScreen2, ytCmd = ytCmd2, vFail = vFail2, vUi = vUi2, related = related2, renderRel = renderRel2, vToggle = vToggle2, initVideo = initVideo2, cols = cols2, shuffle = shuffle2, layout = layout2, setPrompt = setPrompt2, round = round2, tap = tap2, fmt = fmt2, startPlay = startPlay2, hideCurVideo = hideCurVideo2, stopPlay = stopPlay2, holdBtn = holdBtn2;
   const DOM = { tho: "Vận động thô", tinh: "Vận động tinh", ngon: "Ngôn ngữ", nhan: "Nhận thức", camxuc: "Cảm xúc – xã hội", tulap: "Tự lập" };
   const DK = Object.keys(DOM);
   const A = [
@@ -3779,6 +3827,49 @@ details.more summary {
     }
   } catch (e) {
   }
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest("#bkOut")) return;
+    const o = bkDump2(), txt = JSON.stringify(o), name = "be-lon-moi-ngay-" + today() + ".json";
+    try {
+      const f = new File([txt], name, { type: "application/json" });
+      if (navigator.canShare && navigator.canShare({ files: [f] })) {
+        navigator.share({ files: [f], title: "Sao lưu Bé lớn mỗi ngày" }).catch(() => {
+        });
+        return;
+      }
+    } catch (x) {
+    }
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([txt], { type: "application/json" }));
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => {
+      URL.revokeObjectURL(a.href);
+      a.remove();
+    }, 1e3);
+    $("#bkMsg").textContent = "Đã tạo file " + name;
+  });
+  document.addEventListener("change", (e) => {
+    if (e.target.id !== "bkIn") return;
+    const f = e.target.files && e.target.files[0];
+    if (!f) return;
+    const r = new FileReader();
+    r.onload = () => {
+      try {
+        const o = JSON.parse(r.result);
+        if (!o || o.app !== "be-lon-moi-ngay" || !o.data) throw 0;
+        Object.keys(o.data).forEach((k) => {
+          if (k.indexOf("be-") === 0) localStorage.setItem(k, o.data[k]);
+        });
+        $("#bkMsg").textContent = "Đã khôi phục, đang tải lại…";
+        setTimeout(() => location.reload(), 600);
+      } catch (x) {
+        $("#bkMsg").textContent = "File không đúng, hãy chọn file sao lưu của app.";
+      }
+    };
+    r.readAsText(f);
+  });
   let db = null, U = null, me = "", canWrite = true, live = false;
   const Q = {};
   const stamp = () => ({ by: me, t: Date.now() });
@@ -3790,6 +3881,7 @@ details.more summary {
       $("#store").textContent = "Đang lưu trong trình duyệt này.";
       return;
     }
+    $("#feedBand").hidden = false;
     const seed = JSON.parse(JSON.stringify(S));
     const tm = setTimeout(() => {
       if (!live) note2("Chưa kết nối được nơi lưu chung, tạm lưu trong trình duyệt này.");
@@ -3931,6 +4023,9 @@ details.more summary {
   const BNAME = { 24: "2 tuổi", 30: "2 tuổi rưỡi", 36: "3 tuổi", 48: "4 tuổi", 60: "5 tuổi" };
   const tick = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   let filt = "all", agef = "auto";
+  document.addEventListener("click", (e) => {
+    if (e.target.closest("#msPrint")) msReport2();
+  });
   const VIEWS = ["hom-nay", "hoat-dong", "moc-phat-trien", "be-choi", "hoc-truc-tuyen", "phim-hoat-hinh", "ho-so"];
   const ROUTES = {
     "hom-nay": ["hom-nay", "hom-nay"],
