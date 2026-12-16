@@ -1666,7 +1666,7 @@ select {
   <h3 style="margin-top:18px">Video minh họa cho từng trò</h3>
   <p class="mut" style="margin:0">Xem cùng bé trước hoặc sau khi chơi để bé hiểu chủ đề hơn. Có video hướng dẫn bố mẹ cách chơi cùng con.</p>
   <div class="gvids" id="gvids"></div>
-  <p class="mut">Muốn thoát khi đang chơi: giữ nút “Giữ để về” 1 giây (để bé không lỡ tay bấm ra).</p>
+  <p class="mut">Muốn thoát khi đang chơi: bấm nút “Về”.</p>
  </section>
 
  <section class="view" id="v-hoc-truc-tuyen">
@@ -1733,7 +1733,7 @@ select {
 <div class="pin" id="vPick" hidden><div class="pinbox vpickbox"><div class="head"><h3 id="vPickT"></h3><button class="btn ghost" type="button" id="vPickX">Đóng</button></div><p class="mut" id="vPickN" style="margin:0 0 10px"></p><div class="vg" id="vPickG"></div></div></div>
 <div id="play" role="dialog" aria-label="Góc bé chơi">
  <div class="pbar">
-  <button class="hold" id="exit"><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5" fill="none" stroke="#ff7a45" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10.5V20h12v-9.5" fill="#ffd84d" stroke="#ff7a45" stroke-width="2.2" stroke-linejoin="round"/><rect x="10" y="14" width="4" height="6" rx="1" fill="#ff7a45"/></svg><span>Giữ để về</span></button>
+  <button class="hold" id="exit"><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5" fill="none" stroke="#ff7a45" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10.5V20h12v-9.5" fill="#ffd84d" stroke="#ff7a45" stroke-width="2.2" stroke-linejoin="round"/><rect x="10" y="14" width="4" height="6" rx="1" fill="#ff7a45"/></svg><span>Về</span></button>
   <div class="mode"><button id="mExp" class="on">Khám phá</button><button id="mQuiz">Đố bé</button></div>
   <div class="clock" id="clock">10:00</div>
  </div>
@@ -1743,7 +1743,7 @@ select {
   <svg viewBox="0 0 120 120" width="140" height="140"><circle cx="60" cy="60" r="34" fill="#ffd84d"/><g stroke="#ffd84d" stroke-width="7" stroke-linecap="round"><path d="M60 8v12M60 100v12M8 60h12M100 60h12M23 23l9 9M88 88l9 9M23 97l9-9M88 32l9-9"/></g><circle cx="49" cy="55" r="4" fill="#1d1a14"/><circle cx="71" cy="55" r="4" fill="#1d1a14"/><path d="M47 68q13 12 26 0" stroke="#1d1a14" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
   <h2>Hết giờ chơi rồi!</h2>
   <p style="font-size:20px;margin:0">Mình cất máy, đi chơi với bố mẹ nhé.</p>
-  <button class="hold" id="exit2" style="background:#fff;color:#1d1a14"><i></i><span>Bố mẹ giữ để đóng</span></button>
+  <button class="hold" id="exit2" style="background:#fff;color:#1d1a14"><i></i><span>Đóng</span></button>
  </div>
 </div>
 
@@ -3837,8 +3837,12 @@ select {
     if (P.target) say2(GAMES[P.g].ask(P.target.n));
     else say2($("#ptext").textContent);
   });
-  holdBtn2($("#exit"), stopPlay2);
-  holdBtn2($("#exit2"), stopPlay2);
+  [$("#exit"), $("#exit2")].forEach((b) => {
+    if (b) b.addEventListener("click", (e) => {
+      e.preventDefault();
+      stopPlay2();
+    });
+  });
   window.addEventListener("resize", () => {
     if ($("#play").classList.contains("on") && !PC[P.g] && P.g !== "video") {
       const n = $("#board").children.length;
