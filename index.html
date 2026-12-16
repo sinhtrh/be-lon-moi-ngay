@@ -1466,6 +1466,106 @@ select {
 .path {
   margin: 0 0 8px;
 }
+.gsub {
+  display: flex;
+  gap: 6px;
+  background: var(--card);
+  border-radius: 999px;
+  padding: 5px;
+  margin: 4px 0 14px;
+  box-shadow: 0 3px 0 var(--line);
+  position: -webkit-sticky;
+  position: sticky;
+  top: 6px;
+  z-index: 9;
+}
+.gsub a {
+  flex: 1;
+  text-align: center;
+  border-radius: 999px;
+  padding: 10px 6px;
+  min-height: 44px;
+  font-weight: 700;
+  font-size: 15px;
+  color: inherit;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.gsub a.on {
+  background: #ffd84d;
+  color: #1d1a14;
+}
+.gsub[hidden],
+#demo.offpage {
+  display: none;
+}
+.hassub .view > .head h2 {
+  display: none;
+}
+.hassub .view > .head {
+  justify-content: flex-end;
+  margin-bottom: 4px;
+}
+.limitbox {
+  margin: 8px 0 14px;
+  gap: 8px 12px;
+}
+.limitbox .meter {
+  font-size: 13px;
+}
+@media (max-width: 700px) {
+  .games {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .gtile {
+    min-height: 0;
+    padding: 12px;
+    border-radius: 18px;
+  }
+  .gtile svg {
+    width: 56px;
+    height: 56px;
+  }
+  .gtile b {
+    font-size: 19px;
+  }
+  .gtile span {
+    font-size: 12px;
+    line-height: 1.3;
+  }
+}
+@media (max-width: 700px) {
+  #chips,
+  #ages {
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+  }
+  #chips::-webkit-scrollbar,
+  #ages::-webkit-scrollbar {
+    display: none;
+  }
+  #chips > *,
+  #ages > * {
+    flex: none;
+  }
+  #v-hoat-dong .tools {
+    margin-bottom: 8px;
+    gap: 8px;
+  }
+}
+details.more {
+  margin-top: 18px;
+}
+details.more summary {
+  cursor: pointer;
+  font-weight: 700;
+  padding: 10px 0;
+}
 .subnav {
   display: flex;
   gap: 6px;
@@ -1950,11 +2050,12 @@ select {
    <div class="mut" id="today" style="color:inherit"></div>
   </div>
   <nav id="nav">
-   <a href="#hom-nay" aria-label="Hôm nay"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="#f2a900"/><g stroke="#f2a900" stroke-width="2.4" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg><span class="lf">Hôm nay</span><span class="ls">Hôm nay</span></a><a href="#hoat-dong" aria-label="Hoạt động"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#ff7a45"/><path d="M3.5 10c4 1.5 13 1.5 17 0M12 3c-3 4-3 14 0 18" stroke="#fff" stroke-width="1.8" fill="none"/></svg><span class="lf">Hoạt động</span><span class="ls">Hoạt động</span></a><a href="#moc-phat-trien" aria-label="Mốc phát triển"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v18" stroke="#2bb673" stroke-width="2.6" stroke-linecap="round"/><path d="M7 4h11l-3 4 3 4H7z" fill="#2bb673"/></svg><span class="lf">Mốc phát triển</span><span class="ls">Mốc</span></a><a href="#be-choi" aria-label="Bé chơi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="12" width="8" height="8" rx="2" fill="#e8457c"/><rect x="13" y="12" width="8" height="8" rx="2" fill="#3a86ff"/><rect x="8" y="3" width="8" height="8" rx="2" fill="#f2a900"/></svg><span class="lf">Bé chơi</span><span class="ls">Bé chơi</span></a><a href="#hoc-truc-tuyen" aria-label="Học theo tuổi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5c3-1 6-1 9 1v14c-3-2-6-2-9-1z" fill="#3a86ff"/><path d="M21 5c-3-1-6-1-9 1v14c3-2 6-2 9-1z" fill="#6ea8ff"/></svg><span class="lf">Học theo tuổi</span><span class="ls">Học</span></a><a href="#phim-hoat-hinh" aria-label="Phim hoạt hình"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3.5" fill="#9b5de5"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg><span class="lf">Phim hoạt hình</span><span class="ls">Phim</span></a><a href="#ho-so" aria-label="Hồ sơ"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5" fill="#ff9e6b"/><path d="M4 21c1-4.5 4.5-6.5 8-6.5s7 2 8 6.5z" fill="#2bb673"/><circle cx="10.2" cy="9" r=".9" fill="#1d1a14"/><circle cx="13.8" cy="9" r=".9" fill="#1d1a14"/></svg><span class="lf">Hồ sơ</span><span class="ls">Hồ sơ</span></a>
+   <a href="#hom-nay" data-g="hom-nay" aria-label="Hôm nay"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="#f2a900"/><g stroke="#f2a900" stroke-width="2.4" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg><span class="lf">Hôm nay</span><span class="ls">Hôm nay</span></a><a href="#hoc" data-g="hoc" aria-label="Học"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5c3-1 6-1 9 1v14c-3-2-6-2-9-1z" fill="#3a86ff"/><path d="M21 5c-3-1-6-1-9 1v14c3-2 6-2 9-1z" fill="#6ea8ff"/></svg><span class="lf">Học</span><span class="ls">Học</span></a><a href="#choi" data-g="choi" aria-label="Chơi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="12" width="8" height="8" rx="2" fill="#e8457c"/><rect x="13" y="12" width="8" height="8" rx="2" fill="#3a86ff"/><rect x="8" y="3" width="8" height="8" rx="2" fill="#f2a900"/></svg><span class="lf">Chơi</span><span class="ls">Chơi</span></a><a href="#xem" data-g="xem" aria-label="Xem"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3.5" fill="#9b5de5"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg><span class="lf">Xem</span><span class="ls">Xem</span></a><a href="#bome" data-g="bome" aria-label="Bố mẹ"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5" fill="#ff9e6b"/><path d="M4 21c1-4.5 4.5-6.5 8-6.5s7 2 8 6.5z" fill="#2bb673"/><circle cx="10.2" cy="9" r=".9" fill="#1d1a14"/><circle cx="13.8" cy="9" r=".9" fill="#1d1a14"/></svg><span class="lf">Bố mẹ</span><span class="ls">Bố mẹ</span></a>
   </nav>
  </div>
 </header>
 <main class="wrap">
+ <div class="gsub" id="gsub" role="tablist" hidden></div>
  <div id="demo" class="note" hidden>Đang xem với ngày sinh ví dụ (15/06/2024). <a href="#ho-so">Nhập tên và ngày sinh của bé</a> để gợi ý đúng tuổi.</div>
 
  <section class="view" id="v-hom-nay">
@@ -1976,40 +2077,32 @@ select {
  </section>
 
  <section class="view" id="v-hoat-dong">
-  <h2>Thư viện hoạt động 2–5 tuổi</h2>
+  <div class="head"><h2>Hoạt động cùng bé</h2><span class="hact"><details class="info"><summary title="Giới thiệu" aria-label="Giới thiệu">i</summary><div class="ipop">Hơn 100 trò chơi ngắn bố mẹ làm cùng bé ở nhà, không cần màn hình, chia theo lĩnh vực và độ tuổi 2–5.</div></details></span></div>
   <div class="tools"><input type="search" id="q" placeholder="Tìm: bóng, hát, ăn…" aria-label="Tìm hoạt động"><div id="chips" style="display:flex;flex-wrap:wrap;gap:8px"></div></div><div class="tools" id="ages"></div>
   <div class="grid" id="lib"></div>
   <p class="mut" id="libEmpty" hidden>Không có hoạt động khớp. Thử từ khác.</p>
  </section>
 
  <section class="view" id="v-moc-phat-trien">
-  <div class="head"><h2>Mốc phát triển</h2><span class="mut" id="msSum"></span></div>
-  <p class="note" style="margin:0 0 18px">Theo danh sách mốc của CDC (Mỹ, bản 2022): đa số trẻ (75%) làm được ở độ tuổi đó. Mỗi bé phát triển một nhịp riêng. Nếu bé chưa đạt nhiều mốc của độ tuổi, hoặc <b>mất đi kỹ năng đã từng có</b>, hãy trao đổi với bác sĩ nhi.</p>
+  <div class="head"><h2>Mốc phát triển</h2><span class="hact"><span class="mut" id="msSum"></span><details class="info"><summary title="Giới thiệu" aria-label="Giới thiệu">i</summary><div class="ipop">Theo danh sách mốc của CDC (Mỹ, bản 2022): đa số trẻ (75%) làm được ở độ tuổi đó. Mỗi bé phát triển một nhịp riêng. Nếu bé chưa đạt nhiều mốc của độ tuổi, hoặc <b>mất đi kỹ năng đã từng có</b>, hãy trao đổi với bác sĩ nhi.</div></details></span></div>
   <div class="jump" id="jump"></div><div id="msList"></div>
  </section>
 
  <section class="view" id="v-be-choi">
-  <h2>Góc bé chơi</h2>
-  <p style="margin:0">Trò chơi chạm và nghe cho bé, tốt nhất là bố mẹ ngồi chơi cùng và nói chuyện với bé. WHO khuyên trẻ 2–4 tuổi xem màn hình không quá 1 giờ mỗi ngày, càng ít càng tốt.</p>
+  <div class="head"><h2>Trò chơi</h2><span class="hact"><details class="info"><summary title="Giới thiệu" aria-label="Giới thiệu">i</summary><div class="ipop">Trò chơi chạm và nghe cho bé, tốt nhất là bố mẹ ngồi chơi cùng và nói chuyện với bé. WHO khuyên trẻ 2–4 tuổi xem màn hình không quá 1 giờ mỗi ngày, càng ít càng tốt. Trên máy tính, bé chơi được bằng chuột và bàn phím. Muốn thoát khi đang chơi: bấm nút “Về”.</div></details></span></div>
   <div class="limitbox">
    <label for="limit"><b>Mỗi lượt chơi</b></label>
    <select id="limit"><option value="5">5 phút</option><option value="10">10 phút</option><option value="15">15 phút</option></select>
    <div class="meter"><div class="mut" id="scrText"></div><div class="bar"><i id="scrBar" style="background:var(--leaf)"></i></div></div>
   </div>
-  <h3 style="margin:8px 0 10px">Chạm và nghe</h3>
-  <div class="games" id="games"></div>
-  <h3 style="margin:28px 0 6px">Chơi trên máy tính, thay giờ xem điện thoại</h3>
-  <p style="margin:0 0 12px;max-width:760px">Trên máy tính, bé tập dùng chuột và bàn phím, vẽ, ghép hình, chơi nhạc, thay vì lướt video. Nên để màn hình lớn cách mắt bé khoảng một cánh tay, bố mẹ ngồi cạnh, và vẫn tính chung vào giới hạn giờ ở trên.</p>
-  <div class="games" id="games2"></div>
-  <h3 style="margin-top:18px">Video minh họa cho từng trò</h3>
-  <p class="mut" style="margin:0">Xem cùng bé trước hoặc sau khi chơi để bé hiểu chủ đề hơn. Có video hướng dẫn bố mẹ cách chơi cùng con.</p>
-  <div class="gvids" id="gvids"></div>
-  <p class="mut">Muốn thoát khi đang chơi: bấm nút “Về”.</p>
+    <div class="games" id="games"></div>
+  <div class="games" id="games2" style="margin-top:12px"></div>
+  <details class="more"><summary>🎬 Video minh họa cho từng trò</summary><p class="mut" style="margin:6px 0">Xem cùng bé trước hoặc sau khi chơi để bé hiểu chủ đề hơn. Có video hướng dẫn bố mẹ cách chơi cùng con.</p><div class="gvids" id="gvids"></div></details>
  </section>
 
  <section class="view" id="v-hoc-truc-tuyen">
-  <div class="head"><h2>Học theo tuổi</h2><span class="hact"><details class="info hocpath"><summary title="Giới thiệu" aria-label="Giới thiệu">i</summary><div class="ipop">Bài học ngắn theo Chương trình mầm non của Bộ GD&amp;ĐT. Mỗi bài có mục tiêu, việc làm cùng bé ở nhà, video và trò chơi. Học xong bấm “Đánh dấu đã học”.<p class="note" id="pathNote" hidden>Lớp Lá chỉ làm quen chữ, số và nề nếp, không học trước chương trình lớp 1.</p></div></details><details class="info hocvid"><summary title="Giới thiệu" aria-label="Giới thiệu">i</summary><div class="ipop">Video từ 25 kênh thiếu nhi chính thức, xếp theo chủ đề, lọc theo tuổi bé và tự thêm video mới mỗi ngày. Bé chỉ xem được video trong danh sách.</div></details><button class="ib" id="vLock" type="button" title="Quản lý video (bố mẹ)" aria-label="Quản lý video (bố mẹ)">🔒</button></span></div>
-  <div class="subnav" id="hocNav" role="tablist"><button type="button" data-sub="path" class="on">📚 Bài học</button><button type="button" data-sub="vid">🎬 Video</button></div>
+  <div class="head"><h2 id="hocH">Bài học theo lớp</h2><span class="hact"><details class="info hocpath"><summary title="Giới thiệu" aria-label="Giới thiệu">i</summary><div class="ipop">Bài học ngắn theo Chương trình mầm non của Bộ GD&amp;ĐT. Mỗi bài có mục tiêu, việc làm cùng bé ở nhà, video và trò chơi. Học xong bấm “Đánh dấu đã học”.<p class="note" id="pathNote" hidden>Lớp Lá chỉ làm quen chữ, số và nề nếp, không học trước chương trình lớp 1.</p></div></details><details class="info hocvid"><summary title="Giới thiệu" aria-label="Giới thiệu">i</summary><div class="ipop">Video từ 25 kênh thiếu nhi chính thức, xếp theo chủ đề, lọc theo tuổi bé và tự thêm video mới mỗi ngày. Bé chỉ xem được video trong danh sách.</div></details><button class="ib" id="vLock" type="button" title="Quản lý video (bố mẹ)" aria-label="Quản lý video (bố mẹ)">🔒</button></span></div>
+  <div id="hocNav" hidden></div>
   <div class="path hocpath">
    <div class="vcats" id="pathTabs" role="tablist" aria-label="Chọn lớp"></div>
    <div class="units" id="pathList"></div>
@@ -2046,7 +2139,7 @@ select {
   <div class="vg" id="pGrid"></div>
  </section>
  <section class="view" id="v-ho-so">
-  <h2>Hồ sơ của bé</h2>
+  <h2>Hồ sơ và cài đặt</h2>
   <form class="form" id="pf">
    <label>Tên gọi ở nhà<input type="text" id="pname" maxlength="40" placeholder="Ví dụ: Bin"></label>
    <label>Ngày sinh<input type="date" id="pbirth" min="2019-01-01"></label>
@@ -2285,10 +2378,29 @@ select {
     $("#pbirth").max = today();
     resolveNames2();
   }, route2 = function() {
-    const h = location.hash.slice(1);
-    const v = VIEWS.includes(h) ? h : "hom-nay";
+    let h = location.hash.slice(1);
+    if (GROUPS[h] && GROUPS[h].length && lastIn[h]) h = lastIn[h];
+    else if (ALIAS[h]) h = ALIAS[h];
+    if (!ROUTES[h]) h = "hom-nay";
+    const [g, v, sub] = ROUTES[h];
     VIEWS.forEach((x) => $("#v-" + x).classList.toggle("on", x === v));
-    document.querySelectorAll("#nav a").forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + v));
+    if (sub) {
+      setHocSub2(sub);
+      $("#hocH").textContent = sub === "vid" ? "Video học theo chủ đề" : "Bài học theo lớp";
+    }
+    const gs = $("#gsub"), tabs = GROUPS[g];
+    gs.hidden = !tabs.length;
+    gs.innerHTML = tabs.map(([r, n]) => '<a href="#'.concat(r, '" role="tab"').concat(r === h ? ' class="on" aria-selected="true"' : "", ">").concat(n, "</a>")).join("");
+    if (tabs.length) {
+      lastIn[g] = h;
+      try {
+        localStorage.setItem("be-nav", JSON.stringify(lastIn));
+      } catch (x) {
+      }
+    }
+    document.querySelector("main").classList.toggle("hassub", tabs.length > 0);
+    $("#demo").classList.toggle("offpage", g !== "hom-nay");
+    document.querySelectorAll("#nav a").forEach((a) => a.classList.toggle("on", a.dataset.g === g));
   }, vScore2 = function(v) {
     const n = v.name;
     return (/premium|nâng cao|enhanced/i.test(n) ? 50 : 0) + (/online|natural/i.test(n) ? 40 : 0) + (/hoaimy|linh|google/i.test(n) ? 20 : 0) + (v.localService ? 5 : 0);
@@ -2853,12 +2965,7 @@ select {
     }).join("");
   }, setHocSub2 = function(k) {
     hocSub = k;
-    try {
-      localStorage.setItem("be-hoc-sub", k);
-    } catch (x) {
-    }
     $("#v-hoc-truc-tuyen").dataset.sub = k;
-    $("#hocNav").querySelectorAll("button").forEach((b) => b.classList.toggle("on", b.dataset.sub === k));
   }, actVids2 = function(a) {
     const mx = a[7] === 24 ? 36 : 60, sd = a[2].length + a[3], re = AV[a[0]] ? new RegExp(AV[a[0]], "i") : DREG[a[1]];
     let l = vidsFor2(re, mx, 10, sd, a[1] === "camxuc");
@@ -3659,6 +3766,23 @@ select {
   const tick = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   let filt = "all", agef = "auto";
   const VIEWS = ["hom-nay", "hoat-dong", "moc-phat-trien", "be-choi", "hoc-truc-tuyen", "phim-hoat-hinh", "ho-so"];
+  const ROUTES = {
+    "hom-nay": ["hom-nay", "hom-nay"],
+    "bai-hoc": ["hoc", "hoc-truc-tuyen", "path"],
+    "hoat-dong": ["hoc", "hoat-dong"],
+    "be-choi": ["choi", "be-choi"],
+    "video": ["xem", "hoc-truc-tuyen", "vid"],
+    "phim-hoat-hinh": ["xem", "phim-hoat-hinh"],
+    "moc-phat-trien": ["bome", "moc-phat-trien"],
+    "ho-so": ["bome", "ho-so"]
+  };
+  const GROUPS = { "hom-nay": [], hoc: [["bai-hoc", "📚 Bài học"], ["hoat-dong", "🧸 Hoạt động"]], choi: [], xem: [["video", "🎬 Video học"], ["phim-hoat-hinh", "🍿 Phim hoạt hình"]], bome: [["moc-phat-trien", "🌱 Mốc phát triển"], ["ho-so", "⚙️ Hồ sơ, cài đặt"]] };
+  const ALIAS = { "hoc-truc-tuyen": "bai-hoc", hoc: "bai-hoc", choi: "be-choi", xem: "video", bome: "moc-phat-trien" };
+  let lastIn = {};
+  try {
+    lastIn = JSON.parse(localStorage.getItem("be-nav") || "{}");
+  } catch (x) {
+  }
   window.addEventListener("hashchange", route2);
   document.addEventListener("click", (e) => {
     const t = e.target.closest("button,[data-j]");
@@ -3804,7 +3928,7 @@ select {
     ghep: { name: "Ghép hình", bg: "#ffe066", from: 30, dom: "nhan", age: "Từ 2,5 tuổi", tip: "Bé kéo hình vào đúng bóng của nó. Bố mẹ gợi ý “Con mèo có tai nhọn, bóng nào có tai nhọn?”.", icon: '<g opacity=".25"><circle cx="34" cy="34" r="22"/></g><g fill="#3a86ff"><rect x="50" y="50" width="40" height="40" rx="6"/></g><path d="M44 44l14 14" stroke="#1d1a14" stroke-width="4" stroke-linecap="round"/>' },
     lat: { name: "Lật thẻ", bg: "#a0e7c4", from: 36, dom: "nhan", age: "Từ 3 tuổi", tip: "Trò rèn trí nhớ. Chơi lần lượt với bé: mỗi người lật hai thẻ, nói tên con vật khi lật.", icon: '<rect x="8" y="16" width="38" height="52" rx="6" fill="#ffd84d" stroke="#1d1a14" stroke-width="3"/><rect x="54" y="30" width="38" height="52" rx="6" fill="#fff" stroke="#1d1a14" stroke-width="3"/><circle cx="73" cy="56" r="10" fill="#f4a259"/>' },
     tochu: { name: "Tô chữ, tô số", bg: "#b8e6ff", from: 48, dom: "tinh", age: "Từ 4 tuổi", tip: "Bé tô màu kín bên trong chữ in và số. Ngồi thẳng, cầm bút (hoặc ngón tay) chắc tay. Chỉ tô cho vui, chưa tập viết.", icon: '<text x="50" y="74" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="72" fill="none" stroke="#1d1a14" stroke-width="2.5" stroke-dasharray="5 4">a</text><path d="M30 60q14-26 40-8" stroke="#e63946" stroke-width="9" fill="none" stroke-linecap="round"/>' },
-    dan: { name: "Đàn màu", bg: "#c9b6ff", from: 24, dom: "ngon", age: "Từ 2 tuổi", tip: "Bấm phím màu hoặc gõ bàn phím để nghe nốt nhạc. Có bài “Kìa con bướm vàng” để bố mẹ hát theo cùng bé.", icon: "<g>" + ["#e63946", "#ff7a1a", "#ffd60a", "#2bb673", "#3a86ff"].map((c, i) => '<rect x="'.concat(8 + i * 17, '" y="22" width="15" height="58" rx="4" fill="').concat(c, '"/>')).join("") + "</g>" }
+    dan: { name: "Đàn màu", bg: "#c9b6ff", from: 24, dom: "ngon", age: "Từ 2 tuổi", tip: "Bấm phím màu hoặc gõ bàn phím để nghe nốt nhạc. Có 16 bài quen thuộc để nghe mẫu rồi chơi theo.", icon: "<g>" + ["#e63946", "#ff7a1a", "#ffd60a", "#2bb673", "#3a86ff"].map((c, i) => '<rect x="'.concat(8 + i * 17, '" y="22" width="15" height="58" rx="4" fill="').concat(c, '"/>')).join("") + "</g>" }
   };
   renderPC2();
   const board = $("#board");
@@ -3827,7 +3951,15 @@ select {
     { n: "Chèo thuyền", e: "⛵", m: "0 0 0 1 2:2 2 1 2 3 4:2 7 7 7 4 4 4 2 2 2 0 0 0 4 3 2 1 0:2" },
     { n: "Tiếng chuông ngân", e: "🔔", m: "2 2 2:2 2 2 2:2 2 4 0 1 2:4 3 3 3 3 3 2 2 2 2 1 1 2 1:2 4:2" },
     { n: "Cầu London", e: "🌉", m: "4 5 4 3 2 3 4:2 1 2 3:2 2 3 4:2 4 5 4 3 2 3 4:2 1 4 2 0:2" },
-    { n: "Bài ca vui", e: "🎉", m: "2 2 3 4 4 3 2 1 0 0 1 2 2 1 1:2 2 2 3 4 4 3 2 1 0 0 1 2 1 0 0:2" }
+    { n: "Bài ca vui", e: "🎉", m: "2 2 3 4 4 3 2 1 0 0 1 2 2 1 1:2 2 2 3 4 4 3 2 1 0 0 1 2 1 0 0:2" },
+    { n: "Bánh nóng hổi", e: "🥐", m: "2 1 0:2 2 1 0:2 0 0 0 0 1 1 1 1 2 1 0:2" },
+    { n: "Dưới ánh trăng", e: "🌙", m: "0 0 0 1 2:2 1:2 0 2 1 1 0:4 0 0 0 1 2:2 1:2 0 2 1 1 0:4 1 1 1 1 5:2 5:2 1 0 6 5 4:4 0 0 0 1 2:2 1:2 0 2 1 1 0:4" },
+    { n: "Thuyền nhẹ trôi", e: "🚣", m: "4 2 2:2 3 1 1:2 0 1 2 3 4 4 4:2 4 2 2 2 3 1 1 1 0 2 4 4 0:4" },
+    { n: "Ngỗng xám", e: "🪿", m: "2:2 2 1 0:2 0:2 1:2 1 3 2 1 0:4 2:2 2 1 0:2 0:2 1 1 2 1 0:4" },
+    { n: "Đoàn diễu hành", e: "🥁", m: "0 2 3 4:4 0 2 3 4:4 0 2 3 4:2 2:2 0:2 2:2 1:4 2 2 1 0:2 0 2 4 4 3:4 2 3 4:2 2:2 0:2 1:2 0:4" },
+    { n: "Ông cụ vui tính", e: "👴", m: "4 2 4:2 4 2 4:2 5 4 3 2 1 2 3:2 2 3 4 0 0 0 0 0 1 2 3 4:2 4 1 1 3 2 1 0:2" },
+    { n: "Mưa ơi đi đi", e: "🌧️", m: "4:2 2:2 4 4 2:2 4 4 2 5 4 4 2:2" },
+    { n: "Trên cầu Avignon", e: "🏰", m: "0 0 0:2 1 1 1:2 2 3 4 4 0:2 0 0 0:2 1 1 1:2 2 1 0:4" }
   ].map((x) => ({ n: x.n, e: x.e, m: x.m.split(" ").map((t) => {
     const [k, b] = t.split(":");
     return [+k, +(b || 1)];
@@ -4009,19 +4141,7 @@ select {
       h.setAttribute("aria-expanded", on);
     });
   });
-  let hocSub = "path";
-  try {
-    hocSub = localStorage.getItem("be-hoc-sub") || "path";
-  } catch (x) {
-  }
-  $("#hocNav").addEventListener("click", (e) => {
-    const b = e.target.closest("[data-sub]");
-    if (b) {
-      setHocSub2(b.dataset.sub);
-      window.scrollTo(0, 0);
-    }
-  });
-  setHocSub2(hocSub);
+  var hocSub = "path";
   const AV = { "t1": "bóng đá|đá bóng|soccer|football", "t2": "nhảy|jump|hop", "t3": "thăng bằng|balance|đi bộ|walking|tiptoe|kiễng chân", "t4": "bắt chước con vật|animal (moves|dance|actions)|move like|như con|walk like|vịt|ếch|gấu", "t5": "cầu thang|stairs?|leo|climb", "t6": "ném|throw|bóng|ball", "f1": "surprise|bất ngờ|trứng|quà|open shut", "f2": "xâu|hạt|beads?|vòng tay|necklace|thủ công|craft", "f3": "vẽ|draw|crayon|bút sáp|tô màu", "f4": "đất nặn|nặn|play-?doh|clay|dough", "f5": "sticker|dán|craft|thủ công", "f6": "ngón tay|finger|gắp|kẹp|tweez|thủ công", "n1": "con gì|con vật|animals?|sách|book|truyện", "n2": "tập nói|học nói|từ vựng|first words|words|talk", "n3": "đồng dao|một con vịt|nu na|vỗ tay|clap|finger family|gia đình ngón tay", "n4": "trong nhà|ngôi nhà|my house|house|home|đồ vật|phòng", "n5": "một ngày|ngày của|my day|buổi sáng|morning|bedtime|đi ngủ", "n6": "điện thoại|phone|gọi điện|ông bà|grandma|grandpa|bà ơi", "c1": "màu|colou?rs?|rainbow|sắc màu", "c2": "trốn tìm|hide and seek|where is|ở đâu|peek|đâu rồi", "c3": "ghép hình|puzzle|xếp hình|ghép", "c4": "đếm|count(ing)?|numbers? song|123", "c5": "nấu ăn|đầu bếp|cook(ing)?|chef|bếp|kitchen", "c6": "to nhỏ|lớn bé|big and small|big|small|opposites?|trái nghĩa", "e1": "cảm xúc|feelings?|emotions?|khuôn mặt|face|vui lên|buồn", "e2": "đến lượt|lượt|take turns?|turns?|nhường|chia sẻ|share", "e3": "bạn|friends?|play together|chơi cùng", "e4": "hít thở|thở|breath(e|ing)?|bình tĩnh|calm|yoga|thư giãn", "e5": "việc nhà|giúp bố mẹ|giúp mẹ|helping|help|chores|dọn", "e6": "tạm biệt|goodbye|bye|đi học|đi làm|nhớ mẹ|miss", "s1": "tự ăn|bữa ăn|ăn cơm|ăn rau|eat|lunch|breakfast|dinner|food|vegetables?|yes yes", "s2": "mặc|quần áo|cởi|dressed|clothes|getting ready", "s3": "rửa tay|wash (your )?hands|handwash|xà phòng|soap", "s4": "dọn|clean ?up|tidy|cất đồ chơi|dọn dẹp", "s5": "uống nước|uống|drink|water|cốc|cup", "s6": "lựa chọn|chọn|choose|choices?|tự làm|tự lập", "T1": "lò cò|nhảy|hop|jump|hopscotch", "T2": "bắt bóng|bóng|ball|catch", "T3": "vượt chướng ngại|chướng ngại|obstacle|leo|climb|chui|trèo|vận động", "T4": "xe đạp|đạp xe|bike|bicycle|tricycle|xe ba bánh", "F7": "cắt|kéo|scissors|cut|thủ công|craft", "F8": "cúc|nút|button|mặc|dressed", "F9": "vẽ|draw|body|cơ thể|khuôn mặt|face", "F10": "tô màu|colou?ring|vẽ|draw|crayon|paint", "N7": "kể chuyện|truyện|cổ tích|stor(y|ies)", "N8": "truyện|cổ tích|kể chuyện|stor(y|ies)|book", "N9": "vần|rhym|đồng dao|thơ|poem", "N10": "dùng để|đồ dùng|what is it|vì sao|tại sao|khám phá", "C7": "đếm|count(ing)?|numbers?|numberblock", "C8": "trí nhớ|memory|biến mất|where is|ở đâu|trốn tìm", "C9": "quy luật|pattern|xếp|sắp xếp|sort", "C10": "hôm qua|hôm nay|ngày mai|days? of the week|thứ (hai|ba|tư|năm|sáu|bảy)|tuần|week|yesterday|tomorrow", "E7": "trò chơi|games?|luật|rules|chơi cùng|play together|đến lượt", "E8": "bác sĩ|doctor|cô giáo|teacher|nghề|jobs?|đóng vai|pretend", "E9": "an ủi|giúp bạn|kind|tốt bụng|buồn|khóc|cảm xúc|feelings?|vui lên", "E10": "biểu diễn|hát|múa|dance|sing|concert|ca nhạc", "S7": "ghép đôi|cặp|tất|socks?|matching|giống nhau", "S8": "mặc|quần áo|dressed|clothes|getting ready", "S9": "rót|dọn bàn|dọn|clean ?up|tidy|bữa ăn|giúp mẹ", "S10": "đánh răng|chải răng|brush|teeth|nha sĩ|dentist" };
   document.addEventListener("click", (e) => {
     const t = e.target.closest("[data-av],[data-lv],[data-lg],[data-ld],[data-lt]");
