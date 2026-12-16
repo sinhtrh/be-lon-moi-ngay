@@ -861,10 +861,42 @@ select {
   padding: 12px;
   box-shadow: 0 12px 40px rgba(0, 0, 0, .2);
 }
+.scats {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 0 0 10px;
+  scrollbar-width: none;
+}
+.scats::-webkit-scrollbar {
+  display: none;
+}
+.sc {
+  flex: none;
+  border: 0;
+  border-radius: 999px;
+  background: #fff3c4;
+  padding: 6px 12px 6px 8px;
+  font: 700 14px/1.2 inherit;
+  color: #1d1a14;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 38px;
+}
+.sc span {
+  font-size: 18px;
+}
+.sc.on {
+  background: #ffd84d;
+}
 .sgrid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
+  max-height: min(56vh, 460px);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
 }
 .sg {
   border: 3px solid transparent;
@@ -928,7 +960,7 @@ select {
 #play .pbar .prompt {
   flex: 1;
   min-width: 0;
-  font-size: clamp(16px, 4.4vw, 32px);
+  font-size: clamp(15px, 4vw, 32px);
   padding: 0;
   min-height: 0;
   gap: 6px;
@@ -967,7 +999,7 @@ select {
   gap: clamp(4px, 1vw, 12px);
   flex: 1;
   min-height: 110px;
-  max-height: min(420px, 52vh);
+  max-height: min(520px, 60vh);
 }
 @media (hover: none) {
   .key small {
@@ -1014,7 +1046,10 @@ select {
 }
 .key.next {
   animation: bob 1s infinite;
-  outline: 5px solid #1d1a14;
+  box-shadow: 0 0 0 4px #fff, 0 0 22px 8px var(--kc);
+}
+.key.next i {
+  animation: bob .6s infinite;
 }
 @keyframes press {
   50% {
@@ -2807,13 +2842,22 @@ details.more summary {
     song = -1;
     stopDemo2();
     setPrompt2("Bấm phím màu nhé!");
-    board.innerHTML = '<div class="piano"><div class="songbar"><button class="sb" id="sPrev" aria-label="Bài trước">‹</button><button class="scur" id="sCur"></button><button class="sb" id="sNext" aria-label="Bài sau">›</button></div>\n <div class="sgo"><button class="tb demo" id="songDemo">🎧 Nghe mẫu</button><button class="tb go" id="songBtn">🎹 Bé chơi theo</button></div>\n <div class="ssheet" id="sSheet" hidden><div class="sgrid">'.concat(SONGS.map((x, i) => '<button class="sg" data-s="'.concat(i, '"><span>').concat(x.e, "</span>").concat(esc(x.n), "</button>")).join(""), '</div></div>\n <div class="keys">').concat(KEYS.map((k, i) => '<button class="key" data-k="'.concat(i, '" style="--kc:').concat(k[2], '"><i>').concat(EMO[i], "</i><b>").concat(k[0], "</b><small>").concat(k[3], "</small></button>")).join(""), '</div>\n <div class="sprog" aria-hidden="true"><i></i></div></div>');
+    board.innerHTML = '<div class="piano"><div class="songbar"><button class="sb" id="sPrev" aria-label="Bài trước">‹</button><button class="scur" id="sCur"></button><button class="sb" id="sNext" aria-label="Bài sau">›</button></div>\n <div class="sgo"><button class="tb demo" id="songDemo">🎧 Nghe mẫu</button><button class="tb go" id="songBtn">🎹 Bé chơi theo</button></div>\n <div class="ssheet" id="sSheet" hidden><div class="scats">'.concat(SCATS.map((c) => '<button class="sc" data-c="'.concat(c.k, '"><span>').concat(c.e, "</span>").concat(esc(c.n), "</button>")).join(""), '</div><div class="sgrid" id="sGrid"></div></div>\n <div class="keys">').concat(KEYS.map((k, i) => '<button class="key" data-k="'.concat(i, '" style="--kc:').concat(k[2], '"><i>').concat(EMO[i], "</i><b>").concat(k[0], "</b><small>").concat(k[3], "</small></button>")).join(""), '</div>\n <div class="sprog" aria-hidden="true"><i></i></div></div>');
     board.querySelector(".keys").onpointerdown = (e) => {
       const t = e.target.closest(".key");
       if (t) {
         stopDemo2();
         hit2(+t.dataset.k);
       }
+    };
+    const showCat = (k) => {
+      board.querySelectorAll(".sc").forEach((b) => b.classList.toggle("on", b.dataset.c === k));
+      $("#sGrid").innerHTML = SONGS.map((x, i) => x.c === k ? '<button class="sg'.concat(i === songI ? " on" : "", '" data-s="').concat(i, '"><span>').concat(x.e, "</span>").concat(esc(x.n), "</button>") : "").join("");
+      $("#sGrid").scrollTop = 0;
+    };
+    const inCat = (d) => {
+      const c = SONGS[songI].c, l = SONGS.map((x, i) => x.c === c ? i : -1).filter((i) => i >= 0);
+      return l[(l.indexOf(songI) + d + l.length) % l.length];
     };
     const pick = (i) => {
       songI = (i + SONGS.length) % SONGS.length;
@@ -2827,15 +2871,24 @@ details.more summary {
     };
     pick(songI);
     setPrompt2("Bấm phím màu nhé!");
-    $("#sPrev").onclick = () => pick(songI - 1);
-    $("#sNext").onclick = () => pick(songI + 1);
+    $("#sPrev").onclick = () => pick(inCat(-1));
+    $("#sNext").onclick = () => pick(inCat(1));
     $("#sCur").onclick = () => {
-      $("#sSheet").hidden = !$("#sSheet").hidden;
+      const h = !$("#sSheet").hidden;
+      $("#sSheet").hidden = h;
+      if (!h) showCat(SONGS[songI].c);
     };
     $("#sSheet").onclick = (e) => {
+      const c = e.target.closest("[data-c]");
+      if (c) {
+        showCat(c.dataset.c);
+        return;
+      }
       const b = e.target.closest("[data-s]");
-      $("#sSheet").hidden = true;
-      if (b) pick(+b.dataset.s);
+      if (b) {
+        $("#sSheet").hidden = true;
+        pick(+b.dataset.s);
+      }
     };
     $("#songBtn").onclick = () => {
       stopDemo2();
@@ -4025,7 +4078,7 @@ details.more summary {
     ghep: { name: "Ghép hình", bg: "#ffe066", from: 30, dom: "nhan", age: "Từ 2,5 tuổi", tip: "Bé kéo hình vào đúng bóng của nó. Bố mẹ gợi ý “Con mèo có tai nhọn, bóng nào có tai nhọn?”.", icon: '<g opacity=".25"><circle cx="34" cy="34" r="22"/></g><g fill="#3a86ff"><rect x="50" y="50" width="40" height="40" rx="6"/></g><path d="M44 44l14 14" stroke="#1d1a14" stroke-width="4" stroke-linecap="round"/>' },
     lat: { name: "Lật thẻ", bg: "#a0e7c4", from: 36, dom: "nhan", age: "Từ 3 tuổi", tip: "Trò rèn trí nhớ. Chơi lần lượt với bé: mỗi người lật hai thẻ, nói tên con vật khi lật.", icon: '<rect x="8" y="16" width="38" height="52" rx="6" fill="#ffd84d" stroke="#1d1a14" stroke-width="3"/><rect x="54" y="30" width="38" height="52" rx="6" fill="#fff" stroke="#1d1a14" stroke-width="3"/><circle cx="73" cy="56" r="10" fill="#f4a259"/>' },
     tochu: { name: "Tô chữ, tô số", bg: "#b8e6ff", from: 48, dom: "tinh", age: "Từ 4 tuổi", tip: "Bé tô màu kín bên trong chữ in và số. Ngồi thẳng, cầm bút (hoặc ngón tay) chắc tay. Chỉ tô cho vui, chưa tập viết.", icon: '<text x="50" y="74" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="72" fill="none" stroke="#1d1a14" stroke-width="2.5" stroke-dasharray="5 4">a</text><path d="M30 60q14-26 40-8" stroke="#e63946" stroke-width="9" fill="none" stroke-linecap="round"/>' },
-    dan: { name: "Đàn màu", bg: "#c9b6ff", from: 24, dom: "ngon", age: "Từ 2 tuổi", tip: "Bấm phím màu để nghe nốt nhạc. Có 9 bài thiếu nhi quen thuộc để nghe mẫu rồi chơi theo.", icon: "<g>" + ["#e63946", "#ff7a1a", "#ffd60a", "#2bb673", "#3a86ff"].map((c, i) => '<rect x="'.concat(8 + i * 17, '" y="22" width="15" height="58" rx="4" fill="').concat(c, '"/>')).join("") + "</g>" }
+    dan: { name: "Đàn màu", bg: "#c9b6ff", from: 24, dom: "ngon", age: "Từ 2 tuổi", tip: "Bấm phím màu để nghe nốt nhạc. Có hơn 100 bài theo chủ đề để nghe mẫu rồi chơi theo.", icon: "<g>" + ["#e63946", "#ff7a1a", "#ffd60a", "#2bb673", "#3a86ff"].map((c, i) => '<rect x="'.concat(8 + i * 17, '" y="22" width="15" height="58" rx="4" fill="').concat(c, '"/>')).join("") + "</g>" }
   };
   renderPC2();
   const board = $("#board");
@@ -4040,17 +4093,8 @@ details.more summary {
   let trI = 0;
   const KEYS = [["Đô", 262, "#e63946", "A"], ["Rê", 294, "#ff7a1a", "S"], ["Mi", 330, "#f5b700", "D"], ["Fa", 349, "#2bb673", "F"], ["Son", 392, "#3a86ff", "G"], ["La", 440, "#5e60ce", "H"], ["Si", 494, "#9b5de5", "J"], ["Đố", 523, "#f15bb5", "K"]];
   const EMO = ["🐶", "🐱", "🐤", "🐸", "🐳", "🦋", "🐞", "⭐"];
-  const SONGS = [
-    { n: "Cá mập con", e: "🦈", m: "0 1 3 3 3 3 3 3 3 0 1 3 3 3 3 3 3 3 0 1 3 3 3 3 3 3 3 3 3 2:2" },
-    { n: "Bánh xe xe buýt", e: "🚌", m: "0 3 3 3 3 5 7 5 3:2 4 2 0:2 7 5 3:2 0 3 3 3 3 5 7 5 3:2 4:2 0 0 3:2" },
-    { n: "Kìa con bướm vàng", e: "🦋", m: "0 1 2 0 0 1 2 0 2 3 4:2 2 3 4:2 4 5 4 3 2 0 4 5 4 3 2 0 0 4 0:2 0 4 0:2" },
-    { n: "Ngôi sao lấp lánh", e: "⭐", m: "0 0 4 4 5 5 4:2 3 3 2 2 1 1 0:2 4 4 3 3 2 2 1:2 4 4 3 3 2 2 1:2 0 0 4 4 5 5 4:2 3 3 2 2 1 1 0:2" },
-    { n: "Ông MacDonald", e: "🐮", m: "0 0 0 4 5 5 4:2 2 2 1 1 0:2 4 0 0 0 4 5 5 4:2 2 2 1 1 0:2" },
-    { n: "Mưa ơi mưa đi đi", e: "🌧️", m: "4:2 2:2 4 4 2:2 4 4 2 5 4 4 2:2" },
-    { n: "Chèo chèo thuyền", e: "⛵", m: "0 0 0 1 2:2 2 1 2 3 4:2 7 7 7 4 4 4 2 2 2 0 0 0 4 3 2 1 0:2" },
-    { n: "Mary và chú cừu", e: "🐑", m: "2 1 0 1 2 2 2:2 1 1 1:2 2 4 4:2 2 1 0 1 2 2 2 2 1 1 2 1 0:4" },
-    { n: "Chuông ngân Noel", e: "🔔", m: "2 2 2:2 2 2 2:2 2 4 0 1 2:4 3 3 3 3 3 2 2 2 2 1 1 2 1:2 4:2" }
-  ].map((x) => ({ n: x.n, e: x.e, m: x.m.split(" ").map((t) => {
+  const SCATS = [{ "k": "quen", "n": "Quen thuộc", "e": "🎵" }, { "k": "convat", "n": "Con vật", "e": "🐾" }, { "k": "tunhien", "n": "Thiên nhiên", "e": "🌈" }, { "k": "be", "n": "Bé và gia đình", "e": "👨‍👩‍👧" }, { "k": "xe", "n": "Xe cộ", "e": "🚗" }, { "k": "vd", "n": "Vận động", "e": "💃" }, { "k": "le", "n": "Lễ hội", "e": "🎊" }, { "k": "ru", "n": "Ru ngủ", "e": "🌙" }, { "k": "tap", "n": "Luyện ngón", "e": "🎯" }];
+  const SONGS = [{ "c": "quen", "n": "Cá mập con", "e": "🦈", "m": "0 1 3 3 3 3 3 3 3 0 1 3 3 3 3 3 3 3 0 1 3 3 3 3 3 3 3 3 3 2:2" }, { "c": "quen", "n": "Bánh xe xe buýt", "e": "🚌", "m": "0 3 3 3 3 5 7 5 3:2 4 2 0:2 7 5 3:2 0 3 3 3 3 5 7 5 3:2 4:2 0 0 3:2" }, { "c": "quen", "n": "Kìa con bướm vàng", "e": "🦋", "m": "0 1 2 0 0 1 2 0 2 3 4:2 2 3 4:2 4 5 4 3 2 0 4 5 4 3 2 0 0 4 0:2 0 4 0:2" }, { "c": "quen", "n": "Ngôi sao lấp lánh", "e": "⭐", "m": "0 0 4 4 5 5 4:2 3 3 2 2 1 1 0:2 4 4 3 3 2 2 1:2 4 4 3 3 2 2 1:2 0 0 4 4 5 5 4:2 3 3 2 2 1 1 0:2" }, { "c": "quen", "n": "Ông MacDonald", "e": "🐮", "m": "0 0 0 4 5 5 4:2 2 2 1 1 0:2 4 0 0 0 4 5 5 4:2 2 2 1 1 0:2" }, { "c": "quen", "n": "Mưa ơi mưa đi đi", "e": "🌧️", "m": "4:2 2:2 4 4 2:2 4 4 2 5 4 4 2:2" }, { "c": "quen", "n": "Chèo chèo thuyền", "e": "⛵", "m": "0 0 0 1 2:2 2 1 2 3 4:2 7 7 7 4 4 4 2 2 2 0 0 0 4 3 2 1 0:2" }, { "c": "quen", "n": "Mary và chú cừu", "e": "🐑", "m": "2 1 0 1 2 2 2:2 1 1 1:2 2 4 4:2 2 1 0 1 2 2 2 2 1 1 2 1 0:4" }, { "c": "le", "n": "Chuông ngân Noel", "e": "🔔", "m": "2 2 2:2 2 2 2:2 2 4 0 1 2:4 3 3 3 3 3 2 2 2 2 1 1 2 1:2 4:2" }, { "c": "quen", "n": "Bánh nóng hổi", "e": "🥐", "m": "2 1 0:2 2 1 0:2 0 0 0 0 1 1 1 1 2 1 0:2" }, { "c": "ru", "n": "Dưới ánh trăng", "e": "🌙", "m": "0 0 0 1 2:2 1:2 0 2 1 1 0:4 0 0 0 1 2:2 1:2 0 2 1 1 0:4" }, { "c": "quen", "n": "Thuyền nhẹ trôi", "e": "🚣", "m": "4 2 2:2 3 1 1:2 0 1 2 3 4 4 4:2 4 2 2 2 3 1 1 1 0 2 4 4 0:4" }, { "c": "quen", "n": "Bài ca vui", "e": "🎉", "m": "2 2 3 4 4 3 2 1 0 0 1 2 2 1 1:2 2 2 3 4 4 3 2 1 0 0 1 2 1 0 0:2" }, { "c": "quen", "n": "Cầu London", "e": "🌉", "m": "4 5 4 3 2 3 4:2 1 2 3:2 2 3 4:2 4 5 4 3 2 3 4:2 1 4 2 0:2" }, { "c": "vd", "n": "Đoàn diễu hành", "e": "🥁", "m": "0 2 3 4:4 0 2 3 4:4 0 2 3 4:2 2:2 0:2 2:2 1:4" }, { "c": "quen", "n": "Ông cụ vui tính", "e": "👴", "m": "4 2 4:2 4 2 4:2 5 4 3 2 1 2 3:2 2 3 4 0 0 0 0 0 1 2 3 4:2 4 1 1 3 2 1 0:2" }, { "c": "convat", "n": "Ngỗng xám", "e": "🪿", "m": "2:2 2 1 0:2 0:2 1:2 1 3 2 1 0:4" }, { "c": "quen", "n": "Trên cầu Avignon", "e": "🏰", "m": "0 0 0:2 1 1 1:2 2 3 4 4 0:2 0 0 0:2 1 1 1:2 2 1 0:4" }, { "c": "quen", "n": "Chú bé Susanna", "e": "🪕", "m": "0 1 2 4 4 5 4 2 0 1 2 2 1 0 1:2 0 1 2 4 4 5 4 2 0 1 2 2 1 1 0:2" }, { "c": "convat", "n": "Mèo con rửa mặt", "e": "🐱", "m": "0 1 3 2 3 1 1:2 0 1 3 2 3 1 0:2 4 5 6 5 5 6 4:2 0 1 3 2 3 1 0:3" }, { "c": "convat", "n": "Vịt con lạch bạch", "e": "🦆", "m": "2 3 2 2 3 5 1:2 2 3 2 2 3 5 0:2 2 2 0 0 2 1 4:2 2 3 2 2 3 5 0:3" }, { "c": "convat", "n": "Gà con chiếp chiếp", "e": "🐤", "m": "0 2 0 0 0 0 4:2 0 2 0 0 0 0 0:2 5 4 5 4 5 4 4:2 0 2 0 0 0 0 0:3" }, { "c": "convat", "n": "Chú chó cún", "e": "🐶", "m": "0 0 1 0 0 0 2:2 0 0 1 0 0 0 0:2 2 3 4 4 5 3 2:2 0 0 1 0 0 0 0:3" }, { "c": "convat", "n": "Ếch con nhảy", "e": "🐸", "m": "4 6 5 5 7 7 4:2 4 6 5 5 7 7 0:2 4 3 5 5 5 4 2:2 4 6 5 5 7 7 0:3" }, { "c": "convat", "n": "Thỏ con tai dài", "e": "🐰", "m": "0 0 0 0 1 0 4:2 0 0 0 0 1 0 0:2 2 4 3 2 1 1 2:2 0 0 0 0 1 0 0:3" }, { "c": "convat", "n": "Voi con đi dạo", "e": "🐘", "m": "4 3 4 6 5 3 4:2 4 3 4 6 5 3 0:2 2 3 4 2 3 5 4:2 4 3 4 6 5 3 0:3" }, { "c": "convat", "n": "Cá vàng bơi", "e": "🐠", "m": "2 4 6 5 7 7 4:2 2 4 6 5 7 7 0:2 4 2 3 2 4 6 2:2 2 4 6 5 7 7 0:3" }, { "c": "convat", "n": "Ong chăm chỉ", "e": "🐝", "m": "2 1 3 2 1 0 2:2 2 1 3 2 1 0 0:2 4 2 1 3 5 4 4:2 2 1 3 2 1 0 0:3" }, { "c": "convat", "n": "Khỉ con leo cây", "e": "🐒", "m": "0 1 0 0 0 0 4:2 0 1 0 0 0 0 0:2 2 3 5 3 3 4 4:2 0 1 0 0 0 0 0:3" }, { "c": "convat", "n": "Chim sẻ hót", "e": "🐦", "m": "2 3 3 4 5 7 1:2 2 3 3 4 5 7 0:2 5 4 3 3 2 4 2:2 2 3 3 4 5 7 0:3" }, { "c": "convat", "n": "Rùa con chậm chạp", "e": "🐢", "m": "2 2 1 1 0 0 2:2 2 2 1 1 0 0 0:2 5 6 5 7 6 5 4:2 2 2 1 1 0 0 0:3" }, { "c": "tunhien", "n": "Ông mặt trời", "e": "☀️", "m": "0 0 0 0 1 0 4:2 0 0 0 0 1 0 0:2 2 3 4 2 1 2 4:2 0 0 0 0 1 0 0:3" }, { "c": "tunhien", "n": "Cầu vồng bảy sắc", "e": "🌈", "m": "4 4 4 5 6 5 1:2 4 4 4 5 6 5 0:2 4 3 4 5 6 7 2:2 4 4 4 5 6 5 0:3" }, { "c": "tunhien", "n": "Gió thổi vi vu", "e": "🍃", "m": "4 5 4 3 4 4 4:2 4 5 4 3 4 4 0:2 2 1 0 0 0 0 2:2 4 5 4 3 4 4 0:3" }, { "c": "tunhien", "n": "Hoa nở sáng nay", "e": "🌼", "m": "2 1 0 0 0 1 4:2 2 1 0 0 0 1 0:2 5 3 5 6 4 3 2:2 2 1 0 0 0 1 0:3" }, { "c": "tunhien", "n": "Mây trắng bay", "e": "☁️", "m": "4 6 7 7 7 6 4:2 4 6 7 7 7 6 0:2 5 5 4 6 6 5 4:2 4 6 7 7 7 6 0:3" }, { "c": "tunhien", "n": "Hạt mưa tí tách", "e": "💧", "m": "0 1 2 3 4 5 2:2 0 1 2 3 4 5 0:2 5 3 1 2 0 2 2:2 0 1 2 3 4 5 0:3" }, { "c": "tunhien", "n": "Lá vàng rơi", "e": "🍂", "m": "0 2 3 1 2 3 4:2 0 2 3 1 2 3 0:2 2 0 0 0 1 2 4:2 0 2 3 1 2 3 0:3" }, { "c": "tunhien", "n": "Biển xanh", "e": "🌊", "m": "0 0 0 1 0 1 4:2 0 0 0 1 0 1 0:2 4 4 5 5 4 3 4:2 0 0 0 1 0 1 0:3" }, { "c": "tunhien", "n": "Cây xanh lớn", "e": "🌳", "m": "4 4 4 3 4 2 2:2 4 4 4 3 4 2 0:2 2 3 2 3 1 1 4:2 4 4 4 3 4 2 0:3" }, { "c": "tunhien", "n": "Ngôi sao đêm", "e": "✨", "m": "2 1 0 1 0 1 2:2 2 1 0 1 0 1 0:2 4 5 3 4 3 4 4:2 2 1 0 1 0 1 0:3" }, { "c": "tunhien", "n": "Tuyết rơi", "e": "❄️", "m": "4 4 2 3 1 0 1:2 4 4 2 3 1 0 0:2 5 3 2 2 3 4 4:2 4 4 2 3 1 0 0:3" }, { "c": "tunhien", "n": "Hạt giống nảy mầm", "e": "🌱", "m": "0 0 0 0 2 1 4:2 0 0 0 0 2 1 0:2 4 6 6 7 7 7 2:2 0 0 0 0 2 1 0:3" }, { "c": "be", "n": "Chào buổi sáng", "e": "🌅", "m": "4 3 4 5 5 7 4:2 4 3 4 5 5 7 0:2 5 5 6 5 4 3 2:2 4 3 4 5 5 7 0:3" }, { "c": "be", "n": "Bé đánh răng", "e": "🪥", "m": "2 4 3 1 1 0 2:2 2 4 3 1 1 0 0:2 5 3 4 5 6 5 4:2 2 4 3 1 1 0 0:3" }, { "c": "be", "n": "Bé rửa tay", "e": "🧼", "m": "4 5 3 2 1 0 2:2 4 5 3 2 1 0 0:2 2 0 1 2 3 3 4:2 4 5 3 2 1 0 0:3" }, { "c": "be", "n": "Bé ăn ngoan", "e": "🍚", "m": "0 1 0 0 2 0 2:2 0 1 0 0 2 0 0:2 4 3 4 5 6 5 4:2 0 1 0 0 2 0 0:3" }, { "c": "be", "n": "Yêu mẹ", "e": "💗", "m": "4 5 3 5 7 7 1:2 4 5 3 5 7 7 0:2 4 3 3 3 2 1 2:2 4 5 3 5 7 7 0:3" }, { "c": "be", "n": "Bố bế bé", "e": "🧔", "m": "0 0 1 0 0 0 1:2 0 0 1 0 0 0 0:2 2 3 4 4 5 5 2:2 0 0 1 0 0 0 0:3" }, { "c": "be", "n": "Ông bà kể chuyện", "e": "👵", "m": "0 2 3 2 1 2 4:2 0 2 3 2 1 2 0:2 2 1 3 2 4 2 2:2 0 2 3 2 1 2 0:3" }, { "c": "be", "n": "Đi nhà trẻ", "e": "🎒", "m": "0 0 0 2 3 5 4:2 0 0 0 2 3 5 0:2 5 4 2 2 4 3 2:2 0 0 0 2 3 5 0:3" }, { "c": "be", "n": "Chơi cùng bạn", "e": "🤝", "m": "0 1 0 1 2 3 1:2 0 1 0 1 2 3 0:2 2 4 3 2 3 3 4:2 0 1 0 1 2 3 0:3" }, { "c": "be", "n": "Bé tắm vui", "e": "🛁", "m": "0 0 2 3 3 5 4:2 0 0 2 3 3 5 0:2 4 4 6 6 7 7 4:2 0 0 2 3 3 5 0:3" }, { "c": "be", "n": "Dọn đồ chơi", "e": "🧸", "m": "2 2 1 3 2 3 1:2 2 2 1 3 2 3 0:2 5 4 6 5 4 5 4:2 2 2 1 3 2 3 0:3" }, { "c": "be", "n": "Cảm ơn ạ", "e": "🙏", "m": "0 0 1 0 0 1 1:2 0 0 1 0 0 1 0:2 2 4 2 3 5 7 4:2 0 0 1 0 0 1 0:3" }, { "c": "xe", "n": "Ô tô bíp bíp", "e": "🚗", "m": "2 4 2 2 4 5 4:2 2 4 2 2 4 5 0:2 4 3 2 1 2 1 4:2 2 4 2 2 4 5 0:3" }, { "c": "xe", "n": "Tàu hoả xình xịch", "e": "🚂", "m": "2 3 4 4 4 5 4:2 2 3 4 4 4 5 0:2 5 4 6 7 7 7 4:2 2 3 4 4 4 5 0:3" }, { "c": "xe", "n": "Máy bay bay cao", "e": "✈️", "m": "0 1 2 3 4 4 2:2 0 1 2 3 4 4 0:2 4 5 5 4 5 6 2:2 0 1 2 3 4 4 0:3" }, { "c": "xe", "n": "Xe cứu hoả", "e": "🚒", "m": "0 1 0 0 2 0 2:2 0 1 0 0 2 0 0:2 4 4 6 4 6 7 4:2 0 1 0 0 2 0 0:3" }, { "c": "xe", "n": "Xe đạp leng keng", "e": "🚲", "m": "4 5 3 2 0 1 4:2 4 5 3 2 0 1 0:2 4 3 2 3 1 2 4:2 4 5 3 2 0 1 0:3" }, { "c": "xe", "n": "Thuyền buồm", "e": "⛵", "m": "2 1 0 0 0 1 1:2 2 1 0 0 0 1 0:2 2 3 4 3 2 0 2:2 2 1 0 0 0 1 0:3" }, { "c": "xe", "n": "Xe máy xúc", "e": "🚜", "m": "0 0 0 1 1 1 4:2 0 0 0 1 1 1 0:2 5 6 7 6 7 5 2:2 0 0 0 1 1 1 0:3" }, { "c": "xe", "n": "Tên lửa", "e": "🚀", "m": "0 1 2 2 1 1 4:2 0 1 2 2 1 1 0:2 2 3 4 2 1 2 2:2 0 1 2 2 1 1 0:3" }, { "c": "xe", "n": "Xe cứu thương", "e": "🚑", "m": "4 4 5 6 7 7 4:2 4 4 5 6 7 7 0:2 4 6 7 7 6 6 4:2 4 4 5 6 7 7 0:3" }, { "c": "xe", "n": "Trực thăng", "e": "🚁", "m": "2 3 5 4 5 6 2:2 2 3 5 4 5 6 0:2 4 5 6 7 6 5 2:2 2 3 5 4 5 6 0:3" }, { "c": "xe", "n": "Tàu ngầm", "e": "🛳️", "m": "2 1 3 4 6 5 4:2 2 1 3 4 6 5 0:2 5 4 2 1 2 1 4:2 2 1 3 4 6 5 0:3" }, { "c": "xe", "n": "Xe buýt đỏ", "e": "🚌", "m": "4 5 4 4 2 3 4:2 4 5 4 4 2 3 0:2 4 6 7 6 5 4 2:2 4 5 4 4 2 3 0:3" }, { "c": "vd", "n": "Vỗ tay nào", "e": "👏", "m": "2 2 5 4 4 4 4:2 2 2 5 4 4 4 0:2 5 7 5 7 6 6 2:2 2 2 5 4 4 4 0:3" }, { "c": "vd", "n": "Dậm chân bình bịch", "e": "🦶", "m": "0 2 2 2 2 2 4:2 0 2 2 2 2 2 0:2 4 4 4 7 7 7 2:2 0 2 2 2 2 2 0:3" }, { "c": "vd", "n": "Nhảy lò cò", "e": "🤸", "m": "0 2 5 7 5 7 1:2 0 2 5 7 5 7 0:2 4 5 7 7 5 3 4:2 0 2 5 7 5 7 0:3" }, { "c": "vd", "n": "Xoay xoay vòng", "e": "🌀", "m": "4 6 5 5 4 7 2:2 4 6 5 5 4 7 0:2 2 2 5 5 5 7 2:2 4 6 5 5 4 7 0:3" }, { "c": "vd", "n": "Giơ tay lên cao", "e": "🙌", "m": "0 3 4 4 4 2 1:2 0 3 4 4 4 2 0:2 2 1 0 1 0 2 2:2 0 3 4 4 4 2 0:3" }, { "c": "vd", "n": "Đi đều bước", "e": "🥁", "m": "4 4 5 7 7 7 1:2 4 4 5 7 7 7 0:2 4 4 4 4 6 6 2:2 4 4 5 7 7 7 0:3" }, { "c": "vd", "n": "Lắc lư theo nhạc", "e": "🎶", "m": "4 2 2 1 0 0 4:2 4 2 2 1 0 0 0:2 2 2 1 1 2 5 4:2 4 2 2 1 0 0 0:3" }, { "c": "vd", "n": "Chạy thật nhanh", "e": "🏃", "m": "4 2 5 5 3 3 2:2 4 2 5 5 3 3 0:2 2 1 2 0 0 3 2:2 4 2 5 5 3 3 0:3" }, { "c": "vd", "n": "Đá bóng", "e": "⚽", "m": "2 3 1 1 4 6 2:2 2 3 1 1 4 6 0:2 2 5 4 3 1 1 4:2 2 3 1 1 4 6 0:3" }, { "c": "vd", "n": "Bơi lội", "e": "🏊", "m": "2 4 5 7 7 7 2:2 2 4 5 7 7 7 0:2 4 4 7 5 6 7 2:2 2 4 5 7 7 7 0:3" }, { "c": "vd", "n": "Kéo co", "e": "🪢", "m": "2 2 2 0 2 2 1:2 2 2 2 0 2 2 0:2 4 4 2 2 0 0 2:2 2 2 2 0 2 2 0:3" }, { "c": "le", "n": "Tết đến rồi", "e": "🧧", "m": "2 1 2 4 2 1 1:2 2 1 2 4 2 1 0:2 2 1 3 4 6 7 4:2 2 1 2 4 2 1 0:3" }, { "c": "le", "n": "Pháo hoa", "e": "🎆", "m": "4 5 6 7 6 6 2:2 4 5 6 7 6 6 0:2 5 5 5 7 7 6 4:2 4 5 6 7 6 6 0:3" }, { "c": "le", "n": "Rước đèn Trung thu", "e": "🏮", "m": "4 6 7 7 7 6 1:2 4 6 7 7 7 6 0:2 5 7 6 7 7 7 2:2 4 6 7 7 7 6 0:3" }, { "c": "le", "n": "Bánh chưng xanh", "e": "🟩", "m": "4 2 3 1 0 1 2:2 4 2 3 1 0 1 0:2 5 6 6 7 7 7 4:2 4 2 3 1 0 1 0:3" }, { "c": "le", "n": "Ông già Noel", "e": "🎅", "m": "0 1 0 0 0 0 2:2 0 1 0 0 0 0 0:2 2 2 1 2 2 4 4:2 0 1 0 0 0 0 0:3" }, { "c": "le", "n": "Sinh nhật bé", "e": "🎂", "m": "0 0 0 1 3 4 4:2 0 0 0 1 3 4 0:2 2 1 1 2 3 4 2:2 0 0 0 1 3 4 0:3" }, { "c": "le", "n": "Múa lân", "e": "🦁", "m": "4 6 5 3 5 4 1:2 4 6 5 3 5 4 0:2 2 4 3 1 0 0 4:2 4 6 5 3 5 4 0:3" }, { "c": "le", "n": "Hoa mai vàng", "e": "🌼", "m": "0 1 0 0 0 2 2:2 0 1 0 0 0 2 0:2 5 4 6 7 7 7 4:2 0 1 0 0 0 2 0:3" }, { "c": "ru", "n": "Ầu ơ bé ngủ", "e": "😴", "m": "0:2 2 4:2 5 5:2 3:2 2:2 0:2 2:2 4 5 5 3 0:2 4 3 4 3:2 4 5 4:2 0 2:2 4 5 5 3:2 0:3" }, { "c": "ru", "n": "Trăng tròn", "e": "🌕", "m": "4 4 5 4 5:2 4 2:2 4 4 5 4 5 4:2 0:2 4 5 4:2 5 5 5 2:2 4 4 5:2 4 5 4 0:3" }, { "c": "ru", "n": "Gối mềm", "e": "🛏️", "m": "4:2 5 5:2 4 5 5:2 1:2 4 5 5 4 5 5 0:2 4 5 5 5:2 4:2 5 2:2 4 5 5:2 4:2 5 5:2 0:3" }, { "c": "ru", "n": "Gấu bông ngủ ngon", "e": "🧸", "m": "0:2 1:2 1 2:2 1:2 0 2:2 0 1:2 1 2 1 0:2 0:2 4 3 2 2:2 4 5 2:2 0:2 1 1:2 2:2 1:2 0 0:3" }, { "c": "ru", "n": "Sao nhỏ chúc ngủ ngon", "e": "🌟", "m": "2:2 1:2 3 3:2 4 5:2 1:2 2 1 3 3 4 5 0:2 4:2 5 5 5 4 3:2 4:2 2:2 1 3:2 3:2 4 5:2 0:3" }, { "c": "ru", "n": "Đêm yên lành", "e": "🌌", "m": "2:2 3 4 5:2 5 5 4:2 2 3:2 4:2 5 5 5:2 0:2 4:2 4:2 5:2 5:2 4 3:2 4:2 2 3 4 5 5 5 0:3" }, { "c": "ru", "n": "Mơ đẹp nhé", "e": "💤", "m": "4 4:2 3:2 2 2 2:2 4:2 4 4 3 2:2 2 2:2 0:2 4 2 1 0 1 0 4:2 4 4 3 2:2 2 2 0:3" }, { "c": "tap", "n": "Leo cầu thang", "e": "🪜", "m": "0 1 2 3 4 5 6 7:2" }, { "c": "tap", "n": "Xuống cầu thang", "e": "⬇️", "m": "7 6 5 4 3 2 1 0:2" }, { "c": "tap", "n": "Nhảy cóc", "e": "🦘", "m": "0 2 4 2 0:2 1 3 5 3 1:2 2 4 6 4 2:2 0 4 7:2" }, { "c": "tap", "n": "Đi lên đi xuống", "e": "🎢", "m": "0 1 2 3 4:2 4 3 2 1 0:2 0 2 4 7:2 7 4 2 0:2" }, { "c": "tap", "n": "Hai nốt bạn thân", "e": "👯", "m": "0 1 0 1 2 3 2 3 4 5 4 5 6 7:2" }, { "c": "tap", "n": "Ba chú heo", "e": "🐷", "m": "0 0 0:2 2 2 2:2 4 4 4:2 7:2" }, { "c": "tap", "n": "Sóng lăn tăn", "e": "〰️", "m": "2 3 2 1 2 3 2 1 4 5 4 3 2:2" }, { "c": "tap", "n": "Tiếng vọng", "e": "📣", "m": "0 2 4:2 0 2 4:2 1 3 5:2 1 3 5:2 4 2 0:2" }].map((x) => ({ c: x.c, n: x.n, e: x.e, m: x.m.split(" ").map((t) => {
     const [k, b] = t.split(":");
     return [+k, +(b || 1)];
   }) }));
