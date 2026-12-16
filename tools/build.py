@@ -28,7 +28,7 @@ head = '''<script>window.addEventListener('error',function(e){try{var d=document
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <style>@media all and (display-mode:standalone){header{padding-top:env(safe-area-inset-top)}body{padding-bottom:env(safe-area-inset-bottom)}}</style>
-<script>if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:'){var had=!!navigator.serviceWorker.controller,done=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(had&&!done){done=true;location.reload()}});addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(g){try{g.update()}catch(x){}}).catch(function(){})})}</script>
 </head>'''
 assert s.count('</head>')==1
 s = s.replace('</head>', head)
@@ -88,10 +88,10 @@ self.addEventListener('fetch',e=>{
   const same=u.origin===location.origin, font=/fonts\\.(googleapis|gstatic)\\.com$/.test(u.hostname);
   if(!same&&!font)return;
   if(same&&r.mode==='navigate'){
-    e.respondWith(fetch(r).then(res=>{const c=res.clone();caches.open(V).then(x=>x.put('index.html',c));return res}).catch(()=>caches.match('index.html')));return;
+    e.respondWith(fetch(r,{cache:'no-cache'}).then(res=>{const c=res.clone();caches.open(V).then(x=>x.put('index.html',c));return res}).catch(()=>caches.match('index.html')));return;
   }
   e.respondWith(caches.match(r).then(hit=>{
-    const net=fetch(r).then(res=>{if(res.ok||res.type==='opaque'){const c=res.clone();caches.open(V).then(x=>x.put(r,c))}return res}).catch(()=>hit);
+    const net=fetch(r,same?{cache:'no-cache'}:{}).then(res=>{if(res.ok||res.type==='opaque'){const c=res.clone();caches.open(V).then(x=>x.put(r,c))}return res}).catch(()=>hit);
     return hit||net;
   }));
 });

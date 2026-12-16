@@ -1554,8 +1554,24 @@ select {
   }
 }
 </style>
-<script>if ("serviceWorker" in navigator && location.protocol === "https:") addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {
-}));
+<script>if ("serviceWorker" in navigator && location.protocol === "https:") {
+  var had = !!navigator.serviceWorker.controller, done = false;
+  navigator.serviceWorker.addEventListener("controllerchange", function() {
+    if (had && !done) {
+      done = true;
+      location.reload();
+    }
+  });
+  addEventListener("load", function() {
+    navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(function(g) {
+      try {
+        g.update();
+      } catch (x) {
+      }
+    }).catch(function() {
+    });
+  });
+}
 </script>
 </head>
 <body>
