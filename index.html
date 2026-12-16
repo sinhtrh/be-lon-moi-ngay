@@ -482,14 +482,28 @@ select {
 .hold {
   position: relative;
   overflow: hidden;
-  border: 0;
-  border-radius: 14px;
-  background: #1d1a14;
-  color: #fff;
-  padding: 10px 14px;
-  min-height: 44px;
-  font-weight: 600;
-  font-size: 14px;
+  border: 3px solid #ffd84d;
+  border-radius: 999px;
+  background: #fff;
+  color: #1d1a14;
+  padding: 8px 16px 8px 12px;
+  min-height: 48px;
+  font-weight: 700;
+  font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 3px 0 #e8d690;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.hold svg {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  flex: none;
 }
 .hold i {
   position: absolute;
@@ -497,7 +511,7 @@ select {
   right: 0;
   bottom: 0;
   left: 0;
-  background: #ff5a5f;
+  background: #9be0b8;
   transform: scaleX(0);
   transform-origin: left;
   z-index: 0;
@@ -507,7 +521,7 @@ select {
 }
 .hold.go i {
   transform: scaleX(1);
-  transition: transform 1.5s linear;
+  transition: transform 1s linear;
 }
 .mode {
   display: flex;
@@ -1606,7 +1620,7 @@ select {
   <h3 style="margin-top:18px">Video minh họa cho từng trò</h3>
   <p class="mut" style="margin:0">Xem cùng bé trước hoặc sau khi chơi để bé hiểu chủ đề hơn. Có video hướng dẫn bố mẹ cách chơi cùng con.</p>
   <div class="gvids" id="gvids"></div>
-  <p class="mut">Muốn thoát khi đang chơi: giữ nút “Giữ để thoát” 1,5 giây (để bé không lỡ tay bấm ra).</p>
+  <p class="mut">Muốn thoát khi đang chơi: giữ nút “Giữ để về” 1 giây (để bé không lỡ tay bấm ra).</p>
  </section>
 
  <section class="view" id="v-hoc-truc-tuyen">
@@ -1673,7 +1687,7 @@ select {
 <div class="pin" id="vPick" hidden><div class="pinbox vpickbox"><div class="head"><h3 id="vPickT"></h3><button class="btn ghost" type="button" id="vPickX">Đóng</button></div><p class="mut" id="vPickN" style="margin:0 0 10px"></p><div class="vg" id="vPickG"></div></div></div>
 <div id="play" role="dialog" aria-label="Góc bé chơi">
  <div class="pbar">
-  <button class="hold" id="exit"><i></i><span>Giữ để thoát</span></button>
+  <button class="hold" id="exit"><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5" fill="none" stroke="#ff7a45" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10.5V20h12v-9.5" fill="#ffd84d" stroke="#ff7a45" stroke-width="2.2" stroke-linejoin="round"/><rect x="10" y="14" width="4" height="6" rx="1" fill="#ff7a45"/></svg><span>Giữ để về</span></button>
   <div class="mode"><button id="mExp" class="on">Khám phá</button><button id="mQuiz">Đố bé</button></div>
   <div class="clock" id="clock">10:00</div>
  </div>
@@ -2783,25 +2797,38 @@ select {
     ;
     renderScreen2();
   }, holdBtn2 = function(el, fn) {
+    if (!el) return;
     let t = null;
     const go = (e) => {
-      e.preventDefault();
+      if (e.cancelable) e.preventDefault();
+      if (t) return;
       el.classList.add("go");
+      try {
+        if (e.pointerId != null) el.setPointerCapture(e.pointerId);
+      } catch (x) {
+      }
       t = setTimeout(() => {
+        t = null;
         el.classList.remove("go");
         fn();
-      }, 1500);
+      }, 1e3);
     };
     const stop = () => {
       clearTimeout(t);
+      t = null;
       el.classList.remove("go");
     };
-    el.addEventListener("pointerdown", go);
-    ["pointerup", "pointerleave", "pointercancel"].forEach((x) => el.addEventListener(x, stop));
+    if (window.PointerEvent) {
+      el.addEventListener("pointerdown", go);
+      ["pointerup", "pointercancel"].forEach((x) => el.addEventListener(x, stop));
+    } else {
+      el.addEventListener("touchstart", go, { passive: false });
+      ["touchend", "touchcancel"].forEach((x) => el.addEventListener(x, stop));
+      el.addEventListener("mousedown", go);
+      el.addEventListener("mouseup", stop);
+    }
     el.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        if (!el.classList.contains("go")) go(e);
-      }
+      if (e.key === "Enter" || e.key === " ") go(e);
     });
     el.addEventListener("keyup", stop);
     el.addEventListener("contextmenu", (e) => e.preventDefault());
