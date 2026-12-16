@@ -806,39 +806,81 @@ select {
 .piano {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
   flex: 1;
-  justify-content: center;
+  justify-content: flex-start;
   min-height: 0;
   position: relative;
 }
-.songs {
+.songbar {
   display: flex;
+  align-items: center;
   gap: 8px;
-  overflow-x: auto;
-  padding: 4px 2px 6px;
-  scrollbar-width: none;
   flex: none;
 }
-.songs::-webkit-scrollbar {
-  display: none;
-}
-.sg {
+.sb {
   flex: none;
-  border: 3px solid transparent;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
   background: #fff;
-  border-radius: 18px;
-  padding: 6px 12px 6px 8px;
-  font: 700 15px/1.2 inherit;
+  font: 800 30px/1 inherit;
+  color: #ff7a45;
+  box-shadow: 0 3px 0 #e8d690;
+}
+.scur {
+  flex: 1;
+  min-width: 0;
+  height: 52px;
+  border: 3px solid #ffd84d;
+  border-radius: 999px;
+  background: #fff;
+  font: 800 19px/1.1 "Baloo 2", sans-serif;
   color: #1d1a14;
   display: flex;
   align-items: center;
-  gap: 6px;
-  box-shadow: 0 4px 0 #e8d690;
-  min-height: 48px;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.scur span {
+  font-size: 28px;
+}
+.scur small {
+  font-size: 14px;
+  color: #ff7a45;
+}
+.ssheet {
+  position: absolute;
+  inset: 60px 0 auto 0;
+  z-index: 8;
+  background: #fff;
+  border-radius: 24px;
+  padding: 12px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, .2);
+}
+.sgrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.sg {
+  border: 3px solid transparent;
+  background: #fff8dc;
+  border-radius: 18px;
+  padding: 10px 4px;
+  font: 700 14px/1.2 inherit;
+  color: #1d1a14;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
 }
 .sg span {
-  font-size: 26px;
+  font-size: 34px;
 }
 .sg.on {
   border-color: #ff7a45;
@@ -886,7 +928,7 @@ select {
 #play .pbar .prompt {
   flex: 1;
   min-width: 0;
-  font-size: clamp(20px, 4vw, 32px);
+  font-size: clamp(16px, 4.4vw, 32px);
   padding: 0;
   min-height: 0;
   gap: 6px;
@@ -925,7 +967,12 @@ select {
   gap: clamp(4px, 1vw, 12px);
   flex: 1;
   min-height: 110px;
-  max-height: 420px;
+  max-height: min(420px, 52vh);
+}
+@media (hover: none) {
+  .key small {
+    display: none;
+  }
 }
 .key {
   border: 0;
@@ -2729,13 +2776,13 @@ details.more summary {
   }, stopDemo2 = function() {
     demoT.forEach(clearTimeout);
     demoT = [];
-    board.querySelectorAll(".songs .demo").forEach((b) => b.classList.remove("on"));
+    board.querySelectorAll(".sgo .demo").forEach((b) => b.classList.remove("on"));
   }, initDan2 = function() {
     custom2(true);
     song = -1;
     stopDemo2();
     setPrompt2("Bấm phím màu nhé!");
-    board.innerHTML = '<div class="piano"><div class="songs">'.concat(SONGS.map((x, i) => '<button class="sg'.concat(i === songI ? " on" : "", '" data-s="').concat(i, '"><span>').concat(x.e, "</span>").concat(esc(x.n), "</button>")).join(""), '</div>\n <div class="sgo"><button class="tb demo" id="songDemo">🎧 Nghe</button><button class="tb go" id="songBtn">🎹 Chơi theo</button><button class="tb" id="songFree">🎨 Tự do</button></div>\n <div class="keys">').concat(KEYS.map((k, i) => '<button class="key" data-k="'.concat(i, '" style="--kc:').concat(k[2], '"><i>').concat(EMO[i], "</i><b>").concat(k[0], "</b><small>").concat(k[3], "</small></button>")).join(""), '</div>\n <div class="sprog" aria-hidden="true"><i></i></div></div>');
+    board.innerHTML = '<div class="piano"><div class="songbar"><button class="sb" id="sPrev" aria-label="Bài trước">‹</button><button class="scur" id="sCur"></button><button class="sb" id="sNext" aria-label="Bài sau">›</button></div>\n <div class="sgo"><button class="tb demo" id="songDemo">🎧 Nghe mẫu</button><button class="tb go" id="songBtn">🎹 Bé chơi theo</button></div>\n <div class="ssheet" id="sSheet" hidden><div class="sgrid">'.concat(SONGS.map((x, i) => '<button class="sg" data-s="'.concat(i, '"><span>').concat(x.e, "</span>").concat(esc(x.n), "</button>")).join(""), '</div></div>\n <div class="keys">').concat(KEYS.map((k, i) => '<button class="key" data-k="'.concat(i, '" style="--kc:').concat(k[2], '"><i>').concat(EMO[i], "</i><b>").concat(k[0], "</b><small>").concat(k[3], "</small></button>")).join(""), '</div>\n <div class="sprog" aria-hidden="true"><i></i></div></div>');
     board.querySelector(".keys").onpointerdown = (e) => {
       const t = e.target.closest(".key");
       if (t) {
@@ -2743,26 +2790,32 @@ details.more summary {
         hit2(+t.dataset.k);
       }
     };
-    board.querySelector(".songs").onclick = (e) => {
-      const b = e.target.closest("[data-s]");
-      if (!b) return;
-      songI = +b.dataset.s;
-      board.querySelectorAll(".sg").forEach((x) => x.classList.toggle("on", x === b));
+    const pick = (i) => {
+      songI = (i + SONGS.length) % SONGS.length;
+      $("#sCur").innerHTML = "<span>".concat(SONGS[songI].e, "</span>").concat(esc(SONGS[songI].n), "<small>▾</small>");
+      board.querySelectorAll(".sg").forEach((x, k) => x.classList.toggle("on", k === songI));
       stopDemo2();
-      song = 0;
-      setPrompt2("Bấm phím đang nhảy nhé");
+      song = -1;
+      prog2(0);
       mark2();
+      setPrompt2(SONGS[songI].n);
+    };
+    pick(songI);
+    setPrompt2("Bấm phím màu nhé!");
+    $("#sPrev").onclick = () => pick(songI - 1);
+    $("#sNext").onclick = () => pick(songI + 1);
+    $("#sCur").onclick = () => {
+      $("#sSheet").hidden = !$("#sSheet").hidden;
+    };
+    $("#sSheet").onclick = (e) => {
+      const b = e.target.closest("[data-s]");
+      $("#sSheet").hidden = true;
+      if (b) pick(+b.dataset.s);
     };
     $("#songBtn").onclick = () => {
       stopDemo2();
       song = 0;
-      setPrompt2("Bấm phím đang nhảy nhé");
-      mark2();
-    };
-    $("#songFree").onclick = () => {
-      stopDemo2();
-      song = -1;
-      setPrompt2("Bấm phím màu nhé!");
+      setPrompt2("Bấm phím nhảy nhé!");
       mark2();
     };
     $("#songDemo").onclick = () => {
@@ -2783,7 +2836,7 @@ details.more summary {
         stopDemo2();
         prog2(0);
         song = 0;
-        setPrompt2("Bấm phím đang nhảy nhé");
+        setPrompt2("Bấm phím nhảy nhé!");
         mark2();
       }, t + 600));
     };
@@ -3928,7 +3981,7 @@ details.more summary {
     ghep: { name: "Ghép hình", bg: "#ffe066", from: 30, dom: "nhan", age: "Từ 2,5 tuổi", tip: "Bé kéo hình vào đúng bóng của nó. Bố mẹ gợi ý “Con mèo có tai nhọn, bóng nào có tai nhọn?”.", icon: '<g opacity=".25"><circle cx="34" cy="34" r="22"/></g><g fill="#3a86ff"><rect x="50" y="50" width="40" height="40" rx="6"/></g><path d="M44 44l14 14" stroke="#1d1a14" stroke-width="4" stroke-linecap="round"/>' },
     lat: { name: "Lật thẻ", bg: "#a0e7c4", from: 36, dom: "nhan", age: "Từ 3 tuổi", tip: "Trò rèn trí nhớ. Chơi lần lượt với bé: mỗi người lật hai thẻ, nói tên con vật khi lật.", icon: '<rect x="8" y="16" width="38" height="52" rx="6" fill="#ffd84d" stroke="#1d1a14" stroke-width="3"/><rect x="54" y="30" width="38" height="52" rx="6" fill="#fff" stroke="#1d1a14" stroke-width="3"/><circle cx="73" cy="56" r="10" fill="#f4a259"/>' },
     tochu: { name: "Tô chữ, tô số", bg: "#b8e6ff", from: 48, dom: "tinh", age: "Từ 4 tuổi", tip: "Bé tô màu kín bên trong chữ in và số. Ngồi thẳng, cầm bút (hoặc ngón tay) chắc tay. Chỉ tô cho vui, chưa tập viết.", icon: '<text x="50" y="74" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="72" fill="none" stroke="#1d1a14" stroke-width="2.5" stroke-dasharray="5 4">a</text><path d="M30 60q14-26 40-8" stroke="#e63946" stroke-width="9" fill="none" stroke-linecap="round"/>' },
-    dan: { name: "Đàn màu", bg: "#c9b6ff", from: 24, dom: "ngon", age: "Từ 2 tuổi", tip: "Bấm phím màu hoặc gõ bàn phím để nghe nốt nhạc. Có 16 bài quen thuộc để nghe mẫu rồi chơi theo.", icon: "<g>" + ["#e63946", "#ff7a1a", "#ffd60a", "#2bb673", "#3a86ff"].map((c, i) => '<rect x="'.concat(8 + i * 17, '" y="22" width="15" height="58" rx="4" fill="').concat(c, '"/>')).join("") + "</g>" }
+    dan: { name: "Đàn màu", bg: "#c9b6ff", from: 24, dom: "ngon", age: "Từ 2 tuổi", tip: "Bấm phím màu để nghe nốt nhạc. Có 9 bài thiếu nhi quen thuộc để nghe mẫu rồi chơi theo.", icon: "<g>" + ["#e63946", "#ff7a1a", "#ffd60a", "#2bb673", "#3a86ff"].map((c, i) => '<rect x="'.concat(8 + i * 17, '" y="22" width="15" height="58" rx="4" fill="').concat(c, '"/>')).join("") + "</g>" }
   };
   renderPC2();
   const board = $("#board");
@@ -3944,22 +3997,15 @@ details.more summary {
   const KEYS = [["Đô", 262, "#e63946", "A"], ["Rê", 294, "#ff7a1a", "S"], ["Mi", 330, "#f5b700", "D"], ["Fa", 349, "#2bb673", "F"], ["Son", 392, "#3a86ff", "G"], ["La", 440, "#5e60ce", "H"], ["Si", 494, "#9b5de5", "J"], ["Đố", 523, "#f15bb5", "K"]];
   const EMO = ["🐶", "🐱", "🐤", "🐸", "🐳", "🦋", "🐞", "⭐"];
   const SONGS = [
+    { n: "Cá mập con", e: "🦈", m: "0 1 3 3 3 3 3 3 3 0 1 3 3 3 3 3 3 3 0 1 3 3 3 3 3 3 3 3 3 2:2" },
+    { n: "Bánh xe xe buýt", e: "🚌", m: "0 3 3 3 3 5 7 5 3:2 4 2 0:2 7 5 3:2 0 3 3 3 3 5 7 5 3:2 4:2 0 0 3:2" },
     { n: "Kìa con bướm vàng", e: "🦋", m: "0 1 2 0 0 1 2 0 2 3 4:2 2 3 4:2 4 5 4 3 2 0 4 5 4 3 2 0 0 4 0:2 0 4 0:2" },
     { n: "Ngôi sao lấp lánh", e: "⭐", m: "0 0 4 4 5 5 4:2 3 3 2 2 1 1 0:2 4 4 3 3 2 2 1:2 4 4 3 3 2 2 1:2 0 0 4 4 5 5 4:2 3 3 2 2 1 1 0:2" },
-    { n: "Cô bé và chú cừu", e: "🐑", m: "2 1 0 1 2 2 2:2 1 1 1:2 2 4 4:2 2 1 0 1 2 2 2 2 1 1 2 1 0:4" },
-    { n: "Nông trại vui vẻ", e: "🐮", m: "0 0 0 4 5 5 4:2 2 2 1 1 0:2 4 0 0 0 4 5 5 4:2 2 2 1 1 0:2" },
-    { n: "Chèo thuyền", e: "⛵", m: "0 0 0 1 2:2 2 1 2 3 4:2 7 7 7 4 4 4 2 2 2 0 0 0 4 3 2 1 0:2" },
-    { n: "Tiếng chuông ngân", e: "🔔", m: "2 2 2:2 2 2 2:2 2 4 0 1 2:4 3 3 3 3 3 2 2 2 2 1 1 2 1:2 4:2" },
-    { n: "Cầu London", e: "🌉", m: "4 5 4 3 2 3 4:2 1 2 3:2 2 3 4:2 4 5 4 3 2 3 4:2 1 4 2 0:2" },
-    { n: "Bài ca vui", e: "🎉", m: "2 2 3 4 4 3 2 1 0 0 1 2 2 1 1:2 2 2 3 4 4 3 2 1 0 0 1 2 1 0 0:2" },
-    { n: "Bánh nóng hổi", e: "🥐", m: "2 1 0:2 2 1 0:2 0 0 0 0 1 1 1 1 2 1 0:2" },
-    { n: "Dưới ánh trăng", e: "🌙", m: "0 0 0 1 2:2 1:2 0 2 1 1 0:4 0 0 0 1 2:2 1:2 0 2 1 1 0:4 1 1 1 1 5:2 5:2 1 0 6 5 4:4 0 0 0 1 2:2 1:2 0 2 1 1 0:4" },
-    { n: "Thuyền nhẹ trôi", e: "🚣", m: "4 2 2:2 3 1 1:2 0 1 2 3 4 4 4:2 4 2 2 2 3 1 1 1 0 2 4 4 0:4" },
-    { n: "Ngỗng xám", e: "🪿", m: "2:2 2 1 0:2 0:2 1:2 1 3 2 1 0:4 2:2 2 1 0:2 0:2 1 1 2 1 0:4" },
-    { n: "Đoàn diễu hành", e: "🥁", m: "0 2 3 4:4 0 2 3 4:4 0 2 3 4:2 2:2 0:2 2:2 1:4 2 2 1 0:2 0 2 4 4 3:4 2 3 4:2 2:2 0:2 1:2 0:4" },
-    { n: "Ông cụ vui tính", e: "👴", m: "4 2 4:2 4 2 4:2 5 4 3 2 1 2 3:2 2 3 4 0 0 0 0 0 1 2 3 4:2 4 1 1 3 2 1 0:2" },
-    { n: "Mưa ơi đi đi", e: "🌧️", m: "4:2 2:2 4 4 2:2 4 4 2 5 4 4 2:2" },
-    { n: "Trên cầu Avignon", e: "🏰", m: "0 0 0:2 1 1 1:2 2 3 4 4 0:2 0 0 0:2 1 1 1:2 2 1 0:4" }
+    { n: "Ông MacDonald", e: "🐮", m: "0 0 0 4 5 5 4:2 2 2 1 1 0:2 4 0 0 0 4 5 5 4:2 2 2 1 1 0:2" },
+    { n: "Mưa ơi mưa đi đi", e: "🌧️", m: "4:2 2:2 4 4 2:2 4 4 2 5 4 4 2:2" },
+    { n: "Chèo chèo thuyền", e: "⛵", m: "0 0 0 1 2:2 2 1 2 3 4:2 7 7 7 4 4 4 2 2 2 0 0 0 4 3 2 1 0:2" },
+    { n: "Mary và chú cừu", e: "🐑", m: "2 1 0 1 2 2 2:2 1 1 1:2 2 4 4:2 2 1 0 1 2 2 2 2 1 1 2 1 0:4" },
+    { n: "Chuông ngân Noel", e: "🔔", m: "2 2 2:2 2 2 2:2 2 4 0 1 2:4 3 3 3 3 3 2 2 2 2 1 1 2 1:2 4:2" }
   ].map((x) => ({ n: x.n, e: x.e, m: x.m.split(" ").map((t) => {
     const [k, b] = t.split(":");
     return [+k, +(b || 1)];
@@ -4170,7 +4216,7 @@ details.more summary {
   });
   renderPath2();
   window.__phrases = () => {
-    const o = /* @__PURE__ */ new Set(["Chào bé! Đây là con mèo. Mình cùng đếm: một, hai, ba.", "Chưa đúng, thử lại nhé", "Hết giờ chơi rồi! Mình cất máy, đi chơi với bố mẹ nhé.", "Tìm hai thẻ giống nhau", "Con nhớ giỏi quá!", "Giỏi quá!", "Bấm phím màu nhé!", "Hay quá! Cả nhà vỗ tay!", "Bấm phím đang nhảy nhé", "Kéo hình vào đúng bóng", "Vẽ tranh nào!", "Chạm vào hình nhé!", "Tô chữ nào!"]);
+    const o = /* @__PURE__ */ new Set(["Chào bé! Đây là con mèo. Mình cùng đếm: một, hai, ba.", "Chưa đúng, thử lại nhé", "Hết giờ chơi rồi! Mình cất máy, đi chơi với bố mẹ nhé.", "Tìm hai thẻ giống nhau", "Con nhớ giỏi quá!", "Giỏi quá!", "Bấm phím màu nhé!", "Hay quá! Cả nhà vỗ tay!", "Bấm phím nhảy nhé!", "Kéo hình vào đúng bóng", "Vẽ tranh nào!", "Chạm vào hình nhé!", "Tô chữ nào!"]);
     for (const [k, g] of Object.entries(GAMES)) {
       o.add("Mình cùng chơi " + g.name.toLowerCase() + " nhé!");
       g.items.forEach((it) => {
