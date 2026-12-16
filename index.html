@@ -1363,10 +1363,65 @@ select {
   background: #ffd84d;
   color: #1d1a14;
 }
-#vLock {
-  padding: 6px 12px;
-  min-height: 36px;
-  font-size: 13px;
+.head {
+  align-items: center;
+}
+.hact {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  position: relative;
+}
+.ib,
+.info summary {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  background: var(--card);
+  display: grid;
+  place-items: center;
+  font: 700 16px/1 inherit;
+  color: var(--mut);
+  cursor: pointer;
+  list-style: none;
+  padding: 0;
+}
+.info summary::-webkit-details-marker {
+  display: none;
+}
+.info summary {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 19px;
+}
+.info[open] summary {
+  background: #ffd84d;
+  color: #1d1a14;
+  border-color: #ffd84d;
+}
+.ipop {
+  position: absolute;
+  right: 0;
+  top: 44px;
+  z-index: 15;
+  width: min(320px, 86vw);
+  background: var(--card);
+  color: inherit;
+  border-radius: 16px;
+  padding: 12px 14px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .18);
+  font-size: 15px;
+  line-height: 1.45;
+}
+.ipop .note {
+  margin: 8px 0 0;
+}
+.vnow {
+  margin: 0 0 10px;
+  font-size: 14px;
+  color: var(--mut);
+  font-weight: 600;
 }
 #v-hoc-truc-tuyen[data-sub=path] .hocvid,
 #v-hoc-truc-tuyen[data-sub=vid] .hocpath {
@@ -1826,17 +1881,14 @@ select {
  </section>
 
  <section class="view" id="v-hoc-truc-tuyen">
-  <div class="head"><h2>Học theo tuổi</h2><button class="btn ghost" id="vLock" type="button">Quản lý video (bố mẹ)</button></div>
+  <div class="head"><h2>Học theo tuổi</h2><span class="hact"><details class="info hocpath"><summary title="Giới thiệu" aria-label="Giới thiệu">i</summary><div class="ipop">Bài học ngắn theo Chương trình mầm non của Bộ GD&amp;ĐT. Mỗi bài có mục tiêu, việc làm cùng bé ở nhà, video và trò chơi. Học xong bấm “Đánh dấu đã học”.<p class="note" id="pathNote" hidden>Lớp Lá chỉ làm quen chữ, số và nề nếp, không học trước chương trình lớp 1.</p></div></details><details class="info hocvid"><summary title="Giới thiệu" aria-label="Giới thiệu">i</summary><div class="ipop">Video từ 25 kênh thiếu nhi chính thức, xếp theo chủ đề, lọc theo tuổi bé và tự thêm video mới mỗi ngày. Bé chỉ xem được video trong danh sách.</div></details><button class="ib" id="vLock" type="button" title="Quản lý video (bố mẹ)" aria-label="Quản lý video (bố mẹ)">🔒</button></span></div>
   <div class="subnav" id="hocNav" role="tablist"><button type="button" data-sub="path" class="on">📚 Bài học</button><button type="button" data-sub="vid">🎬 Video</button></div>
   <div class="path hocpath">
-   <details class="intro"><summary>Cách học</summary><p>Mỗi lớp có các bài ngắn theo Chương trình giáo dục mầm non và Bộ chuẩn phát triển trẻ 5 tuổi. Mỗi bài có mục tiêu, một việc làm cùng bé ở nhà, video xem cùng và trò chơi luyện tập. Học xong thì đánh dấu.</p></details>
    <div class="vcats" id="pathTabs" role="tablist" aria-label="Chọn lớp"></div>
-   <p class="note" id="pathNote" style="margin:0 0 12px" hidden>Lớp Lá là năm chuẩn bị vào lớp 1: bé <b>làm quen</b> chữ cái, số, cầm bút và nề nếp, <b>không học trước</b> chương trình lớp 1 (theo hướng dẫn của Bộ GD&amp;ĐT). Mỗi lần học dưới 15 phút, học qua chơi là chính.</p>
    <div class="units" id="pathList"></div>
   </div>
   <div class="hocvid">
-  <details class="intro"><summary>Về thư viện video</summary><p>Hơn 5.700 video bài hát và bài học từ 11 kênh thiếu nhi chính thức (VTV7 Kids, CoComelon, Pinkfong, Moonbug, Little Angel, BabyBus, Super Simple Songs, Hogi, Numberblocks, Sesame Street), xếp theo chủ đề tháng và kỹ năng trọng tâm của quý, lọc theo tuổi bé. Sang tháng mới, danh sách tự đổi. Video nào bị xoá hay không phát được, app tự thay bằng video dự phòng và ghi lại cho bố mẹ xem. Bé chỉ xem được video trong danh sách: không có ô tìm kiếm, không có gợi ý từ kênh khác. Thời gian xem tính chung với giới hạn mỗi lượt và tổng phút trong ngày ở mục Bé chơi.</p></details>
-  <p style="margin:0 0 12px"><b id="vNow"></b></p>
+  <p class="vnow" id="vNow"></p>
   <p class="note" id="vNote" style="margin:0 0 12px" hidden>Trang online này không được phép nhúng YouTube nên không phát video được. Để xem video, mở app trên máy tính bằng file <b>Mo app.bat</b> trong thư mục <b>D:\Data\be-lon-moi-ngay</b>.</p>
   <div class="vcats" id="vCats" role="tablist" aria-label="Chủ đề video"></div>
   <div class="vg" id="vGrid"></div>
@@ -1861,8 +1913,7 @@ select {
  </section>
 
  <section class="view" id="v-phim-hoat-hinh">
-  <div class="head"><h2>Phim hoạt hình</h2></div>
-  <details class="intro"><summary>Về mục phim</summary><p>Phim hoạt hình giáo dục từ kênh chính thức của từng phim. Lồng tiếng Việt: Tayo, Pororo, Robocar POLI, Heo Peppa. Tiếng Anh: Peppa Pig, Bluey, Daniel Tiger, Hey Duggee, Sarah and Duck, Pocoyo, Puffin Rock, Octonauts, Blippi. Mỗi video là một tập riêng 2,5 đến 25 phút, không có bản tổng hợp dài. Thời gian xem tính chung với giới hạn ở mục Bé chơi.</p></details>
+  <div class="head"><h2>Phim hoạt hình</h2><span class="hact"><details class="info"><summary title="Giới thiệu" aria-label="Giới thiệu">i</summary><div class="ipop">Phim hoạt hình từ kênh chính thức của từng phim, mỗi tập 2 đến 25 phút, không có bản tổng hợp dài. Thời gian xem tính chung với giới hạn ở mục Bé chơi.</div></details></span></div>
   <p class="note" id="pNote" style="margin:0 0 12px" hidden>Trang online này không phát được video. Mở app bằng file <b>Mo app.bat</b> trong thư mục <b>D:\Data\be-lon-moi-ngay</b>.</p>
   <div class="vcats" id="pCats" role="tablist" aria-label="Chọn phim"></div>
   <div class="vg" id="pGrid"></div>
@@ -2702,7 +2753,8 @@ select {
       return "<tr".concat(mm === m ? ' class="cur"' : "", "><td>Tháng ").concat(mm, "</td><td>Quý ").concat(Math.ceil(mm / 3), ": ").concat(esc(quarterOf2(mm).n), "</td><td>").concat(esc(THEME[t].n), '</td><td class="num">').concat(n, '</td><td><label class="mut"><input type="checkbox" data-vshow="m_').concat(t, '"').concat(V.hide["m_" + t] ? "" : " checked", "> hiện</label></td></tr>");
     }).join("");
     $("#vAdmin").hidden = !unlocked;
-    $("#vLock").textContent = unlocked ? "Khoá lại" : "Quản lý video (bố mẹ)";
+    $("#vLock").textContent = unlocked ? "🔓" : "🔒";
+    $("#vLock").title = unlocked ? "Khoá lại" : "Quản lý video (bố mẹ)";
     $("#vCur").innerHTML = CUR.map((s) => {
       const v = active2(s);
       const left = s.c.filter((c) => !V.bad[c[0]]).length;
@@ -3724,6 +3776,17 @@ select {
     }
   };
   let lvSel = "";
+  document.querySelectorAll("details.info").forEach((d) => {
+    if (matchMedia("(hover:hover)").matches) {
+      d.addEventListener("mouseenter", () => d.open = true);
+      d.addEventListener("mouseleave", () => d.open = false);
+    }
+  });
+  document.addEventListener("click", (e) => {
+    document.querySelectorAll("details.info[open]").forEach((d) => {
+      if (!d.contains(e.target)) d.open = false;
+    });
+  });
   let uOpen = "";
   $("#pathList").addEventListener("click", (e) => {
     const b = e.target.closest("[data-uo]");
