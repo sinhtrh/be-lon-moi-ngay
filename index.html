@@ -25,7 +25,7 @@
 }
 @supports (color:light-dark(#000, #fff)) {
   :root {
-    color-scheme: light dark;
+    color-scheme: light;
     --bg:light-dark(#ffffff,#14171c);
     --ink:light-dark(#1d1a14,#f3efe6);
     --mut:light-dark(#6a6458,#b3ad9f);
@@ -1200,8 +1200,27 @@ select {
 .vb:hover {
   background: rgba(255, 255, 255, .12);
 }
+@media (max-width: 520px) {
+  .vctl {
+    gap: 2px;
+    padding: 6px;
+  }
+  .vctl .vb {
+    width: 40px;
+    height: 40px;
+  }
+  .vctl .vb svg {
+    width: 24px;
+    height: 24px;
+  }
+  #vTime,
+  #vList2 {
+    display: none;
+  }
+}
 .vseek {
   flex: 1;
+  min-width: 30px;
   height: 44px;
   display: flex;
   align-items: center;
@@ -1257,7 +1276,11 @@ select {
   flex-direction: column;
 }
 #play.vmode:not(.vplay) .board {
-  justify-content: center;
+  justify-content: flex-start;
+}
+#play.vmode .pbar .prompt,
+#play.vmode > .prompt {
+  visibility: hidden;
 }
 #play.vmode:not(.vplay) .vwrap {
   flex: none;
@@ -2019,7 +2042,7 @@ details.more summary {
     flex: none;
   }
 }
-@media (max-width: 700px) and (prefers-color-scheme: dark) {
+@media (max-width: 700px) and (prefers-color-scheme: dark) and (max-width: 1px) {
   nav {
     background: #1e2229;
     border-top-color: #2e333c;
@@ -4061,7 +4084,6 @@ details.more summary {
   let viewMonth = 0;
   const BADWHY = { thumb: "Video không còn trên YouTube", 100: "Video đã bị xoá hoặc để riêng tư", 101: "Kênh không cho phát trong ứng dụng khác", 150: "Kênh không cho phát trong ứng dụng khác", 2: "Link video không hợp lệ", 5: "Trình duyệt không phát được video" };
   const VCATS = [
-    { k: "tienganh", n: "Tiếng Anh", re: /tiếng anh|english|phonics|\babc song\b/i },
     { k: "mausac", n: "Màu sắc, hình khối", re: /màu|sắc|cầu vồng|hình tròn|hình vuông|hình khối/i },
     { k: "so", n: "Số đếm", th: ["so"], re: /đếm|\bsố \d|123/i },
     { k: "chu", n: "Chữ cái", th: ["chu"], re: /chữ|abc/i },
@@ -4072,7 +4094,8 @@ details.more summary {
     { k: "giadinh", n: "Gia đình, trường lớp", th: ["giadinh", "truong", "banthan"], re: /gia đình|mẹ|bố|chị|em bé|đi học|lớp|thầy cô/i },
     { k: "tet", n: "Lễ, Tết, sinh nhật", th: ["tet"], re: /tết|năm mới|trung thu|giáng sinh|sinh nhật/i },
     { k: "nghe", n: "Nghề nghiệp, xe cộ", th: ["nghe", "giaothong"], re: /nghề|bác sĩ|đầu bếp|xe|tàu|phi công/i },
-    { k: "tunhien", n: "Thiên nhiên, khoa học", th: ["thucvat", "tunhien", "mauhe", "tet"], re: /cây|hoa|quả|trái cây|rau|mưa|nước|biển|sao|mùa|thí nghiệm|hoang mạc/i }
+    { k: "tunhien", n: "Thiên nhiên, khoa học", th: ["thucvat", "tunhien", "mauhe", "tet"], re: /cây|hoa|quả|trái cây|rau|mưa|nước|biển|sao|mùa|thí nghiệm|hoang mạc/i },
+    { k: "tienganh", n: "Tiếng Anh", re: /tiếng anh|english|phonics|\babc song\b/i }
   ];
   const VPG = innerWidth < 700 ? 12 : 48;
   let vCat = "", vShown = VPG;
