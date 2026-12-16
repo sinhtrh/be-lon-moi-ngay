@@ -1943,7 +1943,8 @@ select {
     } catch (e) {
     }
   }, unlockAudio2 = function() {
-    if (aUnlocked) return;
+    const pl = document.getElementById("play");
+    if (aUnlocked || pl && pl.classList.contains("vmode")) return;
     aUnlocked = true;
     try {
       AEL.src = "a/silence.mp3";
