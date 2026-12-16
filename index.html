@@ -645,15 +645,32 @@ select {
 .paint {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 6px;
   flex: 1;
   min-height: 0;
 }
 .pal {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
   align-items: center;
+  justify-content: center;
+  padding: 4px;
+  flex: none;
+}
+.pal > * {
+  flex: none;
+}
+.paint .sw {
+  width: 34px;
+  height: 34px;
+  border-width: 2px;
+}
+.paint .tb {
+  padding: 6px 10px;
+  min-height: 36px;
+  font-size: 14px;
+  border-radius: 12px;
 }
 .sw {
   width: 44px;
@@ -2075,7 +2092,7 @@ select {
   }, initPaint2 = function() {
     custom2(true);
     setPrompt2("Vẽ tranh nào!");
-    board.innerHTML = '<div class="paint"><div class="pal">'.concat(PAINTC.map((c) => '<button class="sw'.concat(c === pc.c ? " on" : "", '" data-c="').concat(c, '" style="background:').concat(c, '" aria-label="Màu"></button>')).join(""), '\n <button class="tb" data-w="10">Bút nhỏ</button><button class="tb" data-w="28">Bút to</button><button class="tb" data-ol>Tranh tô</button><button class="tb" data-clr>Xoá hết</button></div>\n <div class="cv"><canvas id="cv"></canvas><svg id="ol" viewBox="0 0 100 70" preserveAspectRatio="xMidYMid meet"></svg></div></div>');
+    board.innerHTML = '<div class="paint"><div class="pal">'.concat(PAINTC.map((c) => '<button class="sw'.concat(c === pc.c ? " on" : "", '" data-c="').concat(c, '" style="background:').concat(c, '" aria-label="Màu"></button>')).join(""), '\n <button class="tb" data-w="10">✏️ Nhỏ</button><button class="tb" data-w="28">🖌️ To</button><button class="tb" data-ol>🖼️ Tranh</button><button class="tb" data-clr>🧽 Xoá</button></div>\n <div class="cv"><canvas id="cv"></canvas><svg id="ol" viewBox="0 0 100 70" preserveAspectRatio="xMidYMid meet"></svg></div></div>');
     const cv = $("#cv"), box = cv.parentElement, r = box.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
     cv.width = r.width * dpr;
     cv.height = r.height * dpr;
