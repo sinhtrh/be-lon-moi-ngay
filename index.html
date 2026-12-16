@@ -1376,6 +1376,36 @@ select {
 #pathTabs button small {
   font-weight: 600;
 }
+.vrel {
+  flex: none;
+  margin-top: 4px;
+}
+.vrel > b {
+  display: block;
+  font: 700 17px "Baloo 2", sans-serif;
+  margin: 2px 4px 6px;
+}
+.vrow {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 0 2px 8px;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+}
+.vrow .vt {
+  flex: none;
+  width: 168px;
+  scroll-snap-align: start;
+  background: #fff;
+  color: #1d1a14;
+}
+.vrow .vt span {
+  font-size: 14px;
+}
+#play.vplay .vrel {
+  display: none;
+}
 @media (max-width: 700px) {
   header {
     padding-top: env(safe-area-inset-top);
@@ -2573,6 +2603,41 @@ select {
     c.hidden = playing;
     $("#play").classList.toggle("vpaused", !playing);
     if (b) b.innerHTML = playing ? '<svg viewBox="0 0 24 24" width="30" height="30"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg>' : '<svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>';
+  }, related2 = function(it) {
+    const me2 = LIB.find((x) => x[0] === it.id);
+    const ws = String(it.t || "").toLowerCase().split(/[^0-9a-zà-ỹđ]+/i).filter((w) => w.length > 2);
+    const cart = me2 && me2[3][0] === "f";
+    const sc = [];
+    LIB.forEach((x) => {
+      if (x[0] === it.id || V.bad[x[0]] || !libAgeOk(x[2])) return;
+      if (x[3][0] === "f" !== !!cart && me2) return;
+      let v = 0;
+      if (me2) {
+        for (const c of x[3]) if (me2[3].includes(c)) v += 2;
+        if (x[1] === me2[1]) v += 1;
+      }
+      const t = x[4].toLowerCase();
+      ws.forEach((w) => {
+        if (t.includes(w)) v += 3;
+      });
+      if (v >= 3) sc.push([v + Math.random() * 2, x]);
+    });
+    sc.sort((a, b) => b[0] - a[0]);
+    let l = sc.slice(0, 14).map(([, x]) => ({ id: x[0], t: x[4] }));
+    if (l.length < 6) l = l.concat(kidItems2().filter((v) => v.id !== it.id && !l.some((y) => y.id === v.id)).slice(0, 14 - l.length));
+    return l;
+  }, renderRel2 = function(it) {
+    const el = $("#vRel");
+    if (!el) return;
+    relList = related2(it);
+    el.innerHTML = relList.map((v, i) => '<button class="vt" data-rel="'.concat(i, '">').concat(thumb2(v.id), "<span>").concat(esc(v.t || "Video"), "</span></button>")).join("");
+    el.onclick = (e) => {
+      const b = e.target.closest("[data-rel]");
+      if (b) {
+        const v = relList[+b.dataset.rel];
+        if (v) initVideo2(v);
+      }
+    };
   }, vToggle2 = function() {
     if (yt.state === 1 || yt.state === 3) ytCmd2("pauseVideo");
     else ytCmd2("playVideo");
@@ -2593,8 +2658,9 @@ select {
       if (!yt.ready && yt.it === it && P.g === "video") endScreen2("Video chưa tải được, chọn video khác nhé");
     }, 12e3);
     const src = "".concat(YTO, "/embed/").concat(encodeURIComponent(it.id), "?rel=0&fs=0&controls=0&disablekb=1&playsinline=1&iv_load_policy=3&cc_load_policy=0&enablejsapi=1&autoplay=1&origin=").concat(encodeURIComponent(location.origin));
-    board.innerHTML = '<div class="vwrap"><div class="vbox"><iframe id="yt" src="'.concat(src, '" title="Video" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-presentation"></iframe>\n <div class="vshield" id="vShield" aria-hidden="true"></div>\n <button class="vpause" id="vCover" aria-label="Xem"><svg viewBox="0 0 100 100" width="130" height="130"><circle cx="50" cy="50" r="46" fill="#ffd84d"/><path d="M40 30l32 20-32 20z" fill="#1d1a14"/></svg><span>').concat(esc(it.t || "Xem video"), '</span></button></div>\n <div class="vctl"><button class="vb" id="vPP" aria-label="Phát hoặc tạm dừng"></button><button class="vb" id="vRe" aria-label="Xem lại từ đầu"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M12 5a7 7 0 1 1-6.6 4.7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M4 4v6h6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>\n <button class="vb" id="vBk" aria-label="Lùi 10 giây"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M11 6L5 12l6 6M19 6l-6 6 6 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="vseek" id="vSeek"><div class="vtrack"><i id="vProg"></i></div></div><button class="vb" id="vFw" aria-label="Tới 10 giây"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M13 6l6 6-6 6M5 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span id="vTime" class="vtime"></span>\n <button class="vb" id="vList2" aria-label="Danh sách video"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>\n <button class="vb" id="vBig" aria-label="Phóng to gần hết cửa sổ" title="Phóng to / thu nhỏ"><svg viewBox="0 0 24 24" width="28" height="28"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="2.2" fill="none"/><path d="M8 12h8M12 8v8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><button class="vb" id="vFs" aria-label="Toàn màn hình" title="Toàn màn hình"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>');
+    board.innerHTML = '<div class="vwrap"><div class="vbox"><iframe id="yt" src="'.concat(src, '" title="Video" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-presentation"></iframe>\n <div class="vshield" id="vShield" aria-hidden="true"></div>\n <button class="vpause" id="vCover" aria-label="Xem"><svg viewBox="0 0 100 100" width="130" height="130"><circle cx="50" cy="50" r="46" fill="#ffd84d"/><path d="M40 30l32 20-32 20z" fill="#1d1a14"/></svg><span>').concat(esc(it.t || "Xem video"), '</span></button></div>\n <div class="vctl"><button class="vb" id="vPP" aria-label="Phát hoặc tạm dừng"></button><button class="vb" id="vRe" aria-label="Xem lại từ đầu"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M12 5a7 7 0 1 1-6.6 4.7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M4 4v6h6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>\n <button class="vb" id="vBk" aria-label="Lùi 10 giây"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M11 6L5 12l6 6M19 6l-6 6 6 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="vseek" id="vSeek"><div class="vtrack"><i id="vProg"></i></div></div><button class="vb" id="vFw" aria-label="Tới 10 giây"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M13 6l6 6-6 6M5 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span id="vTime" class="vtime"></span>\n <button class="vb" id="vList2" aria-label="Danh sách video"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>\n <button class="vb" id="vBig" aria-label="Phóng to gần hết cửa sổ" title="Phóng to / thu nhỏ"><svg viewBox="0 0 24 24" width="28" height="28"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="2.2" fill="none"/><path d="M8 12h8M12 8v8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><button class="vb" id="vFs" aria-label="Toàn màn hình" title="Toàn màn hình"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>\n <div class="vrel"><b>Video tương tự</b><div class="vrow" id="vRel"></div></div>');
     vUi2();
+    renderRel2(it);
     const ifr = $("#yt");
     ifr.addEventListener("load", () => {
       yt.win = ifr.contentWindow;
@@ -2858,7 +2924,7 @@ select {
     el.addEventListener("keyup", stop);
     el.addEventListener("contextmenu", (e) => e.preventDefault());
   };
-  var fromV1 = fromV12, persist = persist2, queue = queue2, writeErr = writeErr2, note = note2, setMs = setMs2, setDone = setDone2, saveProfile = saveProfile2, saveScreen = saveScreen2, resolveNames = resolveNames2, who = who2, birth = birth2, ageMonths = ageMonths2, ageLabel = ageLabel2, band = band2, pool = pool3, hash = hash2, picks = picks2, doneRec = doneRec2, weekCount = weekCount2, actCard = actCard2, domPct = domPct2, drawFlower = drawFlower2, renderLib = renderLib2, fmtD = fmtD2, renderMs = renderMs2, renderFeed = renderFeed2, renderScreen = renderScreen2, render = render2, route = route2, vScore = vScore2, pickVoice = pickVoice2, renderVoice = renderVoice2, webSay = webSay2, unlockAudio = unlockAudio2, clipUrl = clipUrl2, playClip = playClip2, say = say2, sayDev = sayDev2, chime = chime2, apples = apples2, items = items2, renderGames = renderGames2, renderPC = renderPC2, custom = custom2, initPaint = initPaint2, initTrace = initTrace2, pool2 = pool22, initGhep = initGhep2, initLat = initLat2, playNote = playNote2, initDan = initDan2, mark = mark2, hit = hit2, curMonth = curMonth2, themeOf = themeOf2, quarterOf = quarterOf2, tvAgeOk = tvAgeOk2, themeList = themeList2, rot = rot2, active = active2, slotAgeOk = slotAgeOk2, markBad = markBad2, mix = mix2, allVideos = allVideos2, catOf = catOf2, catItems = catItems2, hocItems = hocItems2, phimAll = phimAll2, phimItems = phimItems2, kidItems = kidItems2, vidsFor = vidsFor2, msVids = msVids2, openPick = openPick2, lvAuto = lvAuto2, renderPath = renderPath2, actVids = actVids2, renderPhim = renderPhim2, monthItems = monthItems2, checkThumbs = checkThumbs2, ytId = ytId2, thumb = thumb2, renderVideos = renderVideos2, pinDlg = pinDlg2, loadYT = loadYT2, endScreen = endScreen2, ytCmd = ytCmd2, vFail = vFail2, vUi = vUi2, vToggle = vToggle2, initVideo = initVideo2, cols = cols2, shuffle = shuffle2, layout = layout2, setPrompt = setPrompt2, round = round2, tap = tap2, fmt = fmt2, startPlay = startPlay2, stopPlay = stopPlay2, holdBtn = holdBtn2;
+  var fromV1 = fromV12, persist = persist2, queue = queue2, writeErr = writeErr2, note = note2, setMs = setMs2, setDone = setDone2, saveProfile = saveProfile2, saveScreen = saveScreen2, resolveNames = resolveNames2, who = who2, birth = birth2, ageMonths = ageMonths2, ageLabel = ageLabel2, band = band2, pool = pool3, hash = hash2, picks = picks2, doneRec = doneRec2, weekCount = weekCount2, actCard = actCard2, domPct = domPct2, drawFlower = drawFlower2, renderLib = renderLib2, fmtD = fmtD2, renderMs = renderMs2, renderFeed = renderFeed2, renderScreen = renderScreen2, render = render2, route = route2, vScore = vScore2, pickVoice = pickVoice2, renderVoice = renderVoice2, webSay = webSay2, unlockAudio = unlockAudio2, clipUrl = clipUrl2, playClip = playClip2, say = say2, sayDev = sayDev2, chime = chime2, apples = apples2, items = items2, renderGames = renderGames2, renderPC = renderPC2, custom = custom2, initPaint = initPaint2, initTrace = initTrace2, pool2 = pool22, initGhep = initGhep2, initLat = initLat2, playNote = playNote2, initDan = initDan2, mark = mark2, hit = hit2, curMonth = curMonth2, themeOf = themeOf2, quarterOf = quarterOf2, tvAgeOk = tvAgeOk2, themeList = themeList2, rot = rot2, active = active2, slotAgeOk = slotAgeOk2, markBad = markBad2, mix = mix2, allVideos = allVideos2, catOf = catOf2, catItems = catItems2, hocItems = hocItems2, phimAll = phimAll2, phimItems = phimItems2, kidItems = kidItems2, vidsFor = vidsFor2, msVids = msVids2, openPick = openPick2, lvAuto = lvAuto2, renderPath = renderPath2, actVids = actVids2, renderPhim = renderPhim2, monthItems = monthItems2, checkThumbs = checkThumbs2, ytId = ytId2, thumb = thumb2, renderVideos = renderVideos2, pinDlg = pinDlg2, loadYT = loadYT2, endScreen = endScreen2, ytCmd = ytCmd2, vFail = vFail2, vUi = vUi2, related = related2, renderRel = renderRel2, vToggle = vToggle2, initVideo = initVideo2, cols = cols2, shuffle = shuffle2, layout = layout2, setPrompt = setPrompt2, round = round2, tap = tap2, fmt = fmt2, startPlay = startPlay2, stopPlay = stopPlay2, holdBtn = holdBtn2;
   const DOM = { tho: "Vận động thô", tinh: "Vận động tinh", ngon: "Ngôn ngữ", nhan: "Nhận thức", camxuc: "Cảm xúc – xã hội", tulap: "Tự lập" };
   const DK = Object.keys(DOM);
   const A = [
@@ -3740,6 +3806,7 @@ select {
       endScreen2();
     }
   });
+  let relList = [];
   const P = { g: null, mode: "exp", target: null, left: 0, iv: null, busy: false };
   $("#games").addEventListener("click", (e) => {
     const t = e.target.closest("[data-g]");
