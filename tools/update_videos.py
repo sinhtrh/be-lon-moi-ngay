@@ -23,7 +23,7 @@ TOPIC = [  # mã chủ đề theo từ khoá trong tên video
     ('t', r'thiên nhiên|nature|cây|hoa|flowers?|plants?|thời tiết|weather|mưa|rain|mùa|seasons?|mặt trời|moon|trăng|sao|space|vũ trụ|nước|water'),
     ('h', r'tết|lunar new year|giáng sinh|christmas|noel|halloween|trung thu'),
 ]
-SKIP = re.compile(r'#shorts|\bshorts?\b|\blive\b|livestream|trực tiếp|premiere|compilation|tổng hợp|liên khúc|full (episodes?|season)|non-?stop|\b\d+\s*(hours?|hrs?|giờ)\b|\b([3-9]\d|\d{3})\s*(min|mins|minutes|phút)\b|trailer|teaser|\bmerch|toys? review', re.I)
+SKIP = re.compile(r'marathon|best bits|best of|\btop ?\d+|tuyển tập|biên soạn|\d+\+? ?minutes?|\bmv\b|tween|toxic|\blego\b|vinyl|movie|\bai\b|\+ ?more|\bmore (cartoons|episodes|songs|videos)|\d+\+? ?mins?\b|\bmins?!|@\w|\bad\b|sponsored|#shorts|\bshorts?\b|\blive\b|livestream|trực tiếp|premiere|compilation|tổng hợp|liên khúc|full (episodes?|season)|non-?stop|\b\d+\s*(hours?|hrs?|giờ)\b|\b([3-9]\d|\d{3})\s*(min|mins|minutes|phút)\b|trailer|teaser|\bmerch|toys? review', re.I)
 LATIN = re.compile(r'[A-Za-zÀ-ỹ]')
 NONLATIN = re.compile(r'[぀-ヿ㐀-鿿가-힯฀-๿؀-ۿ]')
 
@@ -71,9 +71,21 @@ def topics(code, title):
     if code == 'N':
         out += 's'
     for k, rx in TOPIC:
-        if k not in out and re.search(rx, t, re.I):
+        if k not in out and re.search(r'(?<![a-zà-ỹ])(' + rx + r')(?![a-zà-ỹ])', t, re.I):
             out += k
     return out
+
+
+def recheck(lib, n):
+    """Lọc lại n video đầu (do bot thêm) theo luật mới nhất."""
+    keep = []
+    for x in lib[:n]:
+        if SKIP.search(x[4]) or NONLATIN.search(x[4]):
+            print('  - bỏ', x)
+            continue
+        x[3] = topics(x[1], x[4]) or x[3]
+        keep.append(x)
+    return keep + lib[n:]
 
 
 def main():
