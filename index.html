@@ -1321,6 +1321,127 @@ select {
 .path {
   margin: 0 0 8px;
 }
+.subnav {
+  display: flex;
+  gap: 6px;
+  background: var(--card);
+  border-radius: 999px;
+  padding: 5px;
+  margin: 0 0 14px;
+  box-shadow: 0 3px 0 var(--line);
+}
+.subnav button {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  border-radius: 999px;
+  padding: 10px 8px;
+  min-height: 44px;
+  font-weight: 700;
+  font-size: 15px;
+  color: inherit;
+}
+.subnav button.on {
+  background: #ffd84d;
+  color: #1d1a14;
+}
+#vLock {
+  padding: 6px 12px;
+  min-height: 36px;
+  font-size: 13px;
+}
+#v-hoc-truc-tuyen[data-sub=path] .hocvid,
+#v-hoc-truc-tuyen[data-sub=vid] .hocpath {
+  display: none;
+}
+.intro {
+  margin: 0 0 12px;
+  max-width: 760px;
+}
+.intro summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--mut);
+  font-size: 15px;
+}
+.intro p {
+  margin: 8px 0 0;
+}
+#vCats,
+#pCats {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  scrollbar-width: none;
+}
+#vCats::-webkit-scrollbar,
+#pCats::-webkit-scrollbar {
+  display: none;
+}
+#vCats button,
+#pCats button {
+  flex: none;
+}
+.unit .uh {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  border: 0;
+  background: none;
+  padding: 0;
+  text-align: left;
+  color: inherit;
+  width: 100%;
+  font: inherit;
+  cursor: pointer;
+}
+.unit .uh .dom {
+  width: 100%;
+}
+.unit .uh b {
+  flex: 1;
+}
+.unit .uh i {
+  font-style: normal;
+  font-size: 26px;
+  line-height: 1;
+  color: var(--mut);
+  transition: transform .2s;
+}
+.unit.open .uh i {
+  transform: rotate(90deg);
+}
+.unit .ub {
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+}
+.unit.open .ub {
+  display: flex;
+}
+@media (max-width: 700px) {
+  #vGrid,
+  #pGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  #vGrid .vtip {
+    display: none;
+  }
+  #vGrid .vt span,
+  #pGrid .vt span {
+    font-size: 13px;
+    padding: 0 8px;
+  }
+  #vGrid .vtag,
+  #pGrid .vtag {
+    padding: 0 8px;
+  }
+  .units {
+    gap: 8px;
+  }
+}
 .units {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
@@ -1688,18 +1809,20 @@ select {
 
  <section class="view" id="v-hoc-truc-tuyen">
   <div class="head"><h2>Học theo tuổi</h2><button class="btn ghost" id="vLock" type="button">Quản lý video (bố mẹ)</button></div>
-  <div class="path">
-   <p style="margin:0 0 10px;max-width:760px">Mỗi lớp có các bài ngắn theo Chương trình giáo dục mầm non và Bộ chuẩn phát triển trẻ 5 tuổi. Mỗi bài có mục tiêu, một việc làm cùng bé ở nhà, video xem cùng và trò chơi luyện tập. Học xong thì đánh dấu.</p>
+  <div class="subnav" id="hocNav" role="tablist"><button type="button" data-sub="path" class="on">📚 Bài học</button><button type="button" data-sub="vid">🎬 Video</button></div>
+  <div class="path hocpath">
+   <details class="intro"><summary>Cách học</summary><p>Mỗi lớp có các bài ngắn theo Chương trình giáo dục mầm non và Bộ chuẩn phát triển trẻ 5 tuổi. Mỗi bài có mục tiêu, một việc làm cùng bé ở nhà, video xem cùng và trò chơi luyện tập. Học xong thì đánh dấu.</p></details>
    <div class="vcats" id="pathTabs" role="tablist" aria-label="Chọn lớp"></div>
    <p class="note" id="pathNote" style="margin:0 0 12px" hidden>Lớp Lá là năm chuẩn bị vào lớp 1: bé <b>làm quen</b> chữ cái, số, cầm bút và nề nếp, <b>không học trước</b> chương trình lớp 1 (theo hướng dẫn của Bộ GD&amp;ĐT). Mỗi lần học dưới 15 phút, học qua chơi là chính.</p>
    <div class="units" id="pathList"></div>
   </div>
-  <h3 style="margin:26px 0 8px">Thư viện video</h3>
-  <p style="margin:0 0 12px;max-width:760px">Hơn 5.700 video bài hát và bài học từ 11 kênh thiếu nhi chính thức (VTV7 Kids, CoComelon, Pinkfong, Moonbug, Little Angel, BabyBus, Super Simple Songs, Hogi, Numberblocks, Sesame Street), xếp theo chủ đề tháng và kỹ năng trọng tâm của quý, lọc theo tuổi bé. Sang tháng mới, danh sách tự đổi. Video nào bị xoá hay không phát được, app tự thay bằng video dự phòng và ghi lại cho bố mẹ xem. Bé chỉ xem được video trong danh sách: không có ô tìm kiếm, không có gợi ý từ kênh khác. Thời gian xem tính chung với giới hạn mỗi lượt và tổng phút trong ngày ở mục Bé chơi.</p>
+  <div class="hocvid">
+  <details class="intro"><summary>Về thư viện video</summary><p>Hơn 5.700 video bài hát và bài học từ 11 kênh thiếu nhi chính thức (VTV7 Kids, CoComelon, Pinkfong, Moonbug, Little Angel, BabyBus, Super Simple Songs, Hogi, Numberblocks, Sesame Street), xếp theo chủ đề tháng và kỹ năng trọng tâm của quý, lọc theo tuổi bé. Sang tháng mới, danh sách tự đổi. Video nào bị xoá hay không phát được, app tự thay bằng video dự phòng và ghi lại cho bố mẹ xem. Bé chỉ xem được video trong danh sách: không có ô tìm kiếm, không có gợi ý từ kênh khác. Thời gian xem tính chung với giới hạn mỗi lượt và tổng phút trong ngày ở mục Bé chơi.</p></details>
   <p style="margin:0 0 12px"><b id="vNow"></b></p>
   <p class="note" id="vNote" style="margin:0 0 12px" hidden>Trang online này không được phép nhúng YouTube nên không phát video được. Để xem video, mở app trên máy tính bằng file <b>Mo app.bat</b> trong thư mục <b>D:\Data\be-lon-moi-ngay</b>.</p>
   <div class="vcats" id="vCats" role="tablist" aria-label="Chủ đề video"></div>
   <div class="vg" id="vGrid"></div>
+  </div>
   <div class="band" id="vAdmin" hidden style="margin-top:14px">
    <form id="vForm" class="form" style="max-width:640px"><label>Link YouTube<input type="text" id="vUrl" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label><label>Tên hiển thị cho bé (không bắt buộc)<input type="text" id="vTitle" maxlength="80"></label><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><label style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" id="vOk"> Tôi đã xem hết video này và đồng ý cho con xem (bắt buộc nếu kênh không nằm trong danh sách đã duyệt)</label></div><p class="mut" style="margin:0">Kênh đã duyệt: VTV7 Kids, CoComelon Tiếng Việt, Moonbug Kids Tiếng Việt, Pinkfong Tiếng Việt. Link từ kênh khác sẽ bị chặn trừ khi bố mẹ đánh dấu ô trên.</p><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn" type="submit">Thêm video</button><span class="mut" id="vMsg"></span></div></form>
    <h3 style="margin-top:18px">Kế hoạch video cả năm</h3>
@@ -1721,7 +1844,7 @@ select {
 
  <section class="view" id="v-phim-hoat-hinh">
   <div class="head"><h2>Phim hoạt hình</h2></div>
-  <p style="margin:0 0 12px;max-width:760px">Phim hoạt hình giáo dục từ kênh chính thức của từng phim. Lồng tiếng Việt: Tayo, Pororo, Robocar POLI, Heo Peppa. Tiếng Anh: Peppa Pig, Bluey, Daniel Tiger, Hey Duggee, Sarah and Duck, Pocoyo, Puffin Rock, Octonauts, Blippi. Mỗi video là một tập riêng 2,5 đến 25 phút, không có bản tổng hợp dài. Thời gian xem tính chung với giới hạn ở mục Bé chơi.</p>
+  <details class="intro"><summary>Về mục phim</summary><p>Phim hoạt hình giáo dục từ kênh chính thức của từng phim. Lồng tiếng Việt: Tayo, Pororo, Robocar POLI, Heo Peppa. Tiếng Anh: Peppa Pig, Bluey, Daniel Tiger, Hey Duggee, Sarah and Duck, Pocoyo, Puffin Rock, Octonauts, Blippi. Mỗi video là một tập riêng 2,5 đến 25 phút, không có bản tổng hợp dài. Thời gian xem tính chung với giới hạn ở mục Bé chơi.</p></details>
   <p class="note" id="pNote" style="margin:0 0 12px" hidden>Trang online này không phát được video. Mở app bằng file <b>Mo app.bat</b> trong thư mục <b>D:\Data\be-lon-moi-ngay</b>.</p>
   <div class="vcats" id="pCats" role="tablist" aria-label="Chọn phim"></div>
   <div class="vg" id="pGrid"></div>
@@ -2455,8 +2578,16 @@ select {
     if (ob) tb.scrollLeft = ob.offsetLeft - tb.offsetLeft - (tb.clientWidth - ob.offsetWidth) / 2;
     $("#pathList").innerHTML = L.u.map((u) => {
       const id = L.k + "." + u.k, dn = H[id], g = u.game && (GAMES[u.game] || PC[u.game]);
-      return '<div class="unit'.concat(dn ? " done" : "", '" style="--c:var(--').concat(u.d, ')"><span class="dom">').concat(DOM[u.d], "</span><b>").concat(esc(u.t), "</b><p>").concat(esc(u.g), '</p><p class="uhome"><b style="font-size:15px">Ở nhà:</b> ').concat(esc(u.h), '</p>\n  <div class="ubtn"><button type="button" data-lv="').concat(id, '">▶ Video</button>').concat(g ? '<button type="button" class="pg" data-lg="'.concat(u.game, '">Chơi: ').concat(esc(g.name), "</button>") : "", '<button type="button" class="ld" data-ld="').concat(id, '" aria-pressed="').concat(dn ? "true" : "false", '">').concat(dn ? "✓ Đã học" : "Đánh dấu đã học", "</button></div></div>");
+      return '<div class="unit'.concat(dn ? " done" : "").concat(uOpen === id ? " open" : "", '" style="--c:var(--').concat(u.d, ')"><button type="button" class="uh" data-uo="').concat(id, '" aria-expanded="').concat(uOpen === id, '"><span class="dom">').concat(DOM[u.d], "</span><b>").concat(dn ? "✓ " : "").concat(esc(u.t), '</b><i aria-hidden="true">›</i></button><div class="ub"><p>').concat(esc(u.g), '</p><p class="uhome"><b style="font-size:15px">Ở nhà:</b> ').concat(esc(u.h), '</p>\n  <div class="ubtn"><button type="button" data-lv="').concat(id, '">▶ Video</button>').concat(g ? '<button type="button" class="pg" data-lg="'.concat(u.game, '">Chơi: ').concat(esc(g.name), "</button>") : "", '<button type="button" class="ld" data-ld="').concat(id, '" aria-pressed="').concat(dn ? "true" : "false", '">').concat(dn ? "✓ Đã học" : "Đánh dấu đã học", "</button></div></div></div>");
     }).join("");
+  }, setHocSub2 = function(k) {
+    hocSub = k;
+    try {
+      localStorage.setItem("be-hoc-sub", k);
+    } catch (x) {
+    }
+    $("#v-hoc-truc-tuyen").dataset.sub = k;
+    $("#hocNav").querySelectorAll("button").forEach((b) => b.classList.toggle("on", b.dataset.sub === k));
   }, actVids2 = function(a) {
     const mx = a[7] === 24 ? 36 : 60, sd = a[2].length + a[3], re = AV[a[0]] ? new RegExp(AV[a[0]], "i") : DREG[a[1]];
     let l = vidsFor2(re, mx, 10, sd, a[1] === "camxuc");
@@ -2941,7 +3072,7 @@ select {
     el.addEventListener("keyup", stop);
     el.addEventListener("contextmenu", (e) => e.preventDefault());
   };
-  var fromV1 = fromV12, persist = persist2, queue = queue2, writeErr = writeErr2, note = note2, setMs = setMs2, setDone = setDone2, saveProfile = saveProfile2, saveScreen = saveScreen2, resolveNames = resolveNames2, who = who2, birth = birth2, ageMonths = ageMonths2, ageLabel = ageLabel2, band = band2, pool = pool3, hash = hash2, picks = picks2, doneRec = doneRec2, weekCount = weekCount2, actCard = actCard2, domPct = domPct2, drawFlower = drawFlower2, renderLib = renderLib2, fmtD = fmtD2, renderMs = renderMs2, renderFeed = renderFeed2, renderScreen = renderScreen2, render = render2, route = route2, vScore = vScore2, pickVoice = pickVoice2, renderVoice = renderVoice2, webSay = webSay2, unlockAudio = unlockAudio2, clipUrl = clipUrl2, playClip = playClip2, say = say2, sayDev = sayDev2, chime = chime2, apples = apples2, items = items2, renderGames = renderGames2, renderPC = renderPC2, custom = custom2, initPaint = initPaint2, initTrace = initTrace2, pool2 = pool22, initGhep = initGhep2, initLat = initLat2, playNote = playNote2, initDan = initDan2, mark = mark2, hit = hit2, curMonth = curMonth2, themeOf = themeOf2, quarterOf = quarterOf2, tvAgeOk = tvAgeOk2, themeList = themeList2, rot = rot2, active = active2, slotAgeOk = slotAgeOk2, markBad = markBad2, mix = mix2, allVideos = allVideos2, catOf = catOf2, catItems = catItems2, hocItems = hocItems2, phimAll = phimAll2, phimItems = phimItems2, kidItems = kidItems2, vidsFor = vidsFor2, msVids = msVids2, openPick = openPick2, lvAuto = lvAuto2, renderPath = renderPath2, actVids = actVids2, renderPhim = renderPhim2, monthItems = monthItems2, checkThumbs = checkThumbs2, ytId = ytId2, thumb = thumb2, renderVideos = renderVideos2, pinDlg = pinDlg2, loadYT = loadYT2, endScreen = endScreen2, ytCmd = ytCmd2, vFail = vFail2, vUi = vUi2, related = related2, renderRel = renderRel2, vToggle = vToggle2, initVideo = initVideo2, cols = cols2, shuffle = shuffle2, layout = layout2, setPrompt = setPrompt2, round = round2, tap = tap2, fmt = fmt2, startPlay = startPlay2, stopPlay = stopPlay2, holdBtn = holdBtn2;
+  var fromV1 = fromV12, persist = persist2, queue = queue2, writeErr = writeErr2, note = note2, setMs = setMs2, setDone = setDone2, saveProfile = saveProfile2, saveScreen = saveScreen2, resolveNames = resolveNames2, who = who2, birth = birth2, ageMonths = ageMonths2, ageLabel = ageLabel2, band = band2, pool = pool3, hash = hash2, picks = picks2, doneRec = doneRec2, weekCount = weekCount2, actCard = actCard2, domPct = domPct2, drawFlower = drawFlower2, renderLib = renderLib2, fmtD = fmtD2, renderMs = renderMs2, renderFeed = renderFeed2, renderScreen = renderScreen2, render = render2, route = route2, vScore = vScore2, pickVoice = pickVoice2, renderVoice = renderVoice2, webSay = webSay2, unlockAudio = unlockAudio2, clipUrl = clipUrl2, playClip = playClip2, say = say2, sayDev = sayDev2, chime = chime2, apples = apples2, items = items2, renderGames = renderGames2, renderPC = renderPC2, custom = custom2, initPaint = initPaint2, initTrace = initTrace2, pool2 = pool22, initGhep = initGhep2, initLat = initLat2, playNote = playNote2, initDan = initDan2, mark = mark2, hit = hit2, curMonth = curMonth2, themeOf = themeOf2, quarterOf = quarterOf2, tvAgeOk = tvAgeOk2, themeList = themeList2, rot = rot2, active = active2, slotAgeOk = slotAgeOk2, markBad = markBad2, mix = mix2, allVideos = allVideos2, catOf = catOf2, catItems = catItems2, hocItems = hocItems2, phimAll = phimAll2, phimItems = phimItems2, kidItems = kidItems2, vidsFor = vidsFor2, msVids = msVids2, openPick = openPick2, lvAuto = lvAuto2, renderPath = renderPath2, setHocSub = setHocSub2, actVids = actVids2, renderPhim = renderPhim2, monthItems = monthItems2, checkThumbs = checkThumbs2, ytId = ytId2, thumb = thumb2, renderVideos = renderVideos2, pinDlg = pinDlg2, loadYT = loadYT2, endScreen = endScreen2, ytCmd = ytCmd2, vFail = vFail2, vUi = vUi2, related = related2, renderRel = renderRel2, vToggle = vToggle2, initVideo = initVideo2, cols = cols2, shuffle = shuffle2, layout = layout2, setPrompt = setPrompt2, round = round2, tap = tap2, fmt = fmt2, startPlay = startPlay2, stopPlay = stopPlay2, holdBtn = holdBtn2;
   const DOM = { tho: "Vận động thô", tinh: "Vận động tinh", ngon: "Ngôn ngữ", nhan: "Nhận thức", camxuc: "Cảm xúc – xã hội", tulap: "Tự lập" };
   const DK = Object.keys(DOM);
   const A = [
@@ -3479,13 +3610,14 @@ select {
     { k: "nghe", n: "Nghề nghiệp, xe cộ", th: ["nghe", "giaothong"], re: /nghề|bác sĩ|đầu bếp|xe|tàu|phi công/i },
     { k: "tunhien", n: "Thiên nhiên, khoa học", th: ["thucvat", "tunhien", "mauhe", "tet"], re: /cây|hoa|quả|trái cây|rau|mưa|nước|biển|sao|mùa|thí nghiệm|hoang mạc/i }
   ];
-  let vCat = "", vShown = 48;
+  const VPG = innerWidth < 700 ? 12 : 48;
+  let vCat = "", vShown = VPG;
   const LIB = window.LIB || [];
   const LCAT = { f: "phim", E: "tienganh", m: "mausac", s: "so", c: "chu", d: "dongvat", n: "amnhac", k: "kynang", a: "antoan", g: "giadinh", j: "nghe", t: "tunhien", h: "tet" };
   const LCH = { v: "VTV7 Kids", c: "CoComelon Tiếng Việt", m: "Moonbug Kids Tiếng Việt", p: "Pinkfong Tiếng Việt", b: "BabyBus Tiếng Việt", l: "Little Angel Tiếng Việt", S: "Super Simple Songs", P: "Pinkfong", H: "Hogi Pinkfong", N: "Numberblocks", E: "Sesame Street", q: "Heo Peppa Tiếng Việt", y: "Tayo Tiếng Việt", o: "Pororo Tiếng Việt", r: "Robocar POLI Tiếng Việt", Q: "Peppa Pig", B: "Bluey", D: "Daniel Tiger's Neighbourhood", G: "Hey Duggee", U: "Puffin Rock", O: "Octonauts", A: "Sarah and Duck", C: "Pocoyo", R: "Robocar POLI", L: "Blippi" };
   const libAgeOk = (a) => ageMonths2() >= a * 12 - 6;
   const THCAT = { truong: "giadinh", banthan: "kynang", giadinh: "giadinh", nghe: "nghe", thucvat: "tunhien", tet: "tet", dongvat: "dongvat", giaothong: "nghe", tunhien: "tunhien", mauhe: "tunhien" };
-  let vSrc = "hoc", pCat = "", pShown = 48, bigPref = false;
+  let vSrc = "hoc", pCat = "", pShown = innerWidth < 700 ? 12 : 48, bigPref = false;
   document.addEventListener("fullscreenchange", () => {
     if (!document.fullscreenElement && $("#play").classList.contains("vmode") && yt.it) $("#play").classList.toggle("vplay", bigPref);
   });
@@ -3568,6 +3700,31 @@ select {
     }
   };
   let lvSel = "";
+  let uOpen = "";
+  $("#pathList").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-uo]");
+    if (!b) return;
+    const id = b.dataset.uo;
+    uOpen = uOpen === id ? "" : id;
+    $("#pathList").querySelectorAll(".unit").forEach((u) => {
+      const h = u.querySelector(".uh"), on = h.dataset.uo === uOpen;
+      u.classList.toggle("open", on);
+      h.setAttribute("aria-expanded", on);
+    });
+  });
+  let hocSub = "path";
+  try {
+    hocSub = localStorage.getItem("be-hoc-sub") || "path";
+  } catch (x) {
+  }
+  $("#hocNav").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-sub]");
+    if (b) {
+      setHocSub2(b.dataset.sub);
+      window.scrollTo(0, 0);
+    }
+  });
+  setHocSub2(hocSub);
   const AV = { "t1": "bóng đá|đá bóng|soccer|football", "t2": "nhảy|jump|hop", "t3": "thăng bằng|balance|đi bộ|walking|tiptoe|kiễng chân", "t4": "bắt chước con vật|animal (moves|dance|actions)|move like|như con|walk like|vịt|ếch|gấu", "t5": "cầu thang|stairs?|leo|climb", "t6": "ném|throw|bóng|ball", "f1": "surprise|bất ngờ|trứng|quà|open shut", "f2": "xâu|hạt|beads?|vòng tay|necklace|thủ công|craft", "f3": "vẽ|draw|crayon|bút sáp|tô màu", "f4": "đất nặn|nặn|play-?doh|clay|dough", "f5": "sticker|dán|craft|thủ công", "f6": "ngón tay|finger|gắp|kẹp|tweez|thủ công", "n1": "con gì|con vật|animals?|sách|book|truyện", "n2": "tập nói|học nói|từ vựng|first words|words|talk", "n3": "đồng dao|một con vịt|nu na|vỗ tay|clap|finger family|gia đình ngón tay", "n4": "trong nhà|ngôi nhà|my house|house|home|đồ vật|phòng", "n5": "một ngày|ngày của|my day|buổi sáng|morning|bedtime|đi ngủ", "n6": "điện thoại|phone|gọi điện|ông bà|grandma|grandpa|bà ơi", "c1": "màu|colou?rs?|rainbow|sắc màu", "c2": "trốn tìm|hide and seek|where is|ở đâu|peek|đâu rồi", "c3": "ghép hình|puzzle|xếp hình|ghép", "c4": "đếm|count(ing)?|numbers? song|123", "c5": "nấu ăn|đầu bếp|cook(ing)?|chef|bếp|kitchen", "c6": "to nhỏ|lớn bé|big and small|big|small|opposites?|trái nghĩa", "e1": "cảm xúc|feelings?|emotions?|khuôn mặt|face|vui lên|buồn", "e2": "đến lượt|lượt|take turns?|turns?|nhường|chia sẻ|share", "e3": "bạn|friends?|play together|chơi cùng", "e4": "hít thở|thở|breath(e|ing)?|bình tĩnh|calm|yoga|thư giãn", "e5": "việc nhà|giúp bố mẹ|giúp mẹ|helping|help|chores|dọn", "e6": "tạm biệt|goodbye|bye|đi học|đi làm|nhớ mẹ|miss", "s1": "tự ăn|bữa ăn|ăn cơm|ăn rau|eat|lunch|breakfast|dinner|food|vegetables?|yes yes", "s2": "mặc|quần áo|cởi|dressed|clothes|getting ready", "s3": "rửa tay|wash (your )?hands|handwash|xà phòng|soap", "s4": "dọn|clean ?up|tidy|cất đồ chơi|dọn dẹp", "s5": "uống nước|uống|drink|water|cốc|cup", "s6": "lựa chọn|chọn|choose|choices?|tự làm|tự lập", "T1": "lò cò|nhảy|hop|jump|hopscotch", "T2": "bắt bóng|bóng|ball|catch", "T3": "vượt chướng ngại|chướng ngại|obstacle|leo|climb|chui|trèo|vận động", "T4": "xe đạp|đạp xe|bike|bicycle|tricycle|xe ba bánh", "F7": "cắt|kéo|scissors|cut|thủ công|craft", "F8": "cúc|nút|button|mặc|dressed", "F9": "vẽ|draw|body|cơ thể|khuôn mặt|face", "F10": "tô màu|colou?ring|vẽ|draw|crayon|paint", "N7": "kể chuyện|truyện|cổ tích|stor(y|ies)", "N8": "truyện|cổ tích|kể chuyện|stor(y|ies)|book", "N9": "vần|rhym|đồng dao|thơ|poem", "N10": "dùng để|đồ dùng|what is it|vì sao|tại sao|khám phá", "C7": "đếm|count(ing)?|numbers?|numberblock", "C8": "trí nhớ|memory|biến mất|where is|ở đâu|trốn tìm", "C9": "quy luật|pattern|xếp|sắp xếp|sort", "C10": "hôm qua|hôm nay|ngày mai|days? of the week|thứ (hai|ba|tư|năm|sáu|bảy)|tuần|week|yesterday|tomorrow", "E7": "trò chơi|games?|luật|rules|chơi cùng|play together|đến lượt", "E8": "bác sĩ|doctor|cô giáo|teacher|nghề|jobs?|đóng vai|pretend", "E9": "an ủi|giúp bạn|kind|tốt bụng|buồn|khóc|cảm xúc|feelings?|vui lên", "E10": "biểu diễn|hát|múa|dance|sing|concert|ca nhạc", "S7": "ghép đôi|cặp|tất|socks?|matching|giống nhau", "S8": "mặc|quần áo|dressed|clothes|getting ready", "S9": "rót|dọn bàn|dọn|clean ?up|tidy|bữa ăn|giúp mẹ", "S10": "đánh răng|chải răng|brush|teeth|nha sĩ|dentist" };
   document.addEventListener("click", (e) => {
     const t = e.target.closest("[data-av],[data-lv],[data-lg],[data-ld],[data-lt]");
@@ -3620,12 +3777,12 @@ select {
     const b = e.target.closest("[data-cat]");
     if (!b) return;
     pCat = b.dataset.cat;
-    pShown = 48;
+    pShown = VPG;
     renderPhim2();
   });
   $("#pGrid").addEventListener("click", (e) => {
     if (e.target.closest("#pMore")) {
-      pShown += 48;
+      pShown += VPG;
       renderPhim2();
       return;
     }
@@ -3733,7 +3890,7 @@ select {
     const b = e.target.closest("[data-cat]");
     if (!b) return;
     vCat = b.dataset.cat;
-    vShown = 48;
+    vShown = VPG;
     renderVideos2();
     checkThumbs2();
   });
@@ -3767,7 +3924,7 @@ select {
   });
   $("#vGrid").addEventListener("click", (e) => {
     if (e.target.closest("#vMore")) {
-      vShown += 48;
+      vShown += VPG;
       renderVideos2();
       checkThumbs2();
       return;
