@@ -35,7 +35,11 @@ s = s.replace('</head>', head)
 s = s.replace('content="width=device-width, initial-scale=1"', 'content="width=device-width, initial-scale=1, viewport-fit=cover"',1)
 s=lower(s)
 open(os.path.join(out,'index.html'),'w',encoding='utf-8').write(s)
-shutil.copy(os.path.join(src,'videos.js'), os.path.join(out,'videos.js'))
+_ov=os.path.join(out,'videos.js')
+if os.path.exists(_ov) and 'Tự cập nhật' in open(_ov,encoding='utf-8').read(300):
+    shutil.copy(_ov, os.path.join(src,'videos.js'))  # giữ danh sách đã tự cập nhật trên GitHub
+else:
+    shutil.copy(os.path.join(src,'videos.js'), _ov)
 aud=sorted(os.listdir(os.path.join(out,'a'))) if os.path.isdir(os.path.join(out,'a')) else []
 if aud and os.path.exists(os.path.join(out,'aud.js')):
     s2=open(os.path.join(out,'index.html'),encoding='utf-8').read()

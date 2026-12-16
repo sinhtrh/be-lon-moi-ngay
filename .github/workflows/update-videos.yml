@@ -1,0 +1,25 @@
+name: Tự cập nhật video mới
+on:
+  schedule:
+    - cron: '0 20 * * *'   # 3 giờ sáng giờ Việt Nam, mỗi ngày
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: update-videos
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tools/update_videos.py
+      - name: Lưu thay đổi
+        run: |
+          git config user.name "be-lon-moi-ngay bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add videos.js sw.js tools/channels.json
+          if git diff --cached --quiet; then echo "Không có video mới"; exit 0; fi
+          git commit -m "Tự cập nhật video mới $(date +%F)"
+          git push
