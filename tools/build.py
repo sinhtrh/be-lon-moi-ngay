@@ -18,7 +18,8 @@ s = open(os.path.join(src,'index.html'), encoding='utf-8').read()
 old = "const LOCAL=/^(localhost|127\\.0\\.0\\.1)$/.test(location.hostname)&&location.protocol==='http:';"
 assert s.count(old)==1, 'LOCAL line not found'
 s = s.replace(old, "const LOCAL=(/^(localhost|127\\.0\\.0\\.1)$/.test(location.hostname)&&location.protocol==='http:')||(location.protocol==='https:'&&/\\.github\\.io$/.test(location.hostname));")
-head = '''<link rel="manifest" href="manifest.webmanifest">
+head = '''<script>window.addEventListener('error',function(e){try{var d=document.getElementById('jserr');if(!d){d=document.createElement('div');d.id='jserr';d.style.cssText='position:fixed;left:8px;right:8px;top:8px;z-index:99;background:#fff0f0;color:#900;border:2px solid #c00;border-radius:12px;padding:10px;font:14px/1.4 system-ui;white-space:pre-wrap';(document.body||document.documentElement).appendChild(d)}d.textContent+='Lỗi: '+e.message+' (dòng '+e.lineno+':'+e.colno+')\\n'+navigator.userAgent+'\\n'}catch(x){}});</script>
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#ffd84d">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
