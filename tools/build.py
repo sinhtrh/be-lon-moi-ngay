@@ -40,7 +40,7 @@ if os.path.exists(_ov) and 'Tự cập nhật' in open(_ov,encoding='utf-8').rea
     shutil.copy(_ov, os.path.join(src,'videos.js'))  # giữ danh sách đã tự cập nhật trên GitHub
 else:
     shutil.copy(os.path.join(src,'videos.js'), _ov)
-aud=sorted(os.listdir(os.path.join(out,'a'))) if os.path.isdir(os.path.join(out,'a')) else []
+aud=sorted(f for f in os.listdir(os.path.join(out,'a')) if f.endswith('.mp3')) if os.path.isdir(os.path.join(out,'a')) else []
 if aud and os.path.exists(os.path.join(out,'aud.js')):
     s2=open(os.path.join(out,'index.html'),encoding='utf-8').read()
     assert s2.count('<script src="videos.js"></script>')==1

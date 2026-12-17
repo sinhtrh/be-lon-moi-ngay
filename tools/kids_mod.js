@@ -1,0 +1,195 @@
+/* ---------- nhiều hồ sơ bé · tiểu học · truyện kể ---------- */
+/*THDATA*/
+const AVS=['🐣','🐻','🐰','🦊','🐼','🐯','🦁','🐨','🐸','🐵','🦄','🐬','🚀','⚽','🌸','⭐'];
+function avHtml(k,cls){cls=cls||'av';return k.av&&k.av.indexOf('data:')===0?`<img class="${cls}" src="${k.av}" alt="">`:`<span class="${cls}">${esc(k.av||'🐣')}</span>`}
+function kidLbl(k){return k.lv==='th'?'Tiểu học · Lớp '+k.grade:'Mầm non'}
+document.body.classList.toggle('th',KTH);
+if(KID.name||KID.birth){S.profile.name=KID.name||'';S.profile.birth=KID.birth||''}
+else if(S.profile.name||S.profile.birth){KID.name=S.profile.name;KID.birth=S.profile.birth;kidsSave()}
+$('#pbirth').min='2010-01-01';
+/* menu theo cấp học */
+VIEWS.push('th-hom-nay','toan','tieng-anh','truyen');
+ROUTES['truyen']=['hoc','truyen'];
+if(KTH){ROUTES['toan']=['hoc','toan'];ROUTES['tieng-anh']=['hoc','tieng-anh'];ROUTES['hom-nay']=['hom-nay','th-hom-nay'];['bai-hoc','hoat-dong','moc-phat-trien'].forEach(k=>delete ROUTES[k]);
+ GROUPS.hoc=[['toan','🔢 Toán'],['tieng-anh','🔤 Tiếng Anh'],['truyen','📖 Truyện']];GROUPS.bome=[];
+ ALIAS.hoc='toan';ALIAS['hoc-truc-tuyen']='toan';ALIAS.bome='ho-so';ALIAS['bai-hoc']='toan';ALIAS['hoat-dong']='toan';ALIAS['moc-phat-trien']='ho-so';
+}
+else GROUPS.hoc.push(['truyen','📖 Truyện']);
+for(const g in lastIn)if(!ROUTES[lastIn[g]]||!(GROUPS[g]||[]).some(t=>t[0]===lastIn[g]))delete lastIn[g];
+
+/* ----- hồ sơ: cấp học, lớp, ảnh đại diện ----- */
+let avSel=KID.av||'🐣';
+function pfSync(){$('#plv').value=KID.lv||'mn';$('#pgrade').value=String(KID.grade||2);$('#pgradeL').hidden=$('#plv').value!=='th';avShow()}
+function avShow(){$('#avNow').innerHTML=avHtml({av:avSel},'av big');$('#avs').innerHTML=AVS.map(a=>`<button type="button" data-av="${a}"${a===avSel?' class="on"':''}>${a}</button>`).join('')}
+$('#plv').addEventListener('change',()=>{$('#pgradeL').hidden=$('#plv').value!=='th'});
+$('#avs').addEventListener('click',e=>{const b=e.target.closest('[data-av]');if(b){avSel=b.dataset.av;avShow()}});
+$('#avFile').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const r=new FileReader();
+ r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),m=Math.min(im.width,im.height);
+  x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,128,128);avSel=c.toDataURL('image/jpeg',.82);avShow()};im.src=r.result};r.readAsDataURL(f)});
+function kidsRender(){
+ $('#kidList').innerHTML=KR.list.map(k=>`<div class="kidrow${k.id===KID.id?' on':''}">${avHtml(k)}<div><b>${esc(k.name||'Bé chưa đặt tên')}</b><div class="mut">${kidLbl(k)}</div></div>
+  ${k.id===KID.id?'<span class="mut">Đang dùng</span>':`<button class="btn ghost" data-kgo="${k.id}">Chọn</button>`}${KR.list.length>1?`<button class="btn ghost kdel" data-kdel="${k.id}" title="Xoá hồ sơ">🗑️</button>`:''}</div>`).join('');
+ $('#kidDlgL').innerHTML=KR.list.map(k=>`<button class="kidpick${k.id===KID.id?' on':''}" data-kgo="${k.id}">${avHtml(k)}<span><b>${esc(k.name||'Bé chưa đặt tên')}</b><small>${kidLbl(k)}</small></span></button>`).join('');}
+function kidGo(id,hash){KR.cur=id;kidsSave();location.hash=hash||'#hom-nay';location.reload()}
+function kidAdd(){const id='k'+Date.now().toString(36);KR.list.push({id,name:'',birth:'',lv:'th',grade:2,av:AVS[KR.list.length%AVS.length]});kidGo(id,'#ho-so')}
+let delArm='';
+document.addEventListener('click',e=>{const g=e.target.closest('[data-kgo]');if(g){kidGo(g.dataset.kgo);return}
+ const d=e.target.closest('[data-kdel]');if(d){const id=d.dataset.kdel,k=KR.list.find(x=>x.id===id);
+  if(delArm!==id){delArm=id;d.textContent='Bấm lần nữa để xoá';setTimeout(()=>{if(delArm===id){delArm='';kidsRender()}},4000);return}
+  const sfx=id==='k1'?'':'@'+id;['be-lon-moi-ngay-v2','be-lon-moi-ngay-v1','be-lon-moi-ngay-hoc-v1'].forEach(b=>{try{localStorage.removeItem(b+sfx)}catch(x){}});
+  KR.list=KR.list.filter(x=>x!==k);if(KR.cur===id){kidGo(KR.list[0].id);return}kidsSave();delArm='';kidsRender();return}
+ if(e.target.closest('#kidAdd,#kidAdd2')){kidAdd();return}
+ if(e.target.closest('#kid')){kidsRender();$('#kidDlg').hidden=false;return}
+ if(e.target.closest('#kidDlgX')||e.target.id==='kidDlg')$('#kidDlg').hidden=true;});
+$('#kid').setAttribute('role','button');$('#kid').tabIndex=0;
+$('#kid').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('#kid').click()}});
+$('#pf').addEventListener('submit',()=>{const lv0=KID.lv;KID.name=S.profile.name;KID.birth=S.profile.birth;KID.lv=$('#plv').value;KID.grade=+$('#pgrade').value;KID.av=avSel;
+ kidsSave();kidsRender();if(KID.lv!==lv0){location.hash=KID.lv==='th'?'#toan':'#hom-nay';location.reload()}});
+
+/* ----- tiện ích ----- */
+const RN=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pk=a=>a[Math.floor(Math.random()*a.length)];
+const fmtN=x=>{const s=String(Math.round(x*1000)/1000).split('.');return s[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.')+(s[1]?','+s[1]:'')};
+function nOpts(ans,spread,dec){const s=new Set([ans]);let t=0;while(s.size<4&&t<80){t++;let d=RN(1,spread||5)*(Math.random()<.5?-1:1);if(dec)d=d/dec;const v=Math.round((ans+d)*1000)/1000;if(v>=0)s.add(v)}
+ let k=1;while(s.size<4)s.add(ans+10*k++);return shuffle([...s]).map(fmtN)}
+function MQ(q,ans,o,ex){return Object.assign({q,a:typeof ans==='number'?fmtN(ans):String(ans),o:o||nOpts(ans)},ex||{})}
+function oSet(ans,c){const f=x=>typeof x==='number'?fmtN(x):String(x),A=f(ans),l=[];c.forEach(x=>{const v=f(x);if(v!==A&&!l.includes(v)&&!(typeof x==='number'&&x<=0))l.push(v)});return shuffle(shuffle(l).slice(0,3).concat([A]))}
+const qx=(a,op,b)=>`<div class="qbig">${a} ${op} ${b} = ?</div>`;
+function viNum(n){const D=['không','một','hai','ba','bốn','năm','sáu','bảy','tám','chín'];if(n===0)return 'không';
+ const h=Math.floor(n/100),t=Math.floor(n%100/10),u=n%10;let w=[];if(h)w.push(D[h],'trăm');
+ if(t===0){if(u)w.push(h?'linh':'',u===0?'':D[u])}else if(t===1){w.push('mười');if(u)w.push(u===5?'lăm':D[u])}
+ else{w.push(D[t],'mươi');if(u)w.push(u===1?'mốt':u===5?'lăm':u===4?'tư':D[u])}return w.filter(Boolean).join(' ')}
+function clockSvg(h,m){const a=(h%12+m/60)*30,b=m*6,p=(ang,l)=>[50+l*Math.sin(ang*Math.PI/180),50-l*Math.cos(ang*Math.PI/180)].map(v=>v.toFixed(1));
+ let t='';for(let i=1;i<=12;i++){const [x,y]=p(i*30,38);t+=`<text x="${x}" y="${(+y+4).toFixed(1)}" text-anchor="middle" font-size="9" font-weight="700">${i}</text>`}
+ const [hx,hy]=p(a,24),[mx,my]=p(b,34);return `<svg class="clock" viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="#fff" stroke="#3a86ff" stroke-width="4"/>${t}<line x1="50" y1="50" x2="${hx}" y2="${hy}" stroke="#1d1a14" stroke-width="4.5" stroke-linecap="round"/><line x1="50" y1="50" x2="${mx}" y2="${my}" stroke="#e8457c" stroke-width="3" stroke-linecap="round"/><circle cx="50" cy="50" r="3.5"/></svg>`}
+const tLbl=(h,m)=>h+' giờ'+(m?' '+m+' phút':'');
+const NAMES=['Lan','Minh','An','Hoa','Nam','Mai','Bình','Linh'];
+/* ----- Toán theo lớp (chương trình GDPT 2018) ----- */
+const MATH={
+1:[
+ {k:'c10',e:'➕',n:'Cộng trong phạm vi 10',g:()=>{const a=RN(0,9),b=RN(0,10-a);return MQ(qx(a,'+',b),a+b,nOpts(a+b,3))}},
+ {k:'t10',e:'➖',n:'Trừ trong phạm vi 10',g:()=>{const a=RN(1,10),b=RN(0,a);return MQ(qx(a,'−',b),a-b,nOpts(a-b,3))}},
+ {k:'dem',e:'🍎',n:'Đếm hình',g:()=>{const n=RN(3,10),em=pk(['🍎','⭐','🐟','🌸','🚗','🎈']);return MQ(`<div class="qtxt">Có bao nhiêu hình?</div><div class="qpics">${em.repeat(n)}</div>`,n,nOpts(n,2))}},
+ {k:'c20k',e:'🧮',n:'Cộng, trừ phạm vi 20 (không nhớ)',g:()=>{if(Math.random()<.5){const a=RN(10,15),b=RN(1,19-a);return MQ(qx(a,'+',b),a+b,nOpts(a+b,3))}const a=RN(12,19),b=RN(1,a-10);return MQ(qx(a,'−',b),a-b,nOpts(a-b,3))}},
+ {k:'c100k',e:'💯',n:'Cộng, trừ phạm vi 100 (không nhớ)',g:()=>{const at=RN(1,8),au=RN(0,8);if(Math.random()<.5){const bt=RN(0,9-at),bu=RN(0,9-au),a=at*10+au,b=bt*10+bu;return MQ(qx(a,'+',b),a+b,nOpts(a+b,10))}const bt=RN(0,at),bu=RN(0,au),a=at*10+au,b=bt*10+bu;return MQ(qx(a,'−',b),a-b,nOpts(a-b,10))}},
+ {k:'ss100',e:'⚖️',n:'So sánh số đến 100',g:()=>{const a=RN(10,99),b=Math.random()<.2?a:RN(Math.max(10,a-12),Math.min(99,a+12));return MQ(`<div class="qbig">${a} ? ${b}</div>`,a>b?'>':a<b?'<':'=',['>','<','='])}},
+ {k:'gio1',e:'🕐',n:'Xem giờ đúng',g:()=>{const h=RN(1,12),s=new Set([h]);while(s.size<4)s.add(RN(1,12));return MQ(`<div class="qtxt">Đồng hồ chỉ mấy giờ?</div>${clockSvg(h,0)}`,tLbl(h,0),shuffle([...s]).map(x=>tLbl(x,0)))}}],
+2:[
+ {k:'c20',e:'➕',n:'Cộng qua 10 trong phạm vi 20',g:()=>{const a=RN(2,9),b=RN(Math.max(2,11-a),9);return MQ(qx(a,'+',b),a+b,nOpts(a+b,3))}},
+ {k:'t20',e:'➖',n:'Trừ qua 10 trong phạm vi 20',g:()=>{const a=RN(11,18),b=RN(Math.max(a-9,a%10+1),9);return MQ(qx(a,'−',b),a-b,nOpts(a-b,3))}},
+ {k:'c100',e:'🧮',n:'Cộng có nhớ trong phạm vi 100',g:()=>{let a,b;do{a=RN(11,79);const au=a%10;if(!au)continue;const bu=RN(10-au,9),bt=RN(0,Math.floor((100-a-bu)/10));b=bt*10+bu}while(!b||a+b>100);return MQ(qx(a,'+',b),a+b,nOpts(a+b,10))}},
+ {k:'t100',e:'🧾',n:'Trừ có nhớ trong phạm vi 100',g:()=>{let a,b;do{a=RN(21,98);const au=a%10;if(au>8)continue;const bu=RN(au+1,9),bt=RN(0,Math.floor(a/10)-1);b=bt*10+bu}while(!b);return MQ(qx(a,'−',b),a-b,nOpts(a-b,10))}},
+ {k:'nhan',e:'✖️',n:'Bảng nhân 2, bảng nhân 5',g:()=>{const m=pk([2,5]),n=RN(1,10);return MQ(qx(m,'×',n),m*n,nOpts(m*n,m))}},
+ {k:'chia',e:'➗',n:'Bảng chia 2, bảng chia 5',g:()=>{const m=pk([2,5]),n=RN(1,10);return MQ(qx(m*n,':',m),n,nOpts(n,3))}},
+ {k:'doc',e:'🔤',n:'Đọc, viết số có ba chữ số',g:()=>{const n=RN(100,999),h=Math.floor(n/100),t=Math.floor(n%100/10),u=n%10,s=new Set([n]);
+  [h*100+u*10+t,t*100+h*10+u,h*100+t,h*100+u*10,u*100+t*10+h,h*100+(t+1)%10*10+u].forEach(x=>{if(s.size<4&&x>=100&&x<=999)s.add(x)});while(s.size<4)s.add(RN(100,999));
+  return MQ(`<div class="qtxt">Số nào đọc là:</div><div class="qword">${viNum(n)}</div>`,n,shuffle([...s]).map(String))}},
+ {k:'ss',e:'⚖️',n:'So sánh số có ba chữ số',g:()=>{const a=RN(100,999),r=Math.random(),b=r<.2?a:r<.6?Math.floor(a/10)*10+RN(0,9):RN(Math.max(100,a-60),Math.min(999,a+60));return MQ(`<div class="qbig">${a} ? ${b}</div>`,a>b?'>':a<b?'<':'=',['>','<','='])}},
+ {k:'tim',e:'🔍',n:'Tìm số còn thiếu',g:()=>{const t=RN(0,2);if(t===0){const a=RN(5,60),b=RN(5,39);return MQ(`<div class="qbig">? + ${b} = ${a+b}</div>`,a,nOpts(a,6))}
+  if(t===1){const a=RN(5,60),b=RN(5,39);return MQ(`<div class="qbig">${a} + ? = ${a+b}</div>`,b,nOpts(b,6))}const c=RN(5,50),b=RN(5,40);return MQ(`<div class="qbig">? − ${b} = ${c}</div>`,b+c,nOpts(b+c,6))}},
+ {k:'gio',e:'🕒',n:'Xem đồng hồ',g:()=>{const h=RN(1,12),m=pk([0,15,30]),s=new Set([tLbl(h,m)]);while(s.size<4)s.add(tLbl(Math.random()<.5?h:RN(1,12),pk([0,15,30])));return MQ(`<div class="qtxt">Đồng hồ chỉ mấy giờ?</div>${clockSvg(h,m)}`,tLbl(h,m),shuffle([...s]))}},
+ {k:'dv',e:'📏',n:'Đơn vị đo: cm, dm, m, km',g:()=>{const n=RN(2,9),t=pk([['1 dm','cm',10],[n+' dm','cm',n*10],['1 m','dm',10],['1 m','cm',100],[n+' m','dm',n*10],['1 km','m',1000],[n*10+' cm','dm',n]]);
+  return MQ(`<div class="qbig">${t[0]} = ? ${t[1]}</div>`,t[2],oSet(t[2],[t[2]*10,t[2]/10,t[2]+n,t[2]+1]))}},
+ {k:'loi',e:'📝',n:'Giải bài toán có lời văn',g:()=>{const A=pk(NAMES),B=pk(NAMES.filter(x=>x!==A)),t=RN(0,4);let q,a;
+  if(t===0){const x=RN(12,60),y=RN(5,30);q=`${A} có ${x} bông hoa, ${B} có nhiều hơn ${A} ${y} bông hoa. Hỏi ${B} có bao nhiêu bông hoa?`;a=x+y}
+  else if(t===1){const x=RN(30,90),y=RN(5,25);q=`Thùng thứ nhất có ${x} lít nước, thùng thứ hai ít hơn thùng thứ nhất ${y} lít. Hỏi thùng thứ hai có bao nhiêu lít nước?`;a=x-y}
+  else if(t===2){const n=RN(3,10);q=`Mỗi con gà có 2 chân. Hỏi ${n} con gà có bao nhiêu chân?`;a=2*n}
+  else if(t===3){const n=RN(2,10);q=`Có ${n*5} cái bánh chia đều vào 5 hộp. Hỏi mỗi hộp có mấy cái bánh?`;a=n}
+  else{const x=RN(40,95),y=RN(8,35);q=`Một sợi dây dài ${x} cm, ${A} cắt đi ${y} cm. Hỏi sợi dây còn lại dài bao nhiêu xăng-ti-mét?`;a=x-y}
+  return MQ(`<div class="qtxt story">${q}</div>`,a,nOpts(a,8))}},
+ {k:'c1000',e:'🔢',n:'Cộng, trừ trong phạm vi 1000',g:()=>{if(Math.random()<.5){const a=RN(100,800),b=RN(10,999-a);return MQ(qx(a,'+',b),a+b,nOpts(a+b,20))}const a=RN(200,999),b=RN(10,a-100);return MQ(qx(a,'−',b),a-b,nOpts(a-b,20))}}],
+3:[
+ {k:'nhan39',e:'✖️',n:'Bảng nhân 3 đến 9',g:()=>{const m=RN(3,9),n=RN(1,10);return MQ(qx(m,'×',n),m*n,nOpts(m*n,m))}},
+ {k:'chia39',e:'➗',n:'Bảng chia 3 đến 9',g:()=>{const m=RN(3,9),n=RN(1,10);return MQ(qx(m*n,':',m),n,nOpts(n,3))}},
+ {k:'n21',e:'🧮',n:'Nhân số có hai chữ số với số có một chữ số',g:()=>{const a=RN(11,49),b=RN(2,5);return MQ(qx(a,'×',b),a*b,nOpts(a*b,12))}},
+ {k:'chiadu',e:'🍬',n:'Phép chia có dư',g:()=>{const b=RN(3,9),q=RN(2,9),r=RN(1,b-1),a=b*q+r,s=new Set([q+' dư '+r]);while(s.size<4)s.add(RN(Math.max(1,q-1),q+1)+' dư '+RN(0,b));return MQ(qx(a,':',b),q+' dư '+r,shuffle([...s]))}},
+ {k:'gap',e:'🔁',n:'Gấp lên, giảm đi một số lần',g:()=>{const n=RN(2,6),x=RN(2,9);return Math.random()<.5?MQ(`<div class="qtxt">Gấp ${x} lên ${n} lần được?</div>`,x*n,nOpts(x*n,4)):MQ(`<div class="qtxt">Giảm ${x*n} đi ${n} lần được?</div>`,x,nOpts(x,3))}},
+ {k:'cv',e:'📐',n:'Chu vi hình chữ nhật, hình vuông',g:()=>{if(Math.random()<.5){const a=RN(3,20);return MQ(`<div class="qtxt">Hình vuông cạnh ${a} cm. Chu vi bằng bao nhiêu xăng-ti-mét?</div>`,4*a,nOpts(4*a,6))}const a=RN(5,20),b=RN(2,a-1);return MQ(`<div class="qtxt">Hình chữ nhật dài ${a} cm, rộng ${b} cm. Chu vi bằng bao nhiêu xăng-ti-mét?</div>`,2*(a+b),nOpts(2*(a+b),6))}},
+ {k:'c10k',e:'🔢',n:'Cộng, trừ trong phạm vi 10 000',g:()=>{if(Math.random()<.5){const a=RN(1000,7999),b=RN(100,9999-a);return MQ(qx(fmtN(a),'+',fmtN(b)),a+b,nOpts(a+b,200))}const a=RN(2000,9999),b=RN(100,a-1000);return MQ(qx(fmtN(a),'−',fmtN(b)),a-b,nOpts(a-b,200))}},
+ {k:'dv3',e:'⚖️',n:'Đơn vị: mm, g, kg, ml, l',g:()=>{const n=RN(2,9),t=pk([['1 cm','mm',10],[n+' cm','mm',n*10],['1 kg','g',1000],[n+' kg','g',n*1000],['1 l','ml',1000],[n+' l','ml',n*1000],['1 m','mm',1000]]);return MQ(`<div class="qbig">${t[0]} = ? ${t[1]}</div>`,t[2],oSet(t[2],[t[2]*10,t[2]/10,t[2]+n,t[2]*100]))}}],
+4:[
+ {k:'nhan2',e:'✖️',n:'Nhân với số có hai chữ số',g:()=>{const a=RN(12,99),b=RN(11,29);return MQ(qx(a,'×',b),a*b,nOpts(a*b,40))}},
+ {k:'chia1',e:'➗',n:'Chia cho số có một chữ số',g:()=>{const b=RN(2,9),q=RN(102,999);return MQ(qx(fmtN(b*q),':',b),q,nOpts(q,15))}},
+ {k:'tbc',e:'📊',n:'Tìm số trung bình cộng',g:()=>{const n=RN(3,4),m=RN(10,60),xs=[];let s=0;for(let i=0;i<n-1;i++){const v=m+RN(-8,8);xs.push(v);s+=v}xs.push(m*n-s);return MQ(`<div class="qtxt">Trung bình cộng của ${xs.join('; ')} là?</div>`,m,nOpts(m,5))}},
+ {k:'pscm',e:'🍕',n:'Cộng, trừ phân số cùng mẫu',g:()=>{const d=RN(3,12),a=RN(1,d-1),b=RN(1,d-1),add=Math.random()<.5||a<b,r=add?a+b:a-b,f=x=>`<sup>${x}</sup>⁄<sub>${d}</sub>`;
+  return MQ(`<div class="qbig">${f(a)} ${add?'+':'−'} ${f(b)} = ?</div>`,r+'/'+d,oSet(r+'/'+d,[(r+1)+'/'+d,r>1?(r-1)+'/'+d:'',(add?Math.abs(a-b):a+b)+'/'+d,r+'/'+(d*2)].filter(Boolean)))}},
+ {k:'ssps',e:'⚖️',n:'So sánh phân số',g:()=>{const d=RN(3,12),a=RN(1,d),b=RN(1,d),f=x=>`<sup>${x}</sup>⁄<sub>${d}</sub>`;return MQ(`<div class="qbig">${f(a)} ? ${f(b)}</div>`,a>b?'>':a<b?'<':'=',['>','<','='])}},
+ {k:'dv4',e:'🏋️',n:'Đơn vị: yến, tạ, tấn, giây, thế kỉ',g:()=>{const n=RN(2,9),t=pk([['1 yến','kg',10],['1 tạ','kg',100],['1 tấn','kg',1000],[n+' tạ','kg',n*100],[n+' tấn','tạ',n*10],['1 phút','giây',60],[n+' phút','giây',n*60],['1 thế kỉ','năm',100]]);return MQ(`<div class="qbig">${t[0]} = ? ${t[1]}</div>`,t[2],oSet(t[2],[t[2]*10,t[2]/10,t[2]+n*10,t[2]+10]))}},
+ {k:'tron',e:'🎯',n:'Làm tròn số đến hàng trăm nghìn',g:()=>{const n=RN(100000,9999999),r=Math.round(n/100000)*100000;return MQ(`<div class="qtxt">Làm tròn ${fmtN(n)} đến hàng trăm nghìn</div>`,r,oSet(r,[r+100000,r-100000,Math.round(n/10000)*10000,r+1000000]))}}],
+5:[
+ {k:'stp',e:'🔢',n:'Cộng, trừ số thập phân',g:()=>{const a=RN(10,999)/10,b=RN(10,999)/100;return Math.random()<.5?MQ(qx(fmtN(a),'+',fmtN(b)),fmtN(a+b),nOpts(Math.round((a+b)*100)/100,9,10)):MQ(qx(fmtN(a+b),'−',fmtN(b)),fmtN(a),nOpts(a,9,10))}},
+ {k:'stp10',e:'🔟',n:'Nhân, chia số thập phân với 10, 100',g:()=>{const a=RN(11,9999)/100,m=pk([10,100]);return Math.random()<.5?MQ(qx(fmtN(a),'×',m),a*m,oSet(a*m,[a*m/10,a*m*10,a/m])):MQ(qx(fmtN(a),':',m),a/m,oSet(a/m,[a/m/10,a/m*10,a*m]))}},
+ {k:'pt',e:'💯',n:'Tỉ số phần trăm',g:()=>{const p=pk([10,20,25,50,75]),b=RN(2,20)*20;return MQ(`<div class="qtxt">${p}% của ${b} là bao nhiêu?</div>`,b*p/100,nOpts(b*p/100,8))}},
+ {k:'dttg',e:'🔺',n:'Diện tích hình tam giác',g:()=>{const a=RN(2,20)*2,h=RN(3,15);return MQ(`<div class="qtxt">Tam giác có đáy ${a} cm, chiều cao ${h} cm. Diện tích bằng bao nhiêu xăng-ti-mét vuông?</div>`,a*h/2,nOpts(a*h/2,10))}},
+ {k:'vt',e:'🚗',n:'Vận tốc, quãng đường, thời gian',g:()=>{const v=RN(3,12)*5,t=RN(2,5);return Math.random()<.5?MQ(`<div class="qtxt">Một ô tô đi với vận tốc ${v} km/giờ trong ${t} giờ. Ô tô đi được bao nhiêu ki-lô-mét?</div>`,v*t,nOpts(v*t,15)):MQ(`<div class="qtxt">Quãng đường ${v*t} km, đi hết ${t} giờ. Vận tốc là bao nhiêu km/giờ?</div>`,v,nOpts(v,8))}},
+ {k:'dv5',e:'📦',n:'Đơn vị diện tích, thể tích',g:()=>{const n=RN(2,9),t=pk([['1 m²','dm²',100],[n+' m²','dm²',n*100],['1 dm²','cm²',100],['1 ha','m²',10000],['1 m³','dm³',1000],['1 dm³','cm³',1000],[n+' dm³','cm³',n*1000]]);return MQ(`<div class="qbig">${t[0]} = ? ${t[1]}</div>`,t[2],oSet(t[2],[t[2]*10,t[2]/10,t[2]*100,t[2]+n]))}}]};
+
+/* ----- Tiếng Anh ----- */
+function enSay(w){playClip('en/'+enSlug(w)+'.mp3').catch(()=>{try{const u=new SpeechSynthesisUtterance(w);u.lang='en-US';u.rate=.8;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}})}
+function enQ(T){const W=T.w,w=pk(W),others=shuffle(W.filter(x=>x!==w&&x[1]!==w[1])).slice(0,3),all=shuffle([w].concat(others)),t=RN(0,2);
+ if(t===0)return {q:`<div class="qtxt">Nghe và chọn hình đúng</div><button class="qsay" data-en="${esc(w[0])}" aria-label="Nghe lại">🔊</button>`,a:w[1],o:all.map(x=>x[1]),pic:true,en:w[0],auto:true};
+ if(t===1)return {q:`<div class="qtxt">Đây là gì?</div><div class="qemoji">${w[1]}</div>`,a:w[0],o:all.map(x=>x[0]),en:w[0]};
+ return {q:`<div class="qtxt">“${esc(w[2])}” trong tiếng Anh là?</div>`,a:w[0],o:all.map(x=>x[0]),en:w[0]}}
+
+/* ----- lớp phủ làm bài ----- */
+const QZ={tok:0};
+function qzOpen(title,body){$('#qzT').textContent=title;$('#qzP').textContent='';$('#qzB').innerHTML=body||'';$('#qz').hidden=false;document.body.classList.add('qzon');$('#qz').scrollTop=0}
+function qzClose(){$('#qz').hidden=true;document.body.classList.remove('qzon');QZ.tok=(QZ.tok||0)+1;AEL.onended=null;try{AEL.pause()}catch(e){}thRender()}
+function quiz(title,key,gen){Object.assign(QZ,{title,key,gen,i:0,ok:0,n:10,lock:false});QZ.tok=(QZ.tok||0)+1;qzOpen(title);qzNext()}
+function qzNext(){if(QZ.i>=QZ.n)return qzEnd();let q;for(let t=0;t<20;t++){q=QZ.gen();if(!QZ.last||q.q!==QZ.last)break}QZ.last=q.q;QZ.cur=q;QZ.lock=false;
+ $('#qzP').innerHTML=`Câu ${QZ.i+1}/${QZ.n} · ⭐ ${QZ.ok}`;
+ $('#qzB').innerHTML=`<div class="qcard">${q.q}</div><div class="qopts${q.pic?' pic':''}${q.o.length===3?' three':''}">${q.o.map(o=>`<button data-qo="${esc(o)}">${esc(o)}</button>`).join('')}</div><div class="qbarp"><i style="width:${QZ.i*10}%"></i></div>`;
+ if(q.auto)setTimeout(()=>enSay(q.en),250)}
+function qzAns(b){if(QZ.lock)return;QZ.lock=true;const q=QZ.cur,ok=b.dataset.qo===q.a;b.classList.add(ok?'ok':'bad');
+ if(ok)QZ.ok++;else $('#qzB').querySelectorAll('[data-qo]').forEach(x=>{if(x.dataset.qo===q.a)x.classList.add('ok')});
+ chime(ok);if(q.en&&ok)setTimeout(()=>enSay(q.en),350);QZ.i++;setTimeout(qzNext,ok?1100:2000)}
+function qzEnd(){const st=QZ.ok>=9?3:QZ.ok>=7?2:QZ.ok>=5?1:0;if(st>(H[QZ.key]||0)){H[QZ.key]=st;hSave()}
+ $('#qzP').textContent='';$('#qzB').innerHTML=`<div class="qend"><div class="qstars">${'⭐'.repeat(st)||'💪'}</div><h2>${st===3?'Xuất sắc!':st===2?'Giỏi lắm!':st===1?'Khá lắm!':'Cố lên nào!'}</h2><p>Đúng ${QZ.ok}/${QZ.n} câu</p>
+ <div class="qendb"><button class="btn" id="qzAgain">Làm lại</button><button class="btn ghost" id="qzDone">Xong</button></div></div>`;if(st)chime(true)}
+function flash(T){qzOpen(T.e+' '+T.n,`<div class="fctop"><button class="btn" id="fcAll">▶ Nghe tất cả</button><button class="btn ghost" data-enq="${T.k}">✏️ Luyện tập</button></div><div class="fcs">${T.w.map(w=>`<button class="fc" data-en="${esc(w[0])}"><span class="fe">${w[1]}</span><b>${esc(w[0])}</b><small>${esc(w[2])}</small></button>`).join('')}</div>`)}
+function fcAll(){const tok=QZ.tok,bs=[...$('#qzB').querySelectorAll('.fc')];let i=0;const go=()=>{if(QZ.tok!==tok||i>=bs.length){bs.forEach(b=>b.classList.remove('on'));AEL.onended=null;return}
+ bs.forEach(b=>b.classList.remove('on'));const b=bs[i++];b.classList.add('on');b.scrollIntoView({block:'nearest',behavior:'smooth'});AEL.onended=()=>setTimeout(go,500);enSay(b.dataset.en)};go()}
+/* ----- truyện, đồng dao ----- */
+function readOpen(it,rh){H['tr.'+it.k]=1;hSave();qzOpen(it.e+' '+it.n,`<div class="rd${rh?' rh':''}"><div class="rdtop"><span class="rde">${it.e}</span><h2>${esc(it.n)}</h2><button class="btn" id="rdPlay">▶ Nghe ${rh?'đồng dao':'kể chuyện'}</button></div>
+ ${it.p.map((p,i)=>`<p data-rp="${i}">${esc(p)}</p>`).join('')}<p class="mut rdh">Chạm vào một đoạn để nghe lại đoạn đó.</p></div>`);QZ.rd=it;QZ.tok++}
+function readPlay(from){const it=QZ.rd,tok=++QZ.tok,ps=[...$('#qzB').querySelectorAll('[data-rp]')];let i=from==null?-1:from;$('#rdPlay').textContent='⏸ Dừng';$('#rdPlay').dataset.on='1';
+ const stop=()=>{ps.forEach(p=>p.classList.remove('on'));const b=$('#rdPlay');if(b){b.textContent='▶ Nghe lại';delete b.dataset.on}AEL.onended=null};
+ const go=()=>{if(QZ.tok!==tok)return;if(i>=it.p.length)return stop();ps.forEach(p=>p.classList.remove('on'));
+  const f=i<0?`tr/${it.k}-t.mp3`:`tr/${it.k}-${i}.mp3`,txt=i<0?it.n:it.p[i];if(i>=0){ps[i].classList.add('on');ps[i].scrollIntoView({block:'center',behavior:'smooth'})}
+  i++;AEL.onended=()=>setTimeout(go,i===0||it.rh?250:450);playClip(f).catch(()=>{AEL.onended=null;sayDev(txt);setTimeout(go,Math.max(2500,txt.length*90))})};go()}
+let trTab='tr';
+function trCards(){const L=trTab==='tr'?STORIES:RHYMES;return L.map(it=>`<button class="trc${H['tr.'+it.k]?' seen':''}" data-tr="${it.k}"><span class="fe">${it.e}</span><b>${esc(it.n)}</b><small>${trTab==='tr'?it.p.length+' đoạn':it.p.length+' câu'}${H['tr.'+it.k]?' · đã nghe':''}</small></button>`).join('')}
+/* ----- các màn hình ----- */
+let thG=KID.grade||2;
+const stars=n=>'<span class="st">'+'★'.repeat(n||0)+'<i>'+'★'.repeat(3-(n||0))+'</i></span>';
+function dayPick(list,key){const d=new Date(),seed=d.getFullYear()*400+d.getMonth()*31+d.getDate();const todo=list.filter(x=>(H[key(x)]||0)<3);const l=todo.length?todo:list;return l[seed%l.length]}
+function thRender(){
+ $('#toanG').innerHTML=[1,2,3,4,5].map(g=>`<button data-tg="${g}"${g===thG?' class="on"':''}>Lớp ${g}</button>`).join('');
+ $('#toanList').innerHTML=MATH[thG].map(m=>`<div class="sk"><span class="fe">${m.e}</span><div><b>${esc(m.n)}</b>${stars(H['toan.'+thG+'.'+m.k])}</div><button class="btn" data-mq="${thG}.${m.k}">Làm bài</button></div>`).join('');
+ $('#enList').innerHTML=ENT.map(T=>`<div class="sk"><span class="fe">${T.e}</span><div><b>${esc(T.n)}</b><small class="mut">${T.w.length} từ</small>${stars(H['en.'+T.k])}</div><div class="skb"><button class="btn ghost" data-fc="${T.k}">🃏 Thẻ từ</button><button class="btn" data-enq="${T.k}">✏️ Luyện</button></div></div>`).join('');
+ $('#trTabs').innerHTML=[['tr','📖 Truyện kể'],['dd','🎵 Đồng dao']].map(([k,n])=>`<button data-trt="${k}"${k===trTab?' class="on"':''}>${n}</button>`).join('');
+ $('#trList').innerHTML=trCards();
+ if(!KTH)return;
+ const g=KID.grade||2,m=dayPick(MATH[g],x=>'toan.'+g+'.'+x.k),T=dayPick(ENT,x=>'en.'+x.k),st=dayPick(STORIES.concat(RHYMES),x=>'tr.'+x.k);
+ let tot=0;for(const k in H)if(/^(toan|en)\./.test(k))tot+=H[k];
+ $('#thHi').innerHTML=`${avHtml(KID)} Chào ${esc(KID.name||'bé')}!`;$('#thSub').textContent=`Lớp ${g} · Đã có ${tot} ⭐`;
+ $('#thToday').innerHTML=`<div class="thc" style="--c:#3a86ff"><span class="fe">🔢</span><small>Toán hôm nay</small><b>${esc(m.n)}</b>${stars(H['toan.'+g+'.'+m.k])}<button class="btn" data-mq="${g}.${m.k}">Làm 10 câu</button></div>
+ <div class="thc" style="--c:#e8457c"><span class="fe">${T.e}</span><small>Tiếng Anh hôm nay</small><b>${esc(T.n)}</b>${stars(H['en.'+T.k])}<div class="skb"><button class="btn ghost" data-fc="${T.k}">🃏 Thẻ từ</button><button class="btn" data-enq="${T.k}">✏️ Luyện</button></div></div>
+ <div class="thc" style="--c:#2bb673"><span class="fe">${st.e}</span><small>${RHYMES.includes(st)?'Đồng dao':'Truyện'} hôm nay</small><b>${esc(st.n)}</b><button class="btn" data-tr="${st.k}">▶ Nghe</button></div>
+ <a class="thc" href="#video" style="--c:#f2a900;text-decoration:none;color:inherit"><span class="fe">🎬</span><small>Xem</small><b>Video học Toán, Tiếng Anh, Khoa học</b><span class="btn ghost">Mở video</span></a>`}
+document.addEventListener('click',e=>{const t=e.target;let b;
+ if(b=t.closest('[data-tg]')){thG=+b.dataset.tg;thRender();return}
+ if(b=t.closest('[data-mq]')){const [g,k]=b.dataset.mq.split('.'),m=MATH[g].find(x=>x.k===k);quiz('Toán lớp '+g+' · '+m.n,'toan.'+g+'.'+k,m.g);return}
+ if(b=t.closest('[data-enq]')){const T=ENT.find(x=>x.k===b.dataset.enq);quiz('Tiếng Anh · '+T.n,'en.'+T.k,()=>enQ(T));return}
+ if(b=t.closest('[data-fc]')){flash(ENT.find(x=>x.k===b.dataset.fc));return}
+ if(b=t.closest('[data-qo]')){qzAns(b);return}
+ if(b=t.closest('[data-en]')){enSay(b.dataset.en);return}
+ if(t.closest('#fcAll')){fcAll();return}
+ if(b=t.closest('[data-trt]')){trTab=b.dataset.trt;thRender();return}
+ if(b=t.closest('[data-tr]')){const k=b.dataset.tr,it=STORIES.find(x=>x.k===k)||RHYMES.find(x=>x.k===k);it.rh=RHYMES.includes(it);readOpen(it,it.rh);return}
+ if(b=t.closest('#rdPlay')){if(b.dataset.on){QZ.tok++;try{AEL.pause()}catch(x){}AEL.onended=null;b.textContent='▶ Nghe tiếp';delete b.dataset.on;$('#qzB').querySelectorAll('[data-rp]').forEach(p=>p.classList.remove('on'))}else readPlay();return}
+ if(b=t.closest('[data-rp]')){readPlay(+b.dataset.rp);return}
+ if(t.closest('#qzAgain')){quiz(QZ.title,QZ.key,QZ.gen);return}
+ if(t.closest('#qzX,#qzDone')){qzClose();return}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#qz').hidden)qzClose()});
+pfSync();kidsRender();thRender();window.__th={QZ,MATH,enQ,ENT};
