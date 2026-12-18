@@ -2625,6 +2625,401 @@ body.qzon {
   font-size: 30px;
   margin: 0;
 }
+.kidbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.petchip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #fff;
+  border-radius: 999px;
+  padding: 4px 12px 4px 6px;
+  text-decoration: none;
+  color: #1d1a14;
+  font-size: 15px;
+  min-height: 40px;
+  position: relative;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, .08);
+}
+.petchip span {
+  font-size: 24px;
+  line-height: 1;
+}
+.ptalert {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background: #ff5a5f;
+  color: #fff;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  font-size: 12px;
+  font-style: normal;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+}
+.adopt {
+  display: grid;
+  gap: 14px;
+  max-width: 640px;
+}
+.adopt h2 {
+  margin: 0;
+}
+.spgrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+.spgrid button {
+  border: 3px solid var(--line);
+  border-radius: 20px;
+  background: var(--bg);
+  padding: 10px 4px;
+  display: grid;
+  justify-items: center;
+  font-weight: 700;
+  color: inherit;
+}
+.spgrid button span {
+  font-size: 48px;
+  line-height: 1.2;
+}
+.spgrid button.on {
+  border-color: #9b5de5;
+  background: #f3ecff;
+}
+.phome {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: stretch;
+}
+@media (max-width: 700px) {
+  .phome {
+    grid-template-columns: 1fr;
+  }
+}
+.pstage {
+  position: relative;
+  border-radius: 28px;
+  min-height: 300px;
+  overflow: hidden;
+  display: grid;
+  place-items: end center;
+  padding-bottom: 26px;
+}
+.bg-vuon {
+  background:
+    linear-gradient(
+      #bfe9ff 0,
+      #bfe9ff 60%,
+      #8fd16a 60%);
+}
+.bg-bien {
+  background:
+    linear-gradient(
+      #9fdcff 0,
+      #9fdcff 55%,
+      #4fb3e8 55%,
+      #4fb3e8 70%,
+      #f6dc9b 70%);
+}
+.bg-tuyet {
+  background:
+    linear-gradient(
+      #cfe3f7 0,
+      #cfe3f7 60%,
+      #fff 60%);
+}
+.bg-vutru {
+  background:
+    radial-gradient(
+      circle at 30% 20%,
+      #3b3f8f,
+      #14163a 70%);
+}
+.bg-laudai {
+  background:
+    linear-gradient(
+      #ffd1e8 0,
+      #ffd1e8 60%,
+      #c6a6ff 60%);
+}
+.pdec span {
+  position: absolute;
+  font-size: 38px;
+  top: calc(10% + var(--i)*7%);
+  left: calc(8% + var(--i)*34%);
+  opacity: .9;
+}
+.pbub {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #fff;
+  border-radius: 18px;
+  padding: 8px 14px;
+  font-weight: 600;
+  font-size: 15px;
+  max-width: 86%;
+  text-align: center;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, .1);
+  color: #1d1a14;
+}
+.petb {
+  border: 0;
+  background: transparent;
+  position: relative;
+  padding: 0;
+  line-height: 1;
+  animation: pbob 2.4s ease-in-out infinite;
+}
+.petb .pe {
+  display: block;
+  font-size: 110px;
+}
+.petb.st0 .pe {
+  font-size: 90px;
+}
+.petb.st1 .pe {
+  font-size: 84px;
+}
+.petb.st2 .pe {
+  font-size: 110px;
+}
+.petb.st3 .pe {
+  font-size: 136px;
+}
+.petb.st4 .pe {
+  font-size: 150px;
+}
+.petb.sad {
+  filter: saturate(.55);
+  animation-duration: 4s;
+}
+.pw {
+  position: absolute;
+  top: -.1em;
+  left: 50%;
+  transform: translateX(-50%) rotate(-8deg);
+  font-size: .45em;
+}
+.petb.st1 .pw {
+  font-size: 38px;
+}
+.petb.st2 .pw {
+  font-size: 48px;
+}
+.petb.st3 .pw {
+  font-size: 58px;
+}
+.petb.st4 .pw {
+  font-size: 64px;
+}
+.paura {
+  position: absolute;
+  right: -18px;
+  top: 0;
+  font-size: 36px;
+  animation: pbob 1.6s infinite;
+}
+.petb.hop {
+  animation: phop .5s;
+}
+@keyframes pbob {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+@keyframes phop {
+  30% {
+    transform: translateY(-34px) scale(1.06);
+  }
+  60% {
+    transform: translateY(0) scale(.96);
+  }
+}
+.pfly {
+  position: absolute;
+  bottom: 30px;
+  left: 12%;
+  font-size: 46px;
+  opacity: 0;
+  pointer-events: none;
+}
+.pfly.go {
+  animation: pfly .9s ease-in forwards;
+}
+@keyframes pfly {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(min(30vw, 160px), -60px) scale(.4);
+  }
+}
+.pinfo {
+  background: var(--card);
+  border-radius: 24px;
+  padding: 16px;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+.pname {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.pname b {
+  font-family: "Baloo 2", sans-serif;
+  font-size: 28px;
+}
+.pbar2 {
+  display: grid;
+  grid-template-columns: 8.5em 1fr;
+  gap: 8px;
+  align-items: center;
+  font-weight: 600;
+  font-size: 15px;
+}
+.pbar2 > div {
+  height: 14px;
+  border-radius: 8px;
+  background: #ece3c8;
+  overflow: hidden;
+}
+.pbar2 i {
+  display: block;
+  height: 100%;
+  border-radius: 8px;
+}
+.pstat {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.pstat span {
+  background: #fff;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 15px;
+}
+.pnx {
+  margin: 0;
+}
+.ptabs {
+  margin-top: 16px;
+  overflow-x: auto;
+}
+.ptabs button {
+  flex: 1 0 auto;
+  white-space: nowrap;
+}
+.shops {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 10px;
+}
+.shop {
+  border: 2px solid var(--line);
+  border-radius: 18px;
+  background: var(--bg);
+  padding: 10px 6px;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  color: inherit;
+}
+.shop .fe {
+  font-size: 40px;
+  line-height: 1.2;
+}
+.shop small {
+  color: var(--mut);
+  font-size: 13px;
+  text-align: center;
+}
+.shop.on {
+  border-color: #9b5de5;
+  background: #f3ecff;
+}
+.shop:disabled {
+  opacity: .55;
+}
+.albs {
+  display: grid;
+  gap: 12px;
+}
+.alb > div {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+  margin-top: 6px;
+}
+.alb span {
+  aspect-ratio: 1;
+  border-radius: 14px;
+  background: #f1ece0;
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+  color: #c9c1aa;
+  font-weight: 700;
+}
+.alb span.got {
+  background: #fff;
+  border: 2px solid #ffd84d;
+}
+.pearn {
+  margin-top: 16px;
+}
+.pearn li {
+  margin: 4px 0;
+}
+.plog {
+  font-size: 14px;
+  color: var(--mut);
+}
+#ptToast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+  transform: translate(-50%, 40px);
+  background: #1d1a14;
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: 18px;
+  z-index: 40;
+  opacity: 0;
+  pointer-events: none;
+  transition: .3s;
+  font-size: 16px;
+  text-align: center;
+  max-width: 92vw;
+}
+#ptToast.on {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.restbuy {
+  background: #ffd84d;
+  color: #1d1a14;
+  margin: 6px 0;
+}
+.restbuy small {
+  font-weight: 500;
+}
 </style>
 <script>window.addEventListener("error", function(e) {
   try {
@@ -2681,7 +3076,7 @@ body.qzon {
 <header>
  <div class="wrap">
   <div class="top">
-   <div><h1>Bé lớn mỗi ngày</h1><div class="kid" id="kid"></div></div>
+   <div><h1>Bé lớn mỗi ngày</h1><div class="kidbar"><div class="kid" id="kid"></div><a class="petchip" id="petChip" href="#thu-cung" aria-label="Thú cưng"></a></div></div>
    <div class="mut" id="today" style="color:inherit"></div>
   </div>
   <nav id="nav">
@@ -2722,6 +3117,8 @@ body.qzon {
   <div class="head"><h2>Mốc phát triển</h2><span class="hact"><span class="mut" id="msSum"></span><button class="ib" type="button" id="msPrint" title="Tóm tắt để đưa bác sĩ" aria-label="In tóm tắt cho bác sĩ">🖨️</button><details class="info"><summary title="Giới thiệu" aria-label="Giới thiệu">i</summary><div class="ipop">Theo danh sách mốc của CDC (Mỹ, bản 2022): đa số trẻ (75%) làm được ở độ tuổi đó. Mỗi bé phát triển một nhịp riêng. Nếu bé chưa đạt nhiều mốc của độ tuổi, hoặc <b>mất đi kỹ năng đã từng có</b>, hãy trao đổi với bác sĩ nhi.</div></details></span></div>
   <div class="jump" id="jump"></div><div id="msList"></div>
  </section>
+
+ <section class="view" id="v-thu-cung"><div id="petBox"></div></section>
 
  <section class="view" id="v-be-choi">
   <div class="head"><h2>Trò chơi</h2><span class="hact"><details class="info"><summary title="Giới thiệu" aria-label="Giới thiệu">i</summary><div class="ipop">Trò chơi chạm và nghe cho bé, tốt nhất là bố mẹ ngồi chơi cùng và nói chuyện với bé. WHO khuyên trẻ 2–4 tuổi xem màn hình không quá 1 giờ mỗi ngày, càng ít càng tốt. Trên máy tính, bé chơi được bằng chuột và bàn phím. Muốn thoát khi đang chơi: bấm nút “Về”.</div></details></span></div>
@@ -2836,6 +3233,7 @@ body.qzon {
   <svg viewBox="0 0 120 120" width="140" height="140"><circle cx="60" cy="60" r="34" fill="#ffd84d"/><g stroke="#ffd84d" stroke-width="7" stroke-linecap="round"><path d="M60 8v12M60 100v12M8 60h12M100 60h12M23 23l9 9M88 88l9 9M23 97l9-9M88 32l9-9"/></g><circle cx="49" cy="55" r="4" fill="#1d1a14"/><circle cx="71" cy="55" r="4" fill="#1d1a14"/><path d="M47 68q13 12 26 0" stroke="#1d1a14" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
   <h2>Hết giờ chơi rồi!</h2>
   <p style="font-size:20px;margin:0">Mình cất máy, đi chơi với bố mẹ nhé.</p>
+  <button class="btn restbuy" id="restBuy" type="button" hidden></button>
   <button class="hold" id="exit2" style="background:#fff;color:#1d1a14"><i></i><span>Đóng</span></button>
  </div>
 </div>
@@ -2923,8 +3321,10 @@ body.qzon {
     }
   }, setDone2 = function(a, on) {
     const d = today(), k = d + "_" + a;
-    if (on) S.done[k] = Object.assign({ d, a }, stamp());
-    else delete S.done[k];
+    if (on) {
+      S.done[k] = Object.assign({ d, a }, stamp());
+      setTimeout(() => petEarn2(5, "Hoạt động cùng bố mẹ", "a" + a, 0), 300);
+    } else delete S.done[k];
     persist2();
     render2();
     if (live && canWrite) {
@@ -4104,6 +4504,7 @@ body.qzon {
     return Math.floor(s / 60) + ":" + pad(s % 60);
   }, startPlay2 = function(k, vi) {
     P.g = k;
+    P.t0 = Date.now();
     P.left = (S.profile.limit || 10) * 60;
     P.mode = "exp";
     $("#mExp").classList.add("on");
@@ -4141,6 +4542,7 @@ body.qzon {
           board.innerHTML = "";
         }
         $("#rest").classList.add("on");
+        petRest2();
         say2("Hết giờ chơi rồi! Mình cất máy, đi chơi với bố mẹ nhé.");
       }
     }, 1e3);
@@ -4162,6 +4564,10 @@ body.qzon {
       pinDlg2();
     }
   }, stopPlay2 = function() {
+    if (P.g && P.g !== "video" && P.t0 && Date.now() - P.t0 > 6e4) {
+      P.t0 = 0;
+      setTimeout(() => petEarn2(2, "Trò chơi", null, 5), 400);
+    }
     $("#play").classList.remove("vmode", "vplay", "vpaused");
     try {
       document.fullscreenElement && document.exitFullscreen();
@@ -4234,7 +4640,7 @@ body.qzon {
     avShow2();
   }, avShow2 = function() {
     $("#avNow").innerHTML = avHtml2({ av: avSel }, "av big");
-    $("#avs").innerHTML = AVS.map((a) => '<button type="button" data-av="'.concat(a, '"').concat(a === avSel ? ' class="on"' : "", ">").concat(a, "</button>")).join("");
+    $("#avs").innerHTML = AVS.map((a) => '<button type="button" data-avp="'.concat(a, '"').concat(a === avSel ? ' class="on"' : "", ">").concat(a, "</button>")).join("");
   }, kidsRender2 = function() {
     $("#kidList").innerHTML = KR.list.map((k) => '<div class="kidrow'.concat(k.id === KID.id ? " on" : "", '">').concat(avHtml2(k), "<div><b>").concat(esc(k.name || "Bé chưa đặt tên"), '</b><div class="mut">').concat(kidLbl2(k), "</div></div>\n  ").concat(k.id === KID.id ? '<span class="mut">Đang dùng</span>' : '<button class="btn ghost" data-kgo="'.concat(k.id, '">Chọn</button>')).concat(KR.list.length > 1 ? '<button class="btn ghost kdel" data-kdel="'.concat(k.id, '" title="Xoá hồ sơ">🗑️</button>') : "", "</div>")).join("");
     $("#kidDlgL").innerHTML = KR.list.map((k) => '<button class="kidpick'.concat(k.id === KID.id ? " on" : "", '" data-kgo="').concat(k.id, '">').concat(avHtml2(k), "<span><b>").concat(esc(k.name || "Bé chưa đặt tên"), "</b><small>").concat(kidLbl2(k), "</small></span></button>")).join("");
@@ -4364,8 +4770,9 @@ body.qzon {
       H[QZ.key] = st;
       hSave();
     }
+    const earn = QZ.ok ? petEarn2(QZ.ok + st * 2, QZ.key.indexOf("en.") === 0 ? "Tiếng Anh" : "Toán", null, 0, st >= 2) : 0;
     $("#qzP").textContent = "";
-    $("#qzB").innerHTML = '<div class="qend"><div class="qstars">'.concat("⭐".repeat(st) || "💪", "</div><h2>").concat(st === 3 ? "Xuất sắc!" : st === 2 ? "Giỏi lắm!" : st === 1 ? "Khá lắm!" : "Cố lên nào!", "</h2><p>Đúng ").concat(QZ.ok, "/").concat(QZ.n, ' câu</p>\n <div class="qendb"><button class="btn" id="qzAgain">Làm lại</button><button class="btn ghost" id="qzDone">Xong</button></div></div>');
+    $("#qzB").innerHTML = '<div class="qend"><div class="qstars">'.concat("⭐".repeat(st) || "💪", "</div><h2>").concat(st === 3 ? "Xuất sắc!" : st === 2 ? "Giỏi lắm!" : st === 1 ? "Khá lắm!" : "Cố lên nào!", "</h2><p>Đúng ").concat(QZ.ok, "/").concat(QZ.n, " câu").concat(earn ? " · <b>+".concat(earn, " 🪙</b>") : "", "</p>").concat(PT.sp && earn ? '<p><a href="#thu-cung" id="qzPet">'.concat(ptEmoji2(), " Cho ").concat(esc(PT.name), " ăn</a></p>") : "", '\n <div class="qendb"><button class="btn" id="qzAgain">Làm lại</button><button class="btn ghost" id="qzDone">Xong</button></div></div>');
     if (st) chime2(true);
   }, flash2 = function(T) {
     qzOpen2(T.e + " " + T.n, '<div class="fctop"><button class="btn" id="fcAll">▶ Nghe tất cả</button><button class="btn ghost" data-enq="'.concat(T.k, '">✏️ Luyện tập</button></div><div class="fcs">').concat(T.w.map((w) => '<button class="fc" data-en="'.concat(esc(w[0]), '"><span class="fe">').concat(w[1], "</span><b>").concat(esc(w[0]), "</b><small>").concat(esc(w[2]), "</small></button>")).join(""), "</div>"));
@@ -4389,6 +4796,7 @@ body.qzon {
   }, readOpen2 = function(it, rh) {
     H["tr." + it.k] = 1;
     hSave();
+    setTimeout(() => petEarn2(3, rh ? "Đồng dao" : "Truyện", "tr" + it.k, 0), 1500);
     qzOpen2(it.e + " " + it.n, '<div class="rd'.concat(rh ? " rh" : "", '"><div class="rdtop"><span class="rde">').concat(it.e, "</span><h2>").concat(esc(it.n), '</h2><button class="btn" id="rdPlay">▶ Nghe ').concat(rh ? "đồng dao" : "kể chuyện", "</button></div>\n ").concat(it.p.map((p, i) => '<p data-rp="'.concat(i, '">').concat(esc(p), "</p>")).join(""), '<p class="mut rdh">Chạm vào một đoạn để nghe lại đoạn đó.</p></div>'));
     QZ.rd = it;
     QZ.tok++;
@@ -4444,9 +4852,183 @@ body.qzon {
     for (const k in H) if (/^(toan|en)\./.test(k)) tot += H[k];
     $("#thHi").innerHTML = "".concat(avHtml2(KID), " Chào ").concat(esc(KID.name || "bé"), "!");
     $("#thSub").textContent = "Lớp ".concat(g, " · Đã có ").concat(tot, " ⭐");
-    $("#thToday").innerHTML = '<div class="thc" style="--c:#3a86ff"><span class="fe">🔢</span><small>Toán hôm nay</small><b>'.concat(esc(m.n), "</b>").concat(stars(H["toan." + g + "." + m.k]), '<button class="btn" data-mq="').concat(g, ".").concat(m.k, '">Làm 10 câu</button></div>\n <div class="thc" style="--c:#e8457c"><span class="fe">').concat(T.e, "</span><small>Tiếng Anh hôm nay</small><b>").concat(esc(T.n), "</b>").concat(stars(H["en." + T.k]), '<div class="skb"><button class="btn ghost" data-fc="').concat(T.k, '">🃏 Thẻ từ</button><button class="btn" data-enq="').concat(T.k, '">✏️ Luyện</button></div></div>\n <div class="thc" style="--c:#2bb673"><span class="fe">').concat(st.e, "</span><small>").concat(RHYMES.includes(st) ? "Đồng dao" : "Truyện", " hôm nay</small><b>").concat(esc(st.n), '</b><button class="btn" data-tr="').concat(st.k, '">▶ Nghe</button></div>\n <a class="thc" href="#video" style="--c:#f2a900;text-decoration:none;color:inherit"><span class="fe">🎬</span><small>Xem</small><b>Video học Toán, Tiếng Anh, Khoa học</b><span class="btn ghost">Mở video</span></a>');
+    $("#thToday").innerHTML = '<a class="thc" href="#thu-cung" style="--c:#9b5de5;text-decoration:none;color:inherit"><span class="fe">'.concat(PT.sp ? ptEmoji2() : "🥚", "</span><small>Thú cưng</small><b>").concat(PT.sp ? esc(PT.name) + " · " + PT.coin + " 🪙" : "Nhận nuôi một bạn thú cưng", '</b><span class="mut">').concat(PT.sp ? PT.food < 30 ? "Đang đói, học bài để mua đồ ăn nhé!" : PT.joy < 30 ? "Đang buồn, chơi với bạn ấy nhé!" : "Học bài để có xu nuôi bạn ấy" : "Học bài được xu để nuôi", '</span><span class="btn ghost">Thăm ').concat(PT.sp ? "bạn ấy" : "ngay", '</span></a>\n <div class="thc" style="--c:#3a86ff"><span class="fe">🔢</span><small>Toán hôm nay</small><b>').concat(esc(m.n), "</b>").concat(stars(H["toan." + g + "." + m.k]), '<button class="btn" data-mq="').concat(g, ".").concat(m.k, '">Làm 10 câu</button></div>\n <div class="thc" style="--c:#e8457c"><span class="fe">').concat(T.e, "</span><small>Tiếng Anh hôm nay</small><b>").concat(esc(T.n), "</b>").concat(stars(H["en." + T.k]), '<div class="skb"><button class="btn ghost" data-fc="').concat(T.k, '">🃏 Thẻ từ</button><button class="btn" data-enq="').concat(T.k, '">✏️ Luyện</button></div></div>\n <div class="thc" style="--c:#2bb673"><span class="fe">').concat(st.e, "</span><small>").concat(RHYMES.includes(st) ? "Đồng dao" : "Truyện", " hôm nay</small><b>").concat(esc(st.n), '</b><button class="btn" data-tr="').concat(st.k, '">▶ Nghe</button></div>\n <a class="thc" href="#video" style="--c:#f2a900;text-decoration:none;color:inherit"><span class="fe">🎬</span><small>Xem</small><b>Video học Toán, Tiếng Anh, Khoa học</b><span class="btn ghost">Mở video</span></a>');
+  }, ymdOf2 = function(t) {
+    return ymd(new Date(t));
+  }, ptStage2 = function() {
+    let i = 0;
+    STG.forEach((s, j) => {
+      if (PT.xp >= s.x) i = j;
+    });
+    return i;
+  }, ptDecay2 = function() {
+    const now = Date.now(), h = Math.max(0, (now - PT.t) / 36e5);
+    if (h > 0.05) {
+      PT.food = Math.max(5, PT.food - h * 3);
+      PT.joy = Math.max(5, PT.joy - h * 2);
+      PT.t = now;
+    }
+    const td = today();
+    for (const k in PT.got) if (k.slice(0, 10) !== td) delete PT.got[k];
+    for (const k in PT.buy) if (k !== td) delete PT.buy[k];
+  }, ptToast2 = function(h) {
+    let t = $("#ptToast");
+    if (!t) {
+      t = document.createElement("div");
+      t.id = "ptToast";
+      document.body.appendChild(t);
+    }
+    t.innerHTML = h;
+    t.classList.remove("on");
+    void t.offsetWidth;
+    t.classList.add("on");
+    clearTimeout(t._h);
+    t._h = setTimeout(() => t.classList.remove("on"), 3200);
+  }, newSticker2 = function() {
+    const left = [];
+    ALB.forEach((a2) => a2.s.forEach((s2) => {
+      if (!PT.stk[s2]) left.push([a2, s2]);
+    }));
+    if (!left.length) return "";
+    const [a, s] = pk(left);
+    PT.stk[s] = today();
+    if (a.s.every((x) => PT.stk[x])) {
+      PT.coin += 30;
+      return s + " · Đủ bộ " + a.n + " +30 🪙";
+    }
+    return s;
+  }, petEarn2 = function(n, why, key, cap, stk) {
+    const td = today();
+    ptDecay2();
+    if (key) {
+      const k = td + ":" + key;
+      if (PT.got[k]) return 0;
+      PT.got[k] = 1;
+    }
+    if (cap) {
+      const c = td + "#" + why;
+      PT.got[c] = (PT.got[c] || 0) + 1;
+      if (PT.got[c] > cap) return 0;
+    }
+    const st0 = ptStage2();
+    let extra = "", bonus = 0;
+    if (PT.streak.d !== td) {
+      const y = ymdOf2(Date.now() - 864e5);
+      PT.streak.n = PT.streak.d === y ? PT.streak.n + 1 : 1;
+      PT.streak.d = td;
+      const B = { 3: 10, 7: 25, 14: 50, 30: 100 }[PT.streak.n];
+      if (B) {
+        bonus += B;
+        extra += " · 🔥 ".concat(PT.streak.n, " ngày liên tục +").concat(B);
+      }
+      const s = newSticker2();
+      if (s) extra += " · Sticker mới " + s;
+    } else if (stk) {
+      const s = newSticker2();
+      if (s) extra += " · Sticker mới " + s;
+    }
+    PT.coin += n + bonus;
+    PT.xp += n;
+    PT.joy = Math.min(100, PT.joy + 3);
+    PT.log.unshift([Date.now(), why, n + bonus]);
+    PT.log = PT.log.slice(0, 30);
+    ptSave();
+    const st = ptStage2();
+    if (PT.sp) ptToast2("<b>+".concat(n + bonus, " 🪙</b> ").concat(esc(why)).concat(extra).concat(st > st0 ? "<br>🎉 ".concat(esc(PT.name || "Thú cưng"), " đã lớn: ").concat(STG[st].n, "!") : ""));
+    ptChip2();
+    if (location.hash === "#thu-cung") petRender2();
+    return n + bonus;
+  }, ptEmoji2 = function() {
+    const s = SP.find((x) => x.k === PT.sp);
+    return ptStage2() === 0 ? "🥚" : s ? s.e : "🥚";
+  }, ptChip2 = function() {
+    const c = $("#petChip");
+    if (!c) return;
+    c.innerHTML = PT.sp ? "<span>".concat(ptEmoji2(), "</span><b>").concat(PT.coin, "</b>🪙").concat(PT.food < 30 || PT.joy < 30 ? '<i class="ptalert">!</i>' : "") : "<span>🥚</span><b>Nuôi thú cưng</b>";
+  }, ptSay2 = function() {
+    const st = ptStage2();
+    if (st === 0) return "Bé học thêm ".concat(10 - PT.xp, " xu nữa là trứng nở nhé!");
+    if (PT.food < 30) return "Mình đói bụng quá! Bé học bài để mua đồ ăn cho mình nhé.";
+    if (PT.joy < 30) return "Mình hơi buồn, bé chơi với mình đi!";
+    return pk(LINES);
+  }, petRender2 = function() {
+    ptDecay2();
+    ptSave();
+    ptChip2();
+    const box = $("#petBox");
+    if (!box) return;
+    if (!PT.sp) {
+      box.innerHTML = '<div class="adopt"><h2>Chọn một bạn thú cưng</h2><p class="mut">Bé học bài, làm đúng sẽ được xu 🪙. Dùng xu mua đồ ăn, đồ chơi, quần áo cho bạn ấy. Bạn ấy sẽ lớn dần theo từng bài bé học.</p>\n  <div class="spgrid">'.concat(SP.map((s) => '<button data-sp="'.concat(s.k, '"').concat(ptPend === s.k ? ' class="on"' : "", "><span>").concat(s.e, "</span>").concat(s.n, "</button>")).join(""), '</div>\n  <label class="form" style="max-width:360px">Đặt tên cho bạn ấy<input id="ptName" maxlength="20" placeholder="Ví dụ: Mochi"></label><button class="btn" id="ptAdopt"').concat(ptPend ? "" : " disabled", ">🥚 Nhận nuôi</button></div>");
+      return;
+    }
+    const st = ptStage2(), nx = STG[st + 1], bg = SHOP.nen.find((x) => x.k === PT.bg) || SHOP.nen[0], w = SHOP.mac.find((x) => x.k === PT.wear), nS = Object.keys(PT.stk).length, td = today();
+    const bar = (l, v, c) => '<div class="pbar2"><span>'.concat(l, '</span><div><i style="width:').concat(Math.round(v), "%;background:").concat(c, '"></i></div></div>');
+    const items3 = ptTab === "stk" ? "" : SHOP[ptTab].map((it) => {
+      const own = PT.own.includes(it.k) || it.c === 0, on = PT.wear === it.k || PT.bg === it.k, lock = it.s && st < it.s, perm = ptTab === "mac" || ptTab === "nen";
+      return '<button class="shop'.concat(on ? " on" : "", '" data-buy="').concat(ptTab, ".").concat(it.k, '"').concat(lock ? " disabled" : "", '><span class="fe">').concat(it.e, "</span><b>").concat(esc(it.n), "</b><small>").concat(lock ? "🔒 Khi " + STG[it.s].n.toLowerCase() : perm && own ? on ? ptTab === "mac" ? "Đang đội · chạm để bỏ" : "Đang dùng" : "Đã có · chạm để dùng" : "".concat(it.c, " 🪙 · ").concat(it.f ? "+" + it.f + " no" : "").concat(it.f && it.j ? ", " : "").concat(it.j ? "+" + it.j + " vui" : "").concat(perm ? "" : ""), "</small></button>");
+    }).join("");
+    const alb = ALB.map((a) => '<div class="alb"><b>'.concat(a.n, " <small>").concat(a.s.filter((s) => PT.stk[s]).length, "/").concat(a.s.length, "</small></b><div>").concat(a.s.map((s) => '<span class="'.concat(PT.stk[s] ? "got" : "", '">').concat(PT.stk[s] ? s : "?", "</span>")).join(""), "</div></div>")).join("");
+    const nb = 2 - (PT.buy[td] || 0);
+    box.innerHTML = '<div class="phome"><div class="pstage bg-'.concat(bg.k, '"><div class="pdec">').concat(bg.d.map((d, i) => '<span style="--i:'.concat(i, '">').concat(d, "</span>")).join(""), '</div>\n  <div class="pbub" id="ptBub">').concat(esc(ptSay2()), '</div><button class="petb st').concat(st).concat(PT.food < 30 || PT.joy < 30 ? " sad" : "", '" id="ptTap" aria-label="Chạm vào thú cưng"><span class="pe">').concat(ptEmoji2(), "</span>").concat(w && st > 0 ? '<span class="pw">'.concat(w.e, "</span>") : "").concat(st >= 4 ? '<span class="paura">✨</span>' : "", '</button><span class="pfly" id="ptFly"></span></div>\n  <div class="pinfo"><div class="pname"><b>').concat(esc(PT.name || "Thú cưng"), '</b><span class="mut">').concat(STG[st].n, "</span></div>\n   ").concat(bar("🍖 No bụng", PT.food, "#ff7a45")).concat(bar("😊 Vui vẻ", PT.joy, "#e8457c")).concat(bar(nx ? "⭐ Lớn lên" : "⭐ Đã lớn hết cỡ", nx ? (PT.xp - STG[st].x) / (nx.x - STG[st].x) * 100 : 100, "#2bb673"), '\n   <div class="pstat"><span>🪙 <b>').concat(PT.coin, "</b> xu</span><span>🔥 <b>").concat(PT.streak.d === td || PT.streak.d === ymdOf2(Date.now() - 864e5) ? PT.streak.n : 0, "</b> ngày</span><span>📒 <b>").concat(nS, "</b>/").concat(STKN, "</span></div>\n   ").concat(nx ? '<p class="mut pnx">Còn '.concat(nx.x - PT.xp, " xu học tập nữa để ").concat(esc(PT.name || "bạn ấy"), " thành “").concat(nx.n, "”.</p>") : "", '</div></div>\n  <div class="subnav ptabs">').concat([["an", "🍎 Đồ ăn"], ["choi", "⚽ Đồ chơi"], ["mac", "🎀 Trang phục"], ["nen", "🖼️ Phông nền"], ["stk", "📒 Sticker"]].map(([k, n]) => '<button data-ptt="'.concat(k, '"').concat(k === ptTab ? ' class="on"' : "", ">").concat(n, "</button>")).join(""), "</div>\n  ").concat(ptTab === "stk" ? '<div class="albs">'.concat(alb, '</div><p class="mut">Mỗi ngày học đầu tiên và mỗi bài được từ 2 sao trở lên sẽ nhận 1 sticker. Đủ một bộ được thưởng 30 xu.</p>') : '<div class="shops">'.concat(items3, "</div>"), '\n  <details class="more pearn"><summary>Cách kiếm xu và luật nuôi</summary><ul>\n   <li>Bài Toán, Tiếng Anh: mỗi câu đúng 1 xu, thêm 2 xu cho mỗi sao.</li><li>Nghe một truyện hoặc đồng dao: 3 xu. Bài học mầm non đánh dấu đã học: 10 xu. Hoạt động cùng bố mẹ: 5 xu. Chơi trò chơi từ 1 phút: 2 xu (tối đa 5 lần một ngày).</li>\n   <li>Học liên tục 3, 7, 14, 30 ngày được thưởng thêm 10, 25, 50, 100 xu.</li><li>Lâu không học, bạn ấy sẽ đói và buồn dần nhưng không bao giờ bị ốm hay mất đi.</li>\n   <li>Khi hết giờ chơi trên máy, bé có thể đổi 15 xu lấy thêm 5 phút, tối đa 2 lần một ngày').concat(nb < 2 ? " (hôm nay còn ".concat(Math.max(0, nb), " lần)") : "", ". Bố mẹ đặt giờ chơi ở mục Trò chơi.</li></ul>\n   ").concat(PT.log.length ? '<b>Gần đây</b><ul class="plog">'.concat(PT.log.slice(0, 8).map((l) => "<li>".concat(new Date(l[0]).toLocaleDateString("vi-VN"), " · ").concat(esc(l[1]), " · +").concat(l[2], " 🪙</li>")).join(""), "</ul>") : "", "</details>");
+  }, ptAnim2 = function(e) {
+    const f = $("#ptFly");
+    if (!f) return;
+    f.textContent = e;
+    f.classList.remove("go");
+    void f.offsetWidth;
+    f.classList.add("go");
+    const p = $("#ptTap");
+    if (p) {
+      p.classList.remove("hop");
+      void p.offsetWidth;
+      p.classList.add("hop");
+    }
+  }, ptBuy2 = function(id) {
+    const [t, k] = id.split("."), it = SHOP[t].find((x) => x.k === k);
+    if (!it) return;
+    const perm = t === "mac" || t === "nen", own = PT.own.includes(k) || it.c === 0;
+    if (perm && own) {
+      if (t === "mac") PT.wear = PT.wear === k ? "" : k;
+      else PT.bg = k;
+      ptSave();
+      petRender2();
+      chime2(true);
+      return;
+    }
+    if (ptStage2() === 0 && !perm) {
+      $("#ptBub").textContent = "Mình còn trong trứng! Bé học thêm để mình nở nhé.";
+      return;
+    }
+    if (PT.coin < it.c) {
+      $("#ptBub").textContent = "Cần ".concat(it.c, " xu, bé đang có ").concat(PT.coin, " xu. Làm thêm một bài nhé!");
+      chime2(false);
+      return;
+    }
+    PT.coin -= it.c;
+    if (perm) {
+      PT.own.push(k);
+      if (t === "mac") PT.wear = k;
+      else PT.bg = k;
+    } else {
+      PT.food = Math.min(100, PT.food + (it.f || 0));
+      PT.joy = Math.min(100, PT.joy + (it.j || 0));
+    }
+    ptSave();
+    petRender2();
+    chime2(true);
+    if (!perm) {
+      ptAnim2(it.e);
+      $("#ptBub").textContent = it.f ? "Ngon quá! Cảm ơn bé!" : "Vui quá! Chơi nữa đi!";
+    }
+  }, petRest2 = function() {
+    const b = $("#restBuy");
+    if (!b) return;
+    const td = today(), n = 2 - (PT.buy[td] || 0);
+    b.hidden = !PT.sp || n <= 0;
+    b.disabled = PT.coin < 15;
+    b.innerHTML = "🪙 Đổi 15 xu lấy thêm 5 phút <small>(".concat(PT.coin, " xu · còn ").concat(n, " lần)</small>");
   };
-  var fromV1 = fromV12, bkDump = bkDump2, persist = persist2, queue = queue2, writeErr = writeErr2, note = note2, setMs = setMs2, setDone = setDone2, saveProfile = saveProfile2, saveScreen = saveScreen2, resolveNames = resolveNames2, who = who2, birth = birth2, ageMonths = ageMonths2, ageLabel = ageLabel2, band = band2, pool = pool3, hash = hash2, picks = picks2, doneRec = doneRec2, weekCount = weekCount2, actCard = actCard2, domPct = domPct2, drawFlower = drawFlower2, renderLib = renderLib2, fmtD = fmtD2, msReport = msReport2, renderMs = renderMs2, renderFeed = renderFeed2, renderScreen = renderScreen2, render = render2, route = route2, vScore = vScore2, pickVoice = pickVoice2, renderVoice = renderVoice2, webSay = webSay2, unlockAudio = unlockAudio2, clipUrl = clipUrl2, playClip = playClip2, say = say2, sayDev = sayDev2, chime = chime2, apples = apples2, items = items2, renderGames = renderGames2, renderPC = renderPC2, placePrompt = placePrompt2, custom = custom2, initPaint = initPaint2, initTrace = initTrace2, pool2 = pool22, initGhep = initGhep2, initLat = initLat2, playNote = playNote2, stopDemo = stopDemo2, initDan = initDan2, prog = prog2, mark = mark2, burst = burst2, hit = hit2, curMonth = curMonth2, themeOf = themeOf2, quarterOf = quarterOf2, tvAgeOk = tvAgeOk2, themeList = themeList2, rot = rot2, active = active2, slotAgeOk = slotAgeOk2, markBad = markBad2, mix = mix2, allVideos = allVideos2, catOf = catOf2, catItems = catItems2, hocItems = hocItems2, phimAll = phimAll2, phimItems = phimItems2, kidItems = kidItems2, vidsFor = vidsFor2, msVids = msVids2, openPick = openPick2, lvAuto = lvAuto2, renderPath = renderPath2, setHocSub = setHocSub2, actVids = actVids2, renderPhim = renderPhim2, monthItems = monthItems2, checkThumbs = checkThumbs2, ytId = ytId2, thumb = thumb2, renderVideos = renderVideos2, pinDlg = pinDlg2, loadYT = loadYT2, endScreen = endScreen2, ytCmd = ytCmd2, vFail = vFail2, vUi = vUi2, related = related2, renderRel = renderRel2, vToggle = vToggle2, initVideo = initVideo2, cols = cols2, shuffle = shuffle2, layout = layout2, setPrompt = setPrompt2, round = round2, tap = tap2, fmt = fmt2, startPlay = startPlay2, hideCurVideo = hideCurVideo2, stopPlay = stopPlay2, holdBtn = holdBtn2, avHtml = avHtml2, kidLbl = kidLbl2, pfSync = pfSync2, avShow = avShow2, kidsRender = kidsRender2, kidGo = kidGo2, kidAdd = kidAdd2, nOpts = nOpts2, MQ = MQ2, oSet = oSet2, viNum = viNum2, clockSvg = clockSvg2, enSay = enSay2, enQ = enQ2, qzOpen = qzOpen2, qzClose = qzClose2, quiz = quiz2, qzNext = qzNext2, qzAns = qzAns2, qzEnd = qzEnd2, flash = flash2, fcAll = fcAll2, readOpen = readOpen2, readPlay = readPlay2, trCards = trCards2, dayPick = dayPick2, thRender = thRender2;
+  var fromV1 = fromV12, bkDump = bkDump2, persist = persist2, queue = queue2, writeErr = writeErr2, note = note2, setMs = setMs2, setDone = setDone2, saveProfile = saveProfile2, saveScreen = saveScreen2, resolveNames = resolveNames2, who = who2, birth = birth2, ageMonths = ageMonths2, ageLabel = ageLabel2, band = band2, pool = pool3, hash = hash2, picks = picks2, doneRec = doneRec2, weekCount = weekCount2, actCard = actCard2, domPct = domPct2, drawFlower = drawFlower2, renderLib = renderLib2, fmtD = fmtD2, msReport = msReport2, renderMs = renderMs2, renderFeed = renderFeed2, renderScreen = renderScreen2, render = render2, route = route2, vScore = vScore2, pickVoice = pickVoice2, renderVoice = renderVoice2, webSay = webSay2, unlockAudio = unlockAudio2, clipUrl = clipUrl2, playClip = playClip2, say = say2, sayDev = sayDev2, chime = chime2, apples = apples2, items = items2, renderGames = renderGames2, renderPC = renderPC2, placePrompt = placePrompt2, custom = custom2, initPaint = initPaint2, initTrace = initTrace2, pool2 = pool22, initGhep = initGhep2, initLat = initLat2, playNote = playNote2, stopDemo = stopDemo2, initDan = initDan2, prog = prog2, mark = mark2, burst = burst2, hit = hit2, curMonth = curMonth2, themeOf = themeOf2, quarterOf = quarterOf2, tvAgeOk = tvAgeOk2, themeList = themeList2, rot = rot2, active = active2, slotAgeOk = slotAgeOk2, markBad = markBad2, mix = mix2, allVideos = allVideos2, catOf = catOf2, catItems = catItems2, hocItems = hocItems2, phimAll = phimAll2, phimItems = phimItems2, kidItems = kidItems2, vidsFor = vidsFor2, msVids = msVids2, openPick = openPick2, lvAuto = lvAuto2, renderPath = renderPath2, setHocSub = setHocSub2, actVids = actVids2, renderPhim = renderPhim2, monthItems = monthItems2, checkThumbs = checkThumbs2, ytId = ytId2, thumb = thumb2, renderVideos = renderVideos2, pinDlg = pinDlg2, loadYT = loadYT2, endScreen = endScreen2, ytCmd = ytCmd2, vFail = vFail2, vUi = vUi2, related = related2, renderRel = renderRel2, vToggle = vToggle2, initVideo = initVideo2, cols = cols2, shuffle = shuffle2, layout = layout2, setPrompt = setPrompt2, round = round2, tap = tap2, fmt = fmt2, startPlay = startPlay2, hideCurVideo = hideCurVideo2, stopPlay = stopPlay2, holdBtn = holdBtn2, avHtml = avHtml2, kidLbl = kidLbl2, pfSync = pfSync2, avShow = avShow2, kidsRender = kidsRender2, kidGo = kidGo2, kidAdd = kidAdd2, nOpts = nOpts2, MQ = MQ2, oSet = oSet2, viNum = viNum2, clockSvg = clockSvg2, enSay = enSay2, enQ = enQ2, qzOpen = qzOpen2, qzClose = qzClose2, quiz = quiz2, qzNext = qzNext2, qzAns = qzAns2, qzEnd = qzEnd2, flash = flash2, fcAll = fcAll2, readOpen = readOpen2, readPlay = readPlay2, trCards = trCards2, dayPick = dayPick2, thRender = thRender2, ymdOf = ymdOf2, ptStage = ptStage2, ptDecay = ptDecay2, ptToast = ptToast2, newSticker = newSticker2, petEarn = petEarn2, ptEmoji = ptEmoji2, ptChip = ptChip2, ptSay = ptSay2, petRender = petRender2, ptAnim = ptAnim2, ptBuy = ptBuy2, petRest = petRest2;
   const DOM = { tho: "Vận động thô", tinh: "Vận động tinh", ngon: "Ngôn ngữ", nhan: "Nhận thức", camxuc: "Cảm xúc – xã hội", tulap: "Tự lập" };
   const DK = Object.keys(DOM);
   const A = [
@@ -5187,7 +5769,10 @@ body.qzon {
       else {
         const id = lk + "." + uk;
         if (H[id]) delete H[id];
-        else H[id] = today();
+        else {
+          H[id] = today();
+          setTimeout(() => petEarn2(10, "Bài học", "l" + id, 0, true), 300);
+        }
         hSave();
         renderPath2();
       }
@@ -5515,15 +6100,19 @@ body.qzon {
     ALIAS["hoat-dong"] = "toan";
     ALIAS["moc-phat-trien"] = "ho-so";
   } else GROUPS.hoc.push(["truyen", "📖 Truyện"]);
+  VIEWS.push("thu-cung");
+  ROUTES["thu-cung"] = ["choi", "thu-cung"];
+  GROUPS.choi = [["thu-cung", "🐾 Thú cưng"], ["be-choi", "🎮 Trò chơi"]];
+  ALIAS.choi = "thu-cung";
   for (const g in lastIn) if (!ROUTES[lastIn[g]] || !(GROUPS[g] || []).some((t) => t[0] === lastIn[g])) delete lastIn[g];
   let avSel = KID.av || "🐣";
   $("#plv").addEventListener("change", () => {
     $("#pgradeL").hidden = $("#plv").value !== "th";
   });
   $("#avs").addEventListener("click", (e) => {
-    const b = e.target.closest("[data-av]");
+    const b = e.target.closest("[data-avp]");
     if (b) {
-      avSel = b.dataset.av;
+      avSel = b.dataset.avp;
       avShow2();
     }
   });
@@ -5567,7 +6156,7 @@ body.qzon {
         return;
       }
       const sfx = id === "k1" ? "" : "@" + id;
-      ["be-lon-moi-ngay-v2", "be-lon-moi-ngay-v1", "be-lon-moi-ngay-hoc-v1"].forEach((b) => {
+      ["be-lon-moi-ngay-v2", "be-lon-moi-ngay-v1", "be-lon-moi-ngay-hoc-v1", "be-pet"].forEach((b) => {
         try {
           localStorage.removeItem(b + sfx);
         } catch (x) {
@@ -5952,7 +6541,7 @@ body.qzon {
       quiz2(QZ.title, QZ.key, QZ.gen);
       return;
     }
-    if (t.closest("#qzX,#qzDone")) {
+    if (t.closest("#qzX,#qzDone,#qzPet")) {
       qzClose2();
       return;
     }
@@ -5962,8 +6551,101 @@ body.qzon {
   });
   pfSync2();
   kidsRender2();
-  thRender2();
   window.__th = { QZ, MATH, enQ: enQ2, ENT };
+  const PLS = "be-pet" + KS;
+  let PT = {};
+  try {
+    PT = JSON.parse(localStorage.getItem(PLS) || "{}") || {};
+  } catch (e) {
+  }
+  PT = Object.assign({ sp: "", name: "", xp: 0, coin: 0, food: 70, joy: 70, t: Date.now(), own: [], wear: "", bg: "vuon", stk: {}, got: {}, streak: { d: "", n: 0 }, buy: {}, log: [] }, PT);
+  const ptSave = () => {
+    try {
+      localStorage.setItem(PLS, JSON.stringify(PT));
+    } catch (e) {
+    }
+  };
+  const SP = [{ k: "meo", n: "Mèo", e: "🐱" }, { k: "cho", n: "Cún", e: "🐶" }, { k: "tho", n: "Thỏ", e: "🐰" }, { k: "panda", n: "Gấu trúc", e: "🐼" }, { k: "rong", n: "Rồng", e: "🐲" }, { k: "kylan", n: "Kỳ lân", e: "🦄" }, { k: "ga", n: "Gà con", e: "🐥" }, { k: "canhcut", n: "Cánh cụt", e: "🐧" }];
+  const STG = [{ x: 0, n: "Quả trứng" }, { x: 10, n: "Em bé" }, { x: 60, n: "Lớn dần" }, { x: 200, n: "Trưởng thành" }, { x: 500, n: "Siêu sao" }];
+  const SHOP = {
+    an: [{ k: "tao", e: "🍎", n: "Táo", c: 3, f: 15 }, { k: "carot", e: "🥕", n: "Cà rốt", c: 3, f: 15 }, { k: "ca", e: "🐟", n: "Cá", c: 6, f: 30 }, { k: "com", e: "🍙", n: "Cơm nắm", c: 6, f: 30 }, { k: "sua", e: "🥛", n: "Sữa", c: 5, f: 25 }, { k: "banh", e: "🍰", n: "Bánh kem", c: 10, f: 40, j: 15 }],
+    choi: [{ k: "bong", e: "⚽", n: "Quả bóng", c: 4, j: 20 }, { k: "bay", e: "🎈", n: "Bóng bay", c: 5, j: 25 }, { k: "yoyo", e: "🪀", n: "Yo-yo", c: 7, j: 30 }, { k: "gau", e: "🧸", n: "Gấu bông", c: 8, j: 35 }, { k: "dieu", e: "🪁", n: "Thả diều", c: 10, j: 45 }],
+    mac: [{ k: "no", e: "🎀", n: "Nơ xinh", c: 20 }, { k: "luoi", e: "🧢", n: "Mũ lưỡi trai", c: 25 }, { k: "kinh", e: "🕶️", n: "Kính râm", c: 25 }, { k: "aothuat", e: "🎩", n: "Mũ ảo thuật", c: 30 }, { k: "hoa", e: "🌼", n: "Hoa cài", c: 15 }, { k: "totnghiep", e: "🎓", n: "Mũ tốt nghiệp", c: 50, s: 2 }, { k: "vuongmien", e: "👑", n: "Vương miện", c: 60, s: 3 }],
+    nen: [{ k: "vuon", e: "🌳", n: "Khu vườn", c: 0, d: ["🌳", "🌷", "🦋"] }, { k: "bien", e: "🏖️", n: "Bãi biển", c: 30, d: ["🌴", "🐚", "⛵"] }, { k: "tuyet", e: "⛄", n: "Xứ tuyết", c: 30, d: ["⛄", "❄️", "🌲"] }, { k: "vutru", e: "🚀", n: "Vũ trụ", c: 50, d: ["🪐", "⭐", "🚀"] }, { k: "laudai", e: "🏰", n: "Lâu đài", c: 60, d: ["🏰", "🌈", "✨"] }]
+  };
+  const ALB = [
+    { k: "dv", n: "Động vật", s: ["🦁", "🐯", "🐘", "🦒", "🦓", "🐒", "🐧", "🐢", "🦋", "🐙", "🦈", "🦜"] },
+    { k: "xe", n: "Xe cộ", s: ["🚗", "🚕", "🚌", "🚑", "🚒", "🚓", "🚜", "🛵", "🚲", "🚂", "🛩️", "🚁"] },
+    { k: "an", n: "Đồ ăn", s: ["🍌", "🍉", "🍇", "🍓", "🍕", "🍔", "🍦", "🍩", "🍪", "🧁", "🍭", "🥝"] },
+    { k: "vt", n: "Vũ trụ, thời tiết", s: ["🌞", "🌙", "⭐", "🪐", "☄️", "🌍", "🛸", "👽", "🌈", "⚡", "❄️", "🔥"] }
+  ];
+  const STKN = ALB.reduce((n, a) => n + a.s.length, 0);
+  const LINES = ["Học giỏi quá! Mình thương bé lắm!", "Hôm nay mình học gì thế?", "Mình thích được bé chơi cùng!", "Bé làm bài Toán đi, mình cổ vũ nè!", "Yêu bé nhiều!", "Mình muốn nghe truyện cơ!"];
+  let ptTab = "an", ptPend = "";
+  document.addEventListener("click", (e) => {
+    const t = e.target;
+    let b;
+    if (b = t.closest("[data-sp]")) {
+      ptPend = b.dataset.sp;
+      const nm = $("#ptName") ? $("#ptName").value : "";
+      petRender2();
+      $("#ptName").value = nm;
+      return;
+    }
+    if (t.closest("#ptAdopt")) {
+      if (!ptPend) return;
+      PT.sp = ptPend;
+      PT.name = ($("#ptName").value || "").trim() || SP.find((x) => x.k === ptPend).n;
+      PT.t = Date.now();
+      ptSave();
+      petRender2();
+      chime2(true);
+      return;
+    }
+    if (b = t.closest("[data-ptt]")) {
+      ptTab = b.dataset.ptt;
+      petRender2();
+      return;
+    }
+    if (b = t.closest("[data-buy]")) {
+      ptBuy2(b.dataset.buy);
+      return;
+    }
+    if (t.closest("#ptTap")) {
+      const p = $("#ptTap");
+      p.classList.remove("hop");
+      void p.offsetWidth;
+      p.classList.add("hop");
+      $("#ptBub").textContent = ptSay2();
+      PT.joy = Math.min(100, PT.joy + 1);
+      ptSave();
+      return;
+    }
+    if (t.closest("#restBuy")) {
+      const td = today();
+      if (PT.coin < 15 || (PT.buy[td] || 0) >= 2) return;
+      PT.coin -= 15;
+      PT.buy[td] = (PT.buy[td] || 0) + 1;
+      ptSave();
+      ptChip2();
+      $("#rest").classList.remove("on");
+      startPlay2(P.g, P.vid);
+      P.left = 300;
+      $("#clock").textContent = fmt2(300);
+      return;
+    }
+  });
+  setInterval(() => {
+    if (!document.hidden && location.hash === "#thu-cung") {
+      ptDecay2();
+      ptSave();
+    }
+  }, 6e4);
+  window.addEventListener("hashchange", () => {
+    if (location.hash === "#thu-cung") petRender2();
+  });
+  petRender2();
+  thRender2();
   route2();
   render2();
   initDb();

@@ -15,14 +15,15 @@ if(KTH){ROUTES['toan']=['hoc','toan'];ROUTES['tieng-anh']=['hoc','tieng-anh'];RO
  ALIAS.hoc='toan';ALIAS['hoc-truc-tuyen']='toan';ALIAS.bome='ho-so';ALIAS['bai-hoc']='toan';ALIAS['hoat-dong']='toan';ALIAS['moc-phat-trien']='ho-so';
 }
 else GROUPS.hoc.push(['truyen','📖 Truyện']);
+VIEWS.push('thu-cung');ROUTES['thu-cung']=['choi','thu-cung'];GROUPS.choi=[['thu-cung','🐾 Thú cưng'],['be-choi','🎮 Trò chơi']];ALIAS.choi='thu-cung';
 for(const g in lastIn)if(!ROUTES[lastIn[g]]||!(GROUPS[g]||[]).some(t=>t[0]===lastIn[g]))delete lastIn[g];
 
 /* ----- hồ sơ: cấp học, lớp, ảnh đại diện ----- */
 let avSel=KID.av||'🐣';
 function pfSync(){$('#plv').value=KID.lv||'mn';$('#pgrade').value=String(KID.grade||2);$('#pgradeL').hidden=$('#plv').value!=='th';avShow()}
-function avShow(){$('#avNow').innerHTML=avHtml({av:avSel},'av big');$('#avs').innerHTML=AVS.map(a=>`<button type="button" data-av="${a}"${a===avSel?' class="on"':''}>${a}</button>`).join('')}
+function avShow(){$('#avNow').innerHTML=avHtml({av:avSel},'av big');$('#avs').innerHTML=AVS.map(a=>`<button type="button" data-avp="${a}"${a===avSel?' class="on"':''}>${a}</button>`).join('')}
 $('#plv').addEventListener('change',()=>{$('#pgradeL').hidden=$('#plv').value!=='th'});
-$('#avs').addEventListener('click',e=>{const b=e.target.closest('[data-av]');if(b){avSel=b.dataset.av;avShow()}});
+$('#avs').addEventListener('click',e=>{const b=e.target.closest('[data-avp]');if(b){avSel=b.dataset.avp;avShow()}});
 $('#avFile').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const r=new FileReader();
  r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),m=Math.min(im.width,im.height);
   x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,128,128);avSel=c.toDataURL('image/jpeg',.82);avShow()};im.src=r.result};r.readAsDataURL(f)});
@@ -36,7 +37,7 @@ let delArm='';
 document.addEventListener('click',e=>{const g=e.target.closest('[data-kgo]');if(g){kidGo(g.dataset.kgo);return}
  const d=e.target.closest('[data-kdel]');if(d){const id=d.dataset.kdel,k=KR.list.find(x=>x.id===id);
   if(delArm!==id){delArm=id;d.textContent='Bấm lần nữa để xoá';setTimeout(()=>{if(delArm===id){delArm='';kidsRender()}},4000);return}
-  const sfx=id==='k1'?'':'@'+id;['be-lon-moi-ngay-v2','be-lon-moi-ngay-v1','be-lon-moi-ngay-hoc-v1'].forEach(b=>{try{localStorage.removeItem(b+sfx)}catch(x){}});
+  const sfx=id==='k1'?'':'@'+id;['be-lon-moi-ngay-v2','be-lon-moi-ngay-v1','be-lon-moi-ngay-hoc-v1','be-pet'].forEach(b=>{try{localStorage.removeItem(b+sfx)}catch(x){}});
   KR.list=KR.list.filter(x=>x!==k);if(KR.cur===id){kidGo(KR.list[0].id);return}kidsSave();delArm='';kidsRender();return}
  if(e.target.closest('#kidAdd,#kidAdd2')){kidAdd();return}
  if(e.target.closest('#kid')){kidsRender();$('#kidDlg').hidden=false;return}
@@ -143,14 +144,14 @@ function qzNext(){if(QZ.i>=QZ.n)return qzEnd();let q;for(let t=0;t<20;t++){q=QZ.
 function qzAns(b){if(QZ.lock)return;QZ.lock=true;const q=QZ.cur,ok=b.dataset.qo===q.a;b.classList.add(ok?'ok':'bad');
  if(ok)QZ.ok++;else $('#qzB').querySelectorAll('[data-qo]').forEach(x=>{if(x.dataset.qo===q.a)x.classList.add('ok')});
  chime(ok);if(q.en&&ok)setTimeout(()=>enSay(q.en),350);QZ.i++;setTimeout(qzNext,ok?1100:2000)}
-function qzEnd(){const st=QZ.ok>=9?3:QZ.ok>=7?2:QZ.ok>=5?1:0;if(st>(H[QZ.key]||0)){H[QZ.key]=st;hSave()}
- $('#qzP').textContent='';$('#qzB').innerHTML=`<div class="qend"><div class="qstars">${'⭐'.repeat(st)||'💪'}</div><h2>${st===3?'Xuất sắc!':st===2?'Giỏi lắm!':st===1?'Khá lắm!':'Cố lên nào!'}</h2><p>Đúng ${QZ.ok}/${QZ.n} câu</p>
+function qzEnd(){const st=QZ.ok>=9?3:QZ.ok>=7?2:QZ.ok>=5?1:0;if(st>(H[QZ.key]||0)){H[QZ.key]=st;hSave()}const earn=QZ.ok?petEarn(QZ.ok+st*2,QZ.key.indexOf('en.')===0?'Tiếng Anh':'Toán',null,0,st>=2):0;
+ $('#qzP').textContent='';$('#qzB').innerHTML=`<div class="qend"><div class="qstars">${'⭐'.repeat(st)||'💪'}</div><h2>${st===3?'Xuất sắc!':st===2?'Giỏi lắm!':st===1?'Khá lắm!':'Cố lên nào!'}</h2><p>Đúng ${QZ.ok}/${QZ.n} câu${earn?` · <b>+${earn} 🪙</b>`:''}</p>${PT.sp&&earn?`<p><a href="#thu-cung" id="qzPet">${ptEmoji()} Cho ${esc(PT.name)} ăn</a></p>`:''}
  <div class="qendb"><button class="btn" id="qzAgain">Làm lại</button><button class="btn ghost" id="qzDone">Xong</button></div></div>`;if(st)chime(true)}
 function flash(T){qzOpen(T.e+' '+T.n,`<div class="fctop"><button class="btn" id="fcAll">▶ Nghe tất cả</button><button class="btn ghost" data-enq="${T.k}">✏️ Luyện tập</button></div><div class="fcs">${T.w.map(w=>`<button class="fc" data-en="${esc(w[0])}"><span class="fe">${w[1]}</span><b>${esc(w[0])}</b><small>${esc(w[2])}</small></button>`).join('')}</div>`)}
 function fcAll(){const tok=QZ.tok,bs=[...$('#qzB').querySelectorAll('.fc')];let i=0;const go=()=>{if(QZ.tok!==tok||i>=bs.length){bs.forEach(b=>b.classList.remove('on'));AEL.onended=null;return}
  bs.forEach(b=>b.classList.remove('on'));const b=bs[i++];b.classList.add('on');b.scrollIntoView({block:'nearest',behavior:'smooth'});AEL.onended=()=>setTimeout(go,500);enSay(b.dataset.en)};go()}
 /* ----- truyện, đồng dao ----- */
-function readOpen(it,rh){H['tr.'+it.k]=1;hSave();qzOpen(it.e+' '+it.n,`<div class="rd${rh?' rh':''}"><div class="rdtop"><span class="rde">${it.e}</span><h2>${esc(it.n)}</h2><button class="btn" id="rdPlay">▶ Nghe ${rh?'đồng dao':'kể chuyện'}</button></div>
+function readOpen(it,rh){H['tr.'+it.k]=1;hSave();setTimeout(()=>petEarn(3,rh?'Đồng dao':'Truyện','tr'+it.k,0),1500);qzOpen(it.e+' '+it.n,`<div class="rd${rh?' rh':''}"><div class="rdtop"><span class="rde">${it.e}</span><h2>${esc(it.n)}</h2><button class="btn" id="rdPlay">▶ Nghe ${rh?'đồng dao':'kể chuyện'}</button></div>
  ${it.p.map((p,i)=>`<p data-rp="${i}">${esc(p)}</p>`).join('')}<p class="mut rdh">Chạm vào một đoạn để nghe lại đoạn đó.</p></div>`);QZ.rd=it;QZ.tok++}
 function readPlay(from){const it=QZ.rd,tok=++QZ.tok,ps=[...$('#qzB').querySelectorAll('[data-rp]')];let i=from==null?-1:from;$('#rdPlay').textContent='⏸ Dừng';$('#rdPlay').dataset.on='1';
  const stop=()=>{ps.forEach(p=>p.classList.remove('on'));const b=$('#rdPlay');if(b){b.textContent='▶ Nghe lại';delete b.dataset.on}AEL.onended=null};
@@ -173,7 +174,8 @@ function thRender(){
  const g=KID.grade||2,m=dayPick(MATH[g],x=>'toan.'+g+'.'+x.k),T=dayPick(ENT,x=>'en.'+x.k),st=dayPick(STORIES.concat(RHYMES),x=>'tr.'+x.k);
  let tot=0;for(const k in H)if(/^(toan|en)\./.test(k))tot+=H[k];
  $('#thHi').innerHTML=`${avHtml(KID)} Chào ${esc(KID.name||'bé')}!`;$('#thSub').textContent=`Lớp ${g} · Đã có ${tot} ⭐`;
- $('#thToday').innerHTML=`<div class="thc" style="--c:#3a86ff"><span class="fe">🔢</span><small>Toán hôm nay</small><b>${esc(m.n)}</b>${stars(H['toan.'+g+'.'+m.k])}<button class="btn" data-mq="${g}.${m.k}">Làm 10 câu</button></div>
+ $('#thToday').innerHTML=`<a class="thc" href="#thu-cung" style="--c:#9b5de5;text-decoration:none;color:inherit"><span class="fe">${PT.sp?ptEmoji():'🥚'}</span><small>Thú cưng</small><b>${PT.sp?esc(PT.name)+' · '+PT.coin+' 🪙':'Nhận nuôi một bạn thú cưng'}</b><span class="mut">${PT.sp?(PT.food<30?'Đang đói, học bài để mua đồ ăn nhé!':PT.joy<30?'Đang buồn, chơi với bạn ấy nhé!':'Học bài để có xu nuôi bạn ấy'):'Học bài được xu để nuôi'}</span><span class="btn ghost">Thăm ${PT.sp?'bạn ấy':'ngay'}</span></a>
+ <div class="thc" style="--c:#3a86ff"><span class="fe">🔢</span><small>Toán hôm nay</small><b>${esc(m.n)}</b>${stars(H['toan.'+g+'.'+m.k])}<button class="btn" data-mq="${g}.${m.k}">Làm 10 câu</button></div>
  <div class="thc" style="--c:#e8457c"><span class="fe">${T.e}</span><small>Tiếng Anh hôm nay</small><b>${esc(T.n)}</b>${stars(H['en.'+T.k])}<div class="skb"><button class="btn ghost" data-fc="${T.k}">🃏 Thẻ từ</button><button class="btn" data-enq="${T.k}">✏️ Luyện</button></div></div>
  <div class="thc" style="--c:#2bb673"><span class="fe">${st.e}</span><small>${RHYMES.includes(st)?'Đồng dao':'Truyện'} hôm nay</small><b>${esc(st.n)}</b><button class="btn" data-tr="${st.k}">▶ Nghe</button></div>
  <a class="thc" href="#video" style="--c:#f2a900;text-decoration:none;color:inherit"><span class="fe">🎬</span><small>Xem</small><b>Video học Toán, Tiếng Anh, Khoa học</b><span class="btn ghost">Mở video</span></a>`}
@@ -190,6 +192,6 @@ document.addEventListener('click',e=>{const t=e.target;let b;
  if(b=t.closest('#rdPlay')){if(b.dataset.on){QZ.tok++;try{AEL.pause()}catch(x){}AEL.onended=null;b.textContent='▶ Nghe tiếp';delete b.dataset.on;$('#qzB').querySelectorAll('[data-rp]').forEach(p=>p.classList.remove('on'))}else readPlay();return}
  if(b=t.closest('[data-rp]')){readPlay(+b.dataset.rp);return}
  if(t.closest('#qzAgain')){quiz(QZ.title,QZ.key,QZ.gen);return}
- if(t.closest('#qzX,#qzDone')){qzClose();return}});
+ if(t.closest('#qzX,#qzDone,#qzPet')){qzClose();return}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#qz').hidden)qzClose()});
-pfSync();kidsRender();thRender();window.__th={QZ,MATH,enQ,ENT};
+pfSync();kidsRender();window.__th={QZ,MATH,enQ,ENT};
