@@ -3031,6 +3031,123 @@ body.qzon {
   flex: none;
   white-space: nowrap;
 }
+.kwbox {
+  width: min(460px, 100%);
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  gap: 12px;
+}
+.kwbox h2 {
+  margin: 0;
+  font-family: "Baloo 2", sans-serif;
+  font-size: 28px;
+}
+.kwbox label {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+}
+.kwbox input {
+  font-size: 18px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: var(--bg);
+  color: inherit;
+  min-height: 48px;
+}
+.kwbox input.err {
+  border-color: #ff5a5f;
+}
+.kwlv > span,
+.kwgr > span,
+.kwav > span {
+  font-weight: 600;
+  display: block;
+  margin-bottom: 6px;
+}
+.kwlv > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.kwlv button {
+  border: 3px solid var(--line);
+  border-radius: 18px;
+  background: var(--bg);
+  padding: 12px 8px;
+  display: grid;
+  gap: 2px;
+  color: inherit;
+}
+.kwlv button b {
+  font-size: 18px;
+}
+.kwlv button small {
+  color: var(--mut);
+}
+.kwlv button.on,
+.kwgr button.on,
+#kwAv button.on {
+  border-color: #3a86ff;
+  background: #eaf2ff;
+}
+.kwgr > div {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.kwgr button {
+  flex: 1;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+  min-height: 44px;
+  font-weight: 700;
+  color: inherit;
+}
+#kwAv {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+#kwAv button {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 2px solid var(--line);
+  background: var(--bg);
+  font-size: 24px;
+  padding: 0;
+}
+.kwgo {
+  font-size: 18px;
+  min-height: 52px;
+  background: #2bb673;
+}
+.linkbtn {
+  border: 0;
+  background: none;
+  color: var(--mut);
+  text-decoration: underline;
+  font-size: 15px;
+  padding: 8px 4px;
+  min-height: 40px;
+}
+@media (orientation: portrait) {
+  #play.vrot {
+    inset: auto;
+    top: 0;
+    left: 0;
+    width: 100vh;
+    height: 100vw;
+    transform: rotate(90deg) translateY(-100%);
+    transform-origin: top left;
+  }
+}
+#play.vrot .vctl {
+  bottom: max(12px, env(safe-area-inset-bottom, 0px));
+}
 </style>
 <script>window.addEventListener("error", function(e) {
   try {
@@ -3234,7 +3351,17 @@ body.qzon {
  </section>
 </main>
 <div id="qz" hidden role="dialog" aria-label="Làm bài"><div class="qtop"><button class="btn ghost" id="qzX">✕ Đóng</button><b id="qzT"></b><span id="qzP"></span></div><div class="qwrap" id="qzB"></div></div>
-<div class="pin" id="kidDlg" hidden><div class="pinbox kdlg"><h3>Ai đang dùng?</h3><div id="kidDlgL" class="kpl"></div><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn ghost" id="kidAdd2" type="button">➕ Thêm bé</button><button class="btn ghost" id="kidDlgX" type="button">Đóng</button></div></div></div>
+<div class="pin" id="kw" hidden><div class="pinbox kwbox" role="dialog" aria-labelledby="kwT">
+ <h2 id="kwT"></h2><p class="mut" id="kwSub" style="margin:-6px 0 0"></p>
+ <label>Tên gọi ở nhà của bé<input id="kwName" maxlength="40" placeholder="Ví dụ: Bin" autocomplete="off"></label>
+ <label>Ngày sinh<input type="date" id="kwBirth" min="2010-01-01"></label>
+ <div class="kwlv"><span>Bé đang học</span><div><button type="button" data-kwl="mn"><b>🧸 Mầm non</b><small>2 đến 6 tuổi</small></button><button type="button" data-kwl="th"><b>🎒 Tiểu học</b><small>6 đến 11 tuổi</small></button></div></div>
+ <div class="kwgr" id="kwGr" hidden></div>
+ <div class="kwav"><span>Chọn hình đại diện</span><div id="kwAv"></div></div>
+ <button class="btn kwgo" id="kwGo" type="button"></button>
+ <div style="display:flex;justify-content:space-between;gap:8px"><button class="linkbtn" id="kwSkip" type="button">Để sau</button><button class="linkbtn" id="kwX" type="button">Đóng</button></div>
+</div></div>
+<div class="pin" id="kidDlg" hidden><div class="pinbox kdlg"><h3>Ai đang dùng?</h3><div id="kidDlgL" class="kpl"></div><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn ghost" id="kidEdit" type="button">✏️ Sửa hồ sơ</button><button class="btn ghost" id="kidAdd2" type="button">➕ Thêm bé</button><button class="btn ghost" id="kidDlgX" type="button">Đóng</button></div></div></div>
 
 <div class="pin" id="vPick" hidden><div class="pinbox vpickbox"><div class="head"><h3 id="vPickT"></h3><button class="btn ghost" type="button" id="vPickX">Đóng</button></div><p class="mut" id="vPickN" style="margin:0 0 10px"></p><div class="vg" id="vPickG"></div></div></div>
 <div id="play" role="dialog" aria-label="Góc bé chơi">
@@ -4440,17 +4567,26 @@ body.qzon {
       }
     };
     $("#vFs").onclick = () => {
-      const el = $("#play");
-      try {
-        if (document.fullscreenElement) {
-          document.exitFullscreen();
-          $("#play").classList.toggle("vplay", bigPref);
-        } else {
-          el.requestFullscreen();
-          $("#play").classList.add("vplay");
+      const el = $("#play"), fsOk = el.requestFullscreen && document.fullscreenEnabled && !/iPhone|iPod/.test(navigator.userAgent);
+      if (el.classList.contains("vrot") || document.fullscreenElement) {
+        el.classList.remove("vrot");
+        try {
+          document.fullscreenElement && document.exitFullscreen();
+        } catch (e) {
         }
-      } catch (e) {
+        el.classList.toggle("vplay", bigPref);
+        return;
       }
+      el.classList.add("vplay");
+      if (fsOk) {
+        el.requestFullscreen().then(() => {
+          try {
+            screen.orientation.lock("landscape").catch(() => {
+            });
+          } catch (e) {
+          }
+        }).catch(() => el.classList.add("vrot"));
+      } else el.classList.add("vrot");
     };
   }, cols2 = function(n) {
     const w = innerWidth, h = innerHeight - 170;
@@ -4586,6 +4722,7 @@ body.qzon {
       pinDlg2();
     }
   }, stopPlay2 = function() {
+    $("#play").classList.remove("vrot");
     if (P.g && P.g !== "video" && P.t0 && Date.now() - P.t0 > 6e4) {
       P.t0 = 0;
       setTimeout(() => petEarn2(2, "Trò chơi", null, 5), 400);
@@ -4672,9 +4809,56 @@ body.qzon {
     location.hash = hash3 || "#hom-nay";
     location.reload();
   }, kidAdd2 = function() {
-    const id = "k" + Date.now().toString(36);
-    KR.list.push({ id, name: "", birth: "", lv: "th", grade: 2, av: AVS[KR.list.length % AVS.length] });
-    kidGo2(id, "#ho-so");
+    kwOpen2("add");
+  }, kwOpen2 = function(mode) {
+    const k = mode === "add" ? { name: "", birth: "", lv: "mn", grade: 2, av: AVS[KR.list.length % AVS.length] } : KID;
+    KW = { mode, name: k.name || "", birth: k.birth || "", lv: k.lv || "mn", grade: k.grade || 2, av: k.av || "🐣" };
+    $("#kidDlg").hidden = true;
+    $("#kwT").textContent = mode === "first" ? "Chào mừng bố mẹ! 👋" : mode === "add" ? "Thêm bé" : "Sửa hồ sơ bé";
+    $("#kwSub").textContent = mode === "first" ? "Cho app biết vài điều về bé để gợi ý bài học, video và trò chơi đúng tuổi." : "Mỗi bé có tiến độ học, sao và thú cưng riêng.";
+    $("#kwName").value = KW.name;
+    $("#kwBirth").value = KW.birth;
+    $("#kwBirth").max = today();
+    $("#kwSkip").hidden = mode !== "first";
+    kwDraw2();
+    $("#kw").hidden = false;
+  }, kwDraw2 = function() {
+    document.querySelectorAll("[data-kwl]").forEach((b) => b.classList.toggle("on", b.dataset.kwl === KW.lv));
+    $("#kwGr").hidden = KW.lv !== "th";
+    $("#kwGr").innerHTML = "<span>Bé học lớp mấy?</span><div>" + [1, 2, 3, 4, 5].map((g) => '<button type="button" data-kwg="'.concat(g, '"').concat(g === KW.grade ? ' class="on"' : "", ">Lớp ").concat(g, "</button>")).join("") + "</div>";
+    $("#kwAv").innerHTML = AVS.map((a) => '<button type="button" data-kwa="'.concat(a, '"').concat(a === KW.av ? ' class="on"' : "", ">").concat(a, "</button>")).join("");
+    $("#kwGo").textContent = KW.mode === "first" ? "Bắt đầu thôi!" : KW.mode === "add" ? "Thêm bé" : "Lưu";
+  }, kwSave2 = function() {
+    KW.name = $("#kwName").value.trim();
+    KW.birth = $("#kwBirth").value;
+    if (!KW.name) {
+      $("#kwName").focus();
+      $("#kwName").classList.add("err");
+      return;
+    }
+    const v = { name: KW.name, birth: KW.birth, lv: KW.lv, grade: KW.grade, av: KW.av };
+    if (KW.mode === "add") {
+      const id = "k" + Date.now().toString(36);
+      KR.list.push(Object.assign({ id }, v));
+      kidGo2(id, KW.lv === "th" ? "#toan" : "#hom-nay");
+      return;
+    }
+    const lv0 = KID.lv;
+    Object.assign(KID, v);
+    kidsSave();
+    S.profile.name = v.name;
+    S.profile.birth = v.birth;
+    saveProfile2();
+    $("#kw").hidden = true;
+    if (v.lv !== lv0) {
+      location.hash = v.lv === "th" ? "#toan" : "#hom-nay";
+      location.reload();
+      return;
+    }
+    avSel = v.av;
+    pfSync2();
+    kidsRender2();
+    render2();
   }, nOpts2 = function(ans, spread, dec) {
     const s = /* @__PURE__ */ new Set([ans]);
     let t = 0;
@@ -5059,7 +5243,7 @@ body.qzon {
     const l = songItems2();
     $("#sGrid").innerHTML = l.slice(0, sShown).map((x, i) => '<button class="vt" data-sv="'.concat(i, '">').concat(thumb2(x[0]), "<span>").concat(esc(x[2].split(/\s[|♫★]\s?/)[0]), "</span></button>")).join("") + (l.length > sShown ? '<button class="btn ghost vmore" id="sMore">Xem thêm bài hát (còn '.concat(l.length - sShown, ")</button>") : "");
   };
-  var fromV1 = fromV12, bkDump = bkDump2, persist = persist2, queue = queue2, writeErr = writeErr2, note = note2, setMs = setMs2, setDone = setDone2, saveProfile = saveProfile2, saveScreen = saveScreen2, resolveNames = resolveNames2, who = who2, birth = birth2, ageMonths = ageMonths2, ageLabel = ageLabel2, band = band2, pool = pool3, hash = hash2, picks = picks2, doneRec = doneRec2, weekCount = weekCount2, actCard = actCard2, domPct = domPct2, drawFlower = drawFlower2, renderLib = renderLib2, fmtD = fmtD2, msReport = msReport2, renderMs = renderMs2, renderFeed = renderFeed2, renderScreen = renderScreen2, render = render2, route = route2, vScore = vScore2, pickVoice = pickVoice2, renderVoice = renderVoice2, webSay = webSay2, unlockAudio = unlockAudio2, clipUrl = clipUrl2, playClip = playClip2, say = say2, sayDev = sayDev2, chime = chime2, apples = apples2, items = items2, renderGames = renderGames2, renderPC = renderPC2, placePrompt = placePrompt2, custom = custom2, initPaint = initPaint2, initTrace = initTrace2, pool2 = pool22, initGhep = initGhep2, initLat = initLat2, playNote = playNote2, stopDemo = stopDemo2, initDan = initDan2, prog = prog2, mark = mark2, burst = burst2, hit = hit2, curMonth = curMonth2, themeOf = themeOf2, quarterOf = quarterOf2, tvAgeOk = tvAgeOk2, themeList = themeList2, rot = rot2, active = active2, slotAgeOk = slotAgeOk2, markBad = markBad2, mix = mix2, allVideos = allVideos2, catOf = catOf2, catItems = catItems2, hocItems = hocItems2, phimAll = phimAll2, phimItems = phimItems2, kidItems = kidItems2, vidsFor = vidsFor2, msVids = msVids2, openPick = openPick2, lvAuto = lvAuto2, renderPath = renderPath2, setHocSub = setHocSub2, actVids = actVids2, renderPhim = renderPhim2, monthItems = monthItems2, checkThumbs = checkThumbs2, ytId = ytId2, thumb = thumb2, renderVideos = renderVideos2, pinDlg = pinDlg2, loadYT = loadYT2, endScreen = endScreen2, ytCmd = ytCmd2, vFail = vFail2, vUi = vUi2, related = related2, renderRel = renderRel2, vToggle = vToggle2, initVideo = initVideo2, cols = cols2, shuffle = shuffle2, layout = layout2, setPrompt = setPrompt2, round = round2, tap = tap2, fmt = fmt2, startPlay = startPlay2, hideCurVideo = hideCurVideo2, stopPlay = stopPlay2, holdBtn = holdBtn2, avHtml = avHtml2, kidLbl = kidLbl2, pfSync = pfSync2, avShow = avShow2, kidsRender = kidsRender2, kidGo = kidGo2, kidAdd = kidAdd2, nOpts = nOpts2, MQ = MQ2, oSet = oSet2, viNum = viNum2, clockSvg = clockSvg2, enSay = enSay2, enQ = enQ2, qzOpen = qzOpen2, qzClose = qzClose2, quiz = quiz2, qzNext = qzNext2, qzAns = qzAns2, qzEnd = qzEnd2, flash = flash2, fcAll = fcAll2, readOpen = readOpen2, readPlay = readPlay2, trCards = trCards2, dayPick = dayPick2, thRender = thRender2, ymdOf = ymdOf2, ptStage = ptStage2, ptDecay = ptDecay2, ptToast = ptToast2, newSticker = newSticker2, petEarn = petEarn2, ptEmoji = ptEmoji2, ptChip = ptChip2, ptSay = ptSay2, petRender = petRender2, ptAnim = ptAnim2, ptBuy = ptBuy2, petRest = petRest2, songItems = songItems2, renderSongs = renderSongs2;
+  var fromV1 = fromV12, bkDump = bkDump2, persist = persist2, queue = queue2, writeErr = writeErr2, note = note2, setMs = setMs2, setDone = setDone2, saveProfile = saveProfile2, saveScreen = saveScreen2, resolveNames = resolveNames2, who = who2, birth = birth2, ageMonths = ageMonths2, ageLabel = ageLabel2, band = band2, pool = pool3, hash = hash2, picks = picks2, doneRec = doneRec2, weekCount = weekCount2, actCard = actCard2, domPct = domPct2, drawFlower = drawFlower2, renderLib = renderLib2, fmtD = fmtD2, msReport = msReport2, renderMs = renderMs2, renderFeed = renderFeed2, renderScreen = renderScreen2, render = render2, route = route2, vScore = vScore2, pickVoice = pickVoice2, renderVoice = renderVoice2, webSay = webSay2, unlockAudio = unlockAudio2, clipUrl = clipUrl2, playClip = playClip2, say = say2, sayDev = sayDev2, chime = chime2, apples = apples2, items = items2, renderGames = renderGames2, renderPC = renderPC2, placePrompt = placePrompt2, custom = custom2, initPaint = initPaint2, initTrace = initTrace2, pool2 = pool22, initGhep = initGhep2, initLat = initLat2, playNote = playNote2, stopDemo = stopDemo2, initDan = initDan2, prog = prog2, mark = mark2, burst = burst2, hit = hit2, curMonth = curMonth2, themeOf = themeOf2, quarterOf = quarterOf2, tvAgeOk = tvAgeOk2, themeList = themeList2, rot = rot2, active = active2, slotAgeOk = slotAgeOk2, markBad = markBad2, mix = mix2, allVideos = allVideos2, catOf = catOf2, catItems = catItems2, hocItems = hocItems2, phimAll = phimAll2, phimItems = phimItems2, kidItems = kidItems2, vidsFor = vidsFor2, msVids = msVids2, openPick = openPick2, lvAuto = lvAuto2, renderPath = renderPath2, setHocSub = setHocSub2, actVids = actVids2, renderPhim = renderPhim2, monthItems = monthItems2, checkThumbs = checkThumbs2, ytId = ytId2, thumb = thumb2, renderVideos = renderVideos2, pinDlg = pinDlg2, loadYT = loadYT2, endScreen = endScreen2, ytCmd = ytCmd2, vFail = vFail2, vUi = vUi2, related = related2, renderRel = renderRel2, vToggle = vToggle2, initVideo = initVideo2, cols = cols2, shuffle = shuffle2, layout = layout2, setPrompt = setPrompt2, round = round2, tap = tap2, fmt = fmt2, startPlay = startPlay2, hideCurVideo = hideCurVideo2, stopPlay = stopPlay2, holdBtn = holdBtn2, avHtml = avHtml2, kidLbl = kidLbl2, pfSync = pfSync2, avShow = avShow2, kidsRender = kidsRender2, kidGo = kidGo2, kidAdd = kidAdd2, kwOpen = kwOpen2, kwDraw = kwDraw2, kwSave = kwSave2, nOpts = nOpts2, MQ = MQ2, oSet = oSet2, viNum = viNum2, clockSvg = clockSvg2, enSay = enSay2, enQ = enQ2, qzOpen = qzOpen2, qzClose = qzClose2, quiz = quiz2, qzNext = qzNext2, qzAns = qzAns2, qzEnd = qzEnd2, flash = flash2, fcAll = fcAll2, readOpen = readOpen2, readPlay = readPlay2, trCards = trCards2, dayPick = dayPick2, thRender = thRender2, ymdOf = ymdOf2, ptStage = ptStage2, ptDecay = ptDecay2, ptToast = ptToast2, newSticker = newSticker2, petEarn = petEarn2, ptEmoji = ptEmoji2, ptChip = ptChip2, ptSay = ptSay2, petRender = petRender2, ptAnim = ptAnim2, ptBuy = ptBuy2, petRest = petRest2, songItems = songItems2, renderSongs = renderSongs2;
   const DOM = { tho: "Vận động thô", tinh: "Vận động tinh", ngon: "Ngôn ngữ", nhan: "Nhận thức", camxuc: "Cảm xúc – xã hội", tulap: "Tự lập" };
   const DK = Object.keys(DOM);
   const A = [
@@ -6166,10 +6350,57 @@ body.qzon {
     };
     r.readAsDataURL(f);
   });
+  let KW = {};
+  $("#kwBirth").addEventListener("change", () => {
+    const b = $("#kwBirth").value;
+    if (!b) return;
+    const [y, m] = b.split("-").map(Number), n = /* @__PURE__ */ new Date(), a = (n.getFullYear() - y) * 12 + n.getMonth() + 1 - m;
+    if (a >= 72) {
+      KW.lv = "th";
+      KW.grade = Math.max(1, Math.min(5, Math.floor(a / 12) - 5));
+    } else KW.lv = "mn";
+    kwDraw2();
+  });
+  $("#kwName").addEventListener("input", () => $("#kwName").classList.remove("err"));
+  document.addEventListener("click", (e) => {
+    const t = e.target;
+    let b;
+    if (!t.closest("#kw")) return;
+    if (b = t.closest("[data-kwl]")) {
+      KW.lv = b.dataset.kwl;
+      kwDraw2();
+      return;
+    }
+    if (b = t.closest("[data-kwg]")) {
+      KW.grade = +b.dataset.kwg;
+      kwDraw2();
+      return;
+    }
+    if (b = t.closest("[data-kwa]")) {
+      KW.av = b.dataset.kwa;
+      kwDraw2();
+      return;
+    }
+    if (t.closest("#kwGo")) {
+      kwSave2();
+      return;
+    }
+    if (t.closest("#kwSkip,#kwX")) {
+      $("#kw").hidden = true;
+      try {
+        localStorage.setItem("be-kw-skip", "1");
+      } catch (x) {
+      }
+    }
+  });
   let delArm = "";
   document.addEventListener("click", (e) => {
     const g = e.target.closest("[data-kgo]");
     if (g) {
+      if (g.dataset.kgo === KID.id && g.closest("#kidDlg")) {
+        kwOpen2("edit");
+        return;
+      }
       kidGo2(g.dataset.kgo);
       return;
     }
@@ -6208,7 +6439,15 @@ body.qzon {
       kidAdd2();
       return;
     }
+    if (e.target.closest("#kidEdit")) {
+      kwOpen2("edit");
+      return;
+    }
     if (e.target.closest("#kid")) {
+      if (KR.list.length === 1 && !KID.name) {
+        kwOpen2("edit");
+        return;
+      }
       kidsRender2();
       $("#kidDlg").hidden = false;
       return;
@@ -6581,6 +6820,12 @@ body.qzon {
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && !$("#qz").hidden) qzClose2();
   });
+  let kwSk = "";
+  try {
+    kwSk = localStorage.getItem("be-kw-skip") || "";
+  } catch (x) {
+  }
+  if (KR.list.length === 1 && !KID.name && !KID.birth && !kwSk) setTimeout(() => kwOpen2("first"), 300);
   pfSync2();
   kidsRender2();
   window.__th = { QZ, MATH, enQ: enQ2, ENT };
