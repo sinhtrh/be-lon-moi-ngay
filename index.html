@@ -3020,6 +3020,17 @@ body.qzon {
 .restbuy small {
   font-weight: 500;
 }
+#sCats {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 6px;
+}
+#sCats button {
+  flex: none;
+  white-space: nowrap;
+}
 </style>
 <script>window.addEventListener("error", function(e) {
   try {
@@ -3191,6 +3202,11 @@ body.qzon {
   <div class="vcats" id="pCats" role="tablist" aria-label="Chọn phim"></div>
   <div class="vg" id="pGrid"></div>
  </section>
+ <section class="view" id="v-bai-hat">
+  <div class="head"><h2>Bài hát thiếu nhi</h2><span class="hact"><details class="info"><summary title="Giới thiệu" aria-label="Giới thiệu">i</summary><div class="ipop">Bài hát thiếu nhi Việt Nam quen thuộc, mỗi video là một bài lẻ, lấy từ kênh chính thức Kênh Thiếu Nhi BHMEDIA, Xuân Mai và POPS Kids. Thời gian xem tính chung với giới hạn giờ chơi.</div></details></span></div>
+  <div class="vcats" id="sCats" role="tablist" aria-label="Chọn chủ đề"></div>
+  <div class="vg" id="sGrid"></div>
+ </section>
  <section class="view" id="v-ho-so">
   <h2>Hồ sơ và cài đặt</h2>
   <form class="form" id="pf">
@@ -3278,6 +3294,7 @@ body.qzon {
 </script>
 <script src="aud.js"></script>
 <script src="videos.js"></script>
+<script src="songs.js"></script>
 <script>{
   let fromV12 = function(o) {
     const r = { profile: Object.assign({}, S.profile, o.profile || {}), ms: {}, done: {}, screen: o.screen || {} };
@@ -4285,6 +4302,11 @@ body.qzon {
     $("#play").classList.toggle("vpaused", !playing);
     if (b) b.innerHTML = playing ? '<svg viewBox="0 0 24 24" width="30" height="30"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg>' : '<svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>';
   }, related2 = function(it) {
+    if (it.song) {
+      const tg = it.song.split(","), ok = (window.KSONGS || []).filter((x) => x[0] !== it.id && !V.bad[x[0]]);
+      const a = shuffle2(ok.filter((x) => tg.some((t) => x[3].split(",").includes(t)))).concat(shuffle2(ok)).filter((x, i, l2) => l2.indexOf(x) === i).slice(0, 14);
+      return a.map((x) => ({ id: x[0], t: x[2], song: x[3] }));
+    }
     const me2 = LIB.find((x) => x[0] === it.id);
     const ws = String(it.t || "").toLowerCase().split(/[^0-9a-zà-ỹđ]+/i).filter((w) => w.length > 2);
     const cart = me2 && me2[3][0] === "f";
@@ -5027,8 +5049,17 @@ body.qzon {
     b.hidden = !PT.sp || n <= 0;
     b.disabled = PT.coin < 15;
     b.innerHTML = "🪙 Đổi 15 xu lấy thêm 5 phút <small>(".concat(PT.coin, " xu · còn ").concat(n, " lần)</small>");
+  }, songItems2 = function() {
+    const seed = (/* @__PURE__ */ new Date()).getDate() + curMonth2() * 31;
+    return (sCat ? VSONG.filter((x) => x[3].split(",").includes(sCat)) : mix2(VSONG, seed)).filter((x) => !V.bad[x[0]]);
+  }, renderSongs2 = function() {
+    const cnt = {};
+    VSONG.forEach((x) => x[3].split(",").forEach((k) => cnt[k] = (cnt[k] || 0) + 1));
+    $("#sCats").innerHTML = '<button data-scat=""'.concat(sCat ? "" : ' class="on"', ">Tất cả<small>").concat(VSONG.length, "</small></button>") + VSCAT.filter((c) => cnt[c[0]]).map((c) => '<button data-scat="'.concat(c[0], '"').concat(sCat === c[0] ? ' class="on"' : "", ">").concat(esc(c[1]), "<small>").concat(cnt[c[0]], "</small></button>")).join("");
+    const l = songItems2();
+    $("#sGrid").innerHTML = l.slice(0, sShown).map((x, i) => '<button class="vt" data-sv="'.concat(i, '">').concat(thumb2(x[0]), "<span>").concat(esc(x[2].split(/\s[|♫★]\s?/)[0]), "</span></button>")).join("") + (l.length > sShown ? '<button class="btn ghost vmore" id="sMore">Xem thêm bài hát (còn '.concat(l.length - sShown, ")</button>") : "");
   };
-  var fromV1 = fromV12, bkDump = bkDump2, persist = persist2, queue = queue2, writeErr = writeErr2, note = note2, setMs = setMs2, setDone = setDone2, saveProfile = saveProfile2, saveScreen = saveScreen2, resolveNames = resolveNames2, who = who2, birth = birth2, ageMonths = ageMonths2, ageLabel = ageLabel2, band = band2, pool = pool3, hash = hash2, picks = picks2, doneRec = doneRec2, weekCount = weekCount2, actCard = actCard2, domPct = domPct2, drawFlower = drawFlower2, renderLib = renderLib2, fmtD = fmtD2, msReport = msReport2, renderMs = renderMs2, renderFeed = renderFeed2, renderScreen = renderScreen2, render = render2, route = route2, vScore = vScore2, pickVoice = pickVoice2, renderVoice = renderVoice2, webSay = webSay2, unlockAudio = unlockAudio2, clipUrl = clipUrl2, playClip = playClip2, say = say2, sayDev = sayDev2, chime = chime2, apples = apples2, items = items2, renderGames = renderGames2, renderPC = renderPC2, placePrompt = placePrompt2, custom = custom2, initPaint = initPaint2, initTrace = initTrace2, pool2 = pool22, initGhep = initGhep2, initLat = initLat2, playNote = playNote2, stopDemo = stopDemo2, initDan = initDan2, prog = prog2, mark = mark2, burst = burst2, hit = hit2, curMonth = curMonth2, themeOf = themeOf2, quarterOf = quarterOf2, tvAgeOk = tvAgeOk2, themeList = themeList2, rot = rot2, active = active2, slotAgeOk = slotAgeOk2, markBad = markBad2, mix = mix2, allVideos = allVideos2, catOf = catOf2, catItems = catItems2, hocItems = hocItems2, phimAll = phimAll2, phimItems = phimItems2, kidItems = kidItems2, vidsFor = vidsFor2, msVids = msVids2, openPick = openPick2, lvAuto = lvAuto2, renderPath = renderPath2, setHocSub = setHocSub2, actVids = actVids2, renderPhim = renderPhim2, monthItems = monthItems2, checkThumbs = checkThumbs2, ytId = ytId2, thumb = thumb2, renderVideos = renderVideos2, pinDlg = pinDlg2, loadYT = loadYT2, endScreen = endScreen2, ytCmd = ytCmd2, vFail = vFail2, vUi = vUi2, related = related2, renderRel = renderRel2, vToggle = vToggle2, initVideo = initVideo2, cols = cols2, shuffle = shuffle2, layout = layout2, setPrompt = setPrompt2, round = round2, tap = tap2, fmt = fmt2, startPlay = startPlay2, hideCurVideo = hideCurVideo2, stopPlay = stopPlay2, holdBtn = holdBtn2, avHtml = avHtml2, kidLbl = kidLbl2, pfSync = pfSync2, avShow = avShow2, kidsRender = kidsRender2, kidGo = kidGo2, kidAdd = kidAdd2, nOpts = nOpts2, MQ = MQ2, oSet = oSet2, viNum = viNum2, clockSvg = clockSvg2, enSay = enSay2, enQ = enQ2, qzOpen = qzOpen2, qzClose = qzClose2, quiz = quiz2, qzNext = qzNext2, qzAns = qzAns2, qzEnd = qzEnd2, flash = flash2, fcAll = fcAll2, readOpen = readOpen2, readPlay = readPlay2, trCards = trCards2, dayPick = dayPick2, thRender = thRender2, ymdOf = ymdOf2, ptStage = ptStage2, ptDecay = ptDecay2, ptToast = ptToast2, newSticker = newSticker2, petEarn = petEarn2, ptEmoji = ptEmoji2, ptChip = ptChip2, ptSay = ptSay2, petRender = petRender2, ptAnim = ptAnim2, ptBuy = ptBuy2, petRest = petRest2;
+  var fromV1 = fromV12, bkDump = bkDump2, persist = persist2, queue = queue2, writeErr = writeErr2, note = note2, setMs = setMs2, setDone = setDone2, saveProfile = saveProfile2, saveScreen = saveScreen2, resolveNames = resolveNames2, who = who2, birth = birth2, ageMonths = ageMonths2, ageLabel = ageLabel2, band = band2, pool = pool3, hash = hash2, picks = picks2, doneRec = doneRec2, weekCount = weekCount2, actCard = actCard2, domPct = domPct2, drawFlower = drawFlower2, renderLib = renderLib2, fmtD = fmtD2, msReport = msReport2, renderMs = renderMs2, renderFeed = renderFeed2, renderScreen = renderScreen2, render = render2, route = route2, vScore = vScore2, pickVoice = pickVoice2, renderVoice = renderVoice2, webSay = webSay2, unlockAudio = unlockAudio2, clipUrl = clipUrl2, playClip = playClip2, say = say2, sayDev = sayDev2, chime = chime2, apples = apples2, items = items2, renderGames = renderGames2, renderPC = renderPC2, placePrompt = placePrompt2, custom = custom2, initPaint = initPaint2, initTrace = initTrace2, pool2 = pool22, initGhep = initGhep2, initLat = initLat2, playNote = playNote2, stopDemo = stopDemo2, initDan = initDan2, prog = prog2, mark = mark2, burst = burst2, hit = hit2, curMonth = curMonth2, themeOf = themeOf2, quarterOf = quarterOf2, tvAgeOk = tvAgeOk2, themeList = themeList2, rot = rot2, active = active2, slotAgeOk = slotAgeOk2, markBad = markBad2, mix = mix2, allVideos = allVideos2, catOf = catOf2, catItems = catItems2, hocItems = hocItems2, phimAll = phimAll2, phimItems = phimItems2, kidItems = kidItems2, vidsFor = vidsFor2, msVids = msVids2, openPick = openPick2, lvAuto = lvAuto2, renderPath = renderPath2, setHocSub = setHocSub2, actVids = actVids2, renderPhim = renderPhim2, monthItems = monthItems2, checkThumbs = checkThumbs2, ytId = ytId2, thumb = thumb2, renderVideos = renderVideos2, pinDlg = pinDlg2, loadYT = loadYT2, endScreen = endScreen2, ytCmd = ytCmd2, vFail = vFail2, vUi = vUi2, related = related2, renderRel = renderRel2, vToggle = vToggle2, initVideo = initVideo2, cols = cols2, shuffle = shuffle2, layout = layout2, setPrompt = setPrompt2, round = round2, tap = tap2, fmt = fmt2, startPlay = startPlay2, hideCurVideo = hideCurVideo2, stopPlay = stopPlay2, holdBtn = holdBtn2, avHtml = avHtml2, kidLbl = kidLbl2, pfSync = pfSync2, avShow = avShow2, kidsRender = kidsRender2, kidGo = kidGo2, kidAdd = kidAdd2, nOpts = nOpts2, MQ = MQ2, oSet = oSet2, viNum = viNum2, clockSvg = clockSvg2, enSay = enSay2, enQ = enQ2, qzOpen = qzOpen2, qzClose = qzClose2, quiz = quiz2, qzNext = qzNext2, qzAns = qzAns2, qzEnd = qzEnd2, flash = flash2, fcAll = fcAll2, readOpen = readOpen2, readPlay = readPlay2, trCards = trCards2, dayPick = dayPick2, thRender = thRender2, ymdOf = ymdOf2, ptStage = ptStage2, ptDecay = ptDecay2, ptToast = ptToast2, newSticker = newSticker2, petEarn = petEarn2, ptEmoji = ptEmoji2, ptChip = ptChip2, ptSay = ptSay2, petRender = petRender2, ptAnim = ptAnim2, ptBuy = ptBuy2, petRest = petRest2, songItems = songItems2, renderSongs = renderSongs2;
   const DOM = { tho: "Vận động thô", tinh: "Vận động tinh", ngon: "Ngôn ngữ", nhan: "Nhận thức", camxuc: "Cảm xúc – xã hội", tulap: "Tự lập" };
   const DK = Object.keys(DOM);
   const A = [
@@ -5388,7 +5419,7 @@ body.qzon {
   document.addEventListener("click", (e) => {
     if (e.target.closest("#msPrint")) msReport2();
   });
-  const VIEWS = ["hom-nay", "hoat-dong", "moc-phat-trien", "be-choi", "hoc-truc-tuyen", "phim-hoat-hinh", "ho-so"];
+  const VIEWS = ["bai-hat", "hom-nay", "hoat-dong", "moc-phat-trien", "be-choi", "hoc-truc-tuyen", "phim-hoat-hinh", "ho-so"];
   const ROUTES = {
     "hom-nay": ["hom-nay", "hom-nay"],
     "bai-hoc": ["hoc", "hoc-truc-tuyen", "path"],
@@ -5396,10 +5427,11 @@ body.qzon {
     "be-choi": ["choi", "be-choi"],
     "video": ["xem", "hoc-truc-tuyen", "vid"],
     "phim-hoat-hinh": ["xem", "phim-hoat-hinh"],
+    "bai-hat": ["xem", "bai-hat"],
     "moc-phat-trien": ["bome", "moc-phat-trien"],
     "ho-so": ["bome", "ho-so"]
   };
-  const GROUPS = { "hom-nay": [], hoc: [["bai-hoc", "📚 Bài học"], ["hoat-dong", "🧸 Hoạt động"]], choi: [], xem: [["video", "🎬 Video học"], ["phim-hoat-hinh", "🍿 Phim hoạt hình"]], bome: [["moc-phat-trien", "🌱 Mốc phát triển"], ["ho-so", "⚙️ Hồ sơ, cài đặt"]] };
+  const GROUPS = { "hom-nay": [], hoc: [["bai-hoc", "📚 Bài học"], ["hoat-dong", "🧸 Hoạt động"]], choi: [], xem: [["video", "🎬 Video học"], ["bai-hat", "🎵 Bài hát"], ["phim-hoat-hinh", "🍿 Phim"]], bome: [["moc-phat-trien", "🌱 Mốc phát triển"], ["ho-so", "⚙️ Hồ sơ, cài đặt"]] };
   const ALIAS = { "hoc-truc-tuyen": "bai-hoc", hoc: "bai-hoc", choi: "be-choi", xem: "video", bome: "moc-phat-trien" };
   let lastIn = {};
   try {
@@ -6646,6 +6678,32 @@ body.qzon {
   });
   petRender2();
   thRender2();
+  const VSONG = window.KSONGS || [], VSCAT = window.KSCATS || [];
+  let sCat = "", sShown = innerWidth < 700 ? 16 : 48;
+  document.addEventListener("click", (e) => {
+    const t = e.target;
+    let b;
+    if (b = t.closest("[data-scat]")) {
+      sCat = b.dataset.scat;
+      sShown = innerWidth < 700 ? 16 : 48;
+      renderSongs2();
+      return;
+    }
+    if (t.closest("#sMore")) {
+      sShown += VPG;
+      renderSongs2();
+      if (typeof checkThumbs2 === "function") checkThumbs2();
+      return;
+    }
+    if (b = t.closest("[data-sv]")) {
+      const x = songItems2()[+b.dataset.sv];
+      if (x) {
+        vSrc = "song";
+        startPlay2("video", { id: x[0], t: x[2], song: x[3] });
+      }
+    }
+  });
+  renderSongs2();
   route2();
   render2();
   initDb();

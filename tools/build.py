@@ -35,6 +35,7 @@ s = s.replace('</head>', head)
 s = s.replace('content="width=device-width, initial-scale=1"', 'content="width=device-width, initial-scale=1, viewport-fit=cover"',1)
 s=lower(s)
 open(os.path.join(out,'index.html'),'w',encoding='utf-8').write(s)
+if os.path.exists(os.path.join(src,'songs.js')): shutil.copy(os.path.join(src,'songs.js'), os.path.join(out,'songs.js'))
 _ov=os.path.join(out,'videos.js')
 if os.path.exists(_ov) and 'Tự cập nhật' in open(_ov,encoding='utf-8').read(300):
     shutil.copy(_ov, os.path.join(src,'videos.js'))  # giữ danh sách đã tự cập nhật trên GitHub
@@ -78,11 +79,11 @@ open(os.path.join(out,'manifest.webmanifest'),'w',encoding='utf-8').write('''{
 }
 ''')
 h=hashlib.sha1()
-for f in ['index.html','videos.js']+(['aud.js'] if aud else []): h.update(open(os.path.join(out,f),'rb').read())
+for f in ['index.html','videos.js','songs.js']+(['aud.js'] if aud else []): h.update(open(os.path.join(out,f),'rb').read())
 ver=h.hexdigest()[:10]
 open(os.path.join(out,'sw.js'),'w',encoding='utf-8').write('''// Bé lớn mỗi ngày: dùng được khi không có mạng
 const V='bl-%s';
-const CORE=['./','index.html','videos.js','aud.js','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
+const CORE=['./','index.html','videos.js','songs.js','aud.js','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
 const AUDIO=%s;
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE).then(()=>Promise.all(AUDIO.map(f=>c.add('a/'+f).catch(()=>{}))))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
