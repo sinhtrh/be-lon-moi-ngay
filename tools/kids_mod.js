@@ -15,7 +15,7 @@ if(KTH){ROUTES['toan']=['hoc','toan'];ROUTES['tieng-anh']=['hoc','tieng-anh'];RO
  ALIAS.hoc='toan';ALIAS['hoc-truc-tuyen']='toan';ALIAS.bome='ho-so';ALIAS['bai-hoc']='toan';ALIAS['hoat-dong']='toan';ALIAS['moc-phat-trien']='ho-so';
 }
 else GROUPS.hoc.push(['truyen','📖 Truyện']);
-VIEWS.push('thu-cung');ROUTES['thu-cung']=['choi','thu-cung'];GROUPS.choi=[['thu-cung','🐾 Thú cưng'],['be-choi','🎮 Trò chơi']];ALIAS.choi='thu-cung';
+VIEWS.push('thu-cung','tong-quan','lich');ROUTES['tong-quan']=['bome','tong-quan'];ROUTES['lich']=['bome','lich'];GROUPS.bome=KTH?[['tong-quan','📊 Tuần này'],['lich','📅 Lịch'],['ho-so','⚙️ Cài đặt']]:[['tong-quan','📊 Tuần này'],['lich','📅 Lịch'],['moc-phat-trien','🌱 Mốc'],['ho-so','⚙️ Cài đặt']];ALIAS.bome='tong-quan';ROUTES['thu-cung']=['choi','thu-cung'];GROUPS.choi=[['thu-cung','🐾 Thú cưng'],['be-choi','🎮 Trò chơi']];ALIAS.choi='thu-cung';
 for(const g in lastIn)if(!ROUTES[lastIn[g]]||!(GROUPS[g]||[]).some(t=>t[0]===lastIn[g]))delete lastIn[g];
 
 /* ----- hồ sơ: cấp học, lớp, ảnh đại diện ----- */

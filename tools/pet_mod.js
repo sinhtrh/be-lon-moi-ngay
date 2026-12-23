@@ -42,7 +42,7 @@ function petRender(){ptDecay();ptSave();ptChip();const box=$('#petBox');if(!box)
   <div class="adbar"><label>Đặt tên cho bạn ấy<input id="ptName" maxlength="20" placeholder="Ví dụ: Mochi"></label><button class="btn" id="ptAdopt"${ptPend?'':' disabled'}>${ptPend?'🥚 Nhận nuôi '+esc(SP.find(x=>x.k===ptPend).n):'👆 Chọn một bạn ở trên'}</button></div></div>`;return}
  const st=ptStage(),nx=STG[st+1],bg=SHOP.nen.find(x=>x.k===PT.bg)||SHOP.nen[0],w=SHOP.mac.find(x=>x.k===PT.wear),nS=Object.keys(PT.stk).length,td=today();
  const bar=(l,v,c)=>`<div class="pbar2"><span>${l}</span><div><i style="width:${Math.round(v)}%;background:${c}"></i></div></div>`;
- const items=ptTab==='stk'?'':SHOP[ptTab].map(it=>{const own=PT.own.includes(it.k)||it.c===0,on=PT.wear===it.k||PT.bg===it.k,lock=it.s&&st<it.s,perm=ptTab==='mac'||ptTab==='nen';
+ const items=ptTab==='stk'||ptTab==='qua'?'':SHOP[ptTab].map(it=>{const own=PT.own.includes(it.k)||it.c===0,on=PT.wear===it.k||PT.bg===it.k,lock=it.s&&st<it.s,perm=ptTab==='mac'||ptTab==='nen';
   return `<button class="shop${on?' on':''}" data-buy="${ptTab}.${it.k}"${lock?' disabled':''}><span class="fe">${it.e}</span><b>${esc(it.n)}</b><small>${lock?'🔒 Khi '+STG[it.s].n.toLowerCase():perm&&own?(on?(ptTab==='mac'?'Đang đội · chạm để bỏ':'Đang dùng'):'Đã có · chạm để dùng'):`${it.c} 🪙 · ${it.f?'+'+it.f+' no':''}${it.f&&it.j?', ':''}${it.j?'+'+it.j+' vui':''}${perm?'':''}`}</small></button>`}).join('');
  const alb=ALB.map(a=>`<div class="alb"><b>${a.n} <small>${a.s.filter(s=>PT.stk[s]).length}/${a.s.length}</small></b><div>${a.s.map(s=>`<span class="${PT.stk[s]?'got':''}">${PT.stk[s]?s:'?'}</span>`).join('')}</div></div>`).join('');
  const nb=2-(PT.buy[td]||0);
@@ -52,8 +52,8 @@ function petRender(){ptDecay();ptSave();ptChip();const box=$('#petBox');if(!box)
    ${bar('🍖 No bụng',PT.food,'#ff7a45')}${bar('😊 Vui vẻ',PT.joy,'#e8457c')}${bar(nx?'⭐ Lớn lên':'⭐ Đã lớn hết cỡ',nx?(PT.xp-STG[st].x)/(nx.x-STG[st].x)*100:100,'#2bb673')}
    <div class="pstat"><span>🪙 <b>${PT.coin}</b> xu</span><span>🔥 <b>${PT.streak.d===td||PT.streak.d===ymdOf(Date.now()-864e5)?PT.streak.n:0}</b> ngày</span><span>📒 <b>${nS}</b>/${STKN}</span></div>
    ${nx?`<p class="mut pnx">Còn ${nx.x-PT.xp} xu học tập nữa để ${esc(PT.name||'bạn ấy')} thành “${nx.n}”.</p>`:''}</div></div>
-  <div class="subnav ptabs">${[['an','🍎 Đồ ăn'],['choi','⚽ Đồ chơi'],['mac','🎀 Trang phục'],['nen','🖼️ Phông nền'],['stk','📒 Sticker']].map(([k,n])=>`<button data-ptt="${k}"${k===ptTab?' class="on"':''}>${n}</button>`).join('')}</div>
-  ${ptTab==='stk'?`<div class="albs">${alb}</div><p class="mut">Mỗi ngày học đầu tiên và mỗi bài được từ 2 sao trở lên sẽ nhận 1 sticker. Đủ một bộ được thưởng 30 xu.</p>`:`<div class="shops">${items}</div>`}
+  <div class="subnav ptabs">${[['an','🍎 Đồ ăn'],['choi','⚽ Đồ chơi'],['mac','🎀 Trang phục'],['nen','🖼️ Phông nền'],['stk','📒 Sticker'],['qua','🎁 Đổi quà']].map(([k,n])=>`<button data-ptt="${k}"${k===ptTab?' class="on"':''}>${n}</button>`).join('')}</div>
+  <div class="ptab-body">${ptTab==='qua'?rwdHtml():ptTab==='stk'?`<div class="albs">${alb}</div><p class="mut">Mỗi ngày học đầu tiên và mỗi bài được từ 2 sao trở lên sẽ nhận 1 sticker. Đủ một bộ được thưởng 30 xu.</p>`:`<div class="shops">${items}</div>`}</div>
   <details class="more pearn"><summary>Cách kiếm xu và luật nuôi</summary><ul>
    <li>Bài Toán, Tiếng Anh: mỗi câu đúng 1 xu, thêm 2 xu cho mỗi sao.</li><li>Nghe một truyện hoặc đồng dao: 3 xu. Bài học mầm non đánh dấu đã học: 10 xu. Hoạt động cùng bố mẹ: 5 xu. Chơi trò chơi từ 1 phút: 2 xu (tối đa 5 lần một ngày).</li>
    <li>Học liên tục 3, 7, 14, 30 ngày được thưởng thêm 10, 25, 50, 100 xu.</li><li>Lâu không học, bạn ấy sẽ đói và buồn dần nhưng không bao giờ bị ốm hay mất đi.</li>
