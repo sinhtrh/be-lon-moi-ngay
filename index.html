@@ -3745,6 +3745,63 @@ body {
 .lcform[hidden] {
   display: none;
 }
+.qrev {
+  text-align: left;
+  background: #fff4f4;
+  border-radius: 16px;
+  padding: 10px 12px;
+  display: grid;
+  gap: 6px;
+  margin: 6px 0 4px;
+  max-width: 420px;
+  width: 100%;
+}
+.qrev > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  border-top: 1px dashed #f0c8c8;
+  padding-top: 6px;
+  font-size: 16px;
+}
+.qrev i {
+  font-style: normal;
+  font-weight: 800;
+  color: #1a8a55;
+}
+.sk.nx {
+  position: relative;
+  border: 2px solid #3a86ff;
+  background: #eef4ff;
+}
+.nxb {
+  position: absolute;
+  top: -10px;
+  left: 12px;
+  background: #3a86ff;
+  color: #fff;
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 10px;
+  padding: 1px 8px;
+}
+.qrev span,
+.qrev span * {
+  font-size: 18px !important;
+  line-height: 1.3 !important;
+  margin: 0 !important;
+}
+.qrev i {
+  font-size: 18px;
+}
+.qendb {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.qendb .btn {
+  white-space: nowrap;
+}
 </style>
 <script>window.addEventListener("error", function(e) {
   try {
@@ -5549,8 +5606,8 @@ body {
     } catch (e) {
     }
     thRender2();
-  }, quiz2 = function(title, key, gen) {
-    Object.assign(QZ, { title, key, gen, i: 0, ok: 0, n: 10, lock: false });
+  }, quiz2 = function(title, key, gen, n) {
+    Object.assign(QZ, { title, key, gen, i: 0, ok: 0, n: n || 10, lock: false, wrong: [] });
     QZ.tok = (QZ.tok || 0) + 1;
     qzOpen2(title);
     qzNext2();
@@ -5574,6 +5631,7 @@ body {
     if (!ok) {
       q.miss = (q.miss || 0) + 1;
       chime2(false);
+      if (q.miss === 1) QZ.wrong.push(q);
       if (q.miss >= 2) {
         QZ.lock = true;
         $("#qzB").querySelectorAll("[data-qo]").forEach((x) => {
@@ -5597,7 +5655,23 @@ body {
     }, 350);
     QZ.i++;
     setTimeout(qzNext2, 1400);
+  }, qzReview2 = function() {
+    const L = QZ.wrong.map((q) => Object.assign({}, q, { miss: 0, o: shuffle2(q.o.slice()) }));
+    let j = 0;
+    const k = QZ.key;
+    quiz2("Ôn lại câu sai", null, () => L[j++ % L.length], L.length);
+    QZ.revOf = k;
   }, qzEnd2 = function() {
+    if (!QZ.key) {
+      const all = QZ.ok === QZ.n;
+      $("#qzP").textContent = "";
+      $("#qzB").innerHTML = '<div class="qend"><div class="qstars">'.concat(all ? "🌟" : "💪", "</div><h2>").concat(all ? "Bé đã sửa hết câu sai!" : "Gần được rồi!", "</h2><p>Đúng ").concat(QZ.ok, "/").concat(QZ.n, ' câu ôn lại</p><div class="qendb">').concat(QZ.wrong.length ? '<button class="btn" id="qzRev">🔁 Ôn tiếp ' + QZ.wrong.length + " câu</button>" : "", '<button class="btn ghost" id="qzDone">Xong</button></div></div>');
+      if (all) {
+        chime2(true);
+        say2("Giỏi quá!");
+      }
+      return;
+    }
     const st = QZ.ok >= 9 ? 3 : QZ.ok >= 7 ? 2 : QZ.ok >= 5 ? 1 : 0;
     if (st > (H[QZ.key] || 0)) {
       H[QZ.key] = st;
@@ -5606,7 +5680,7 @@ body {
     dayMark2(QZ.key.indexOf("en.") === 0 ? "en" : "toan");
     const earn = QZ.ok ? petEarn2(QZ.ok + st * 2, QZ.key.indexOf("en.") === 0 ? "Tiếng Anh" : "Toán", null, 0, st >= 2) : 0;
     $("#qzP").textContent = "";
-    $("#qzB").innerHTML = '<div class="qend"><div class="qstars">'.concat("⭐".repeat(st) || "💪", "</div><h2>").concat(st === 3 ? "Xuất sắc!" : st === 2 ? "Giỏi lắm!" : st === 1 ? "Khá lắm!" : "Cố lên nào!", "</h2><p>Đúng ").concat(QZ.ok, "/").concat(QZ.n, " câu").concat(earn ? " · <b>+".concat(earn, " 🪙</b>") : "", "</p>").concat(PT.sp && earn ? '<p><a href="#thu-cung" id="qzPet">'.concat(ptEmoji2(), " Cho ").concat(esc(PT.name), " ăn</a></p>") : "", '\n <div class="qendb"><button class="btn" id="qzAgain">Làm lại</button><button class="btn ghost" id="qzDone">Xong</button></div></div>');
+    $("#qzB").innerHTML = '<div class="qend"><div class="qstars">'.concat("⭐".repeat(st) || "💪", "</div><h2>").concat(st === 3 ? "Xuất sắc!" : st === 2 ? "Giỏi lắm!" : st === 1 ? "Khá lắm!" : "Cố lên nào!", "</h2><p>Đúng ").concat(QZ.ok, "/").concat(QZ.n, " câu").concat(earn ? " · <b>+".concat(earn, " 🪙</b>") : "", "</p>").concat(PT.sp && earn ? '<p><a href="#thu-cung" id="qzPet">'.concat(ptEmoji2(), " Cho ").concat(esc(PT.name), " ăn</a></p>") : "", "\n ").concat(QZ.wrong.length ? '<div class="qrev"><b>Câu bé làm sai, đáp án đúng:</b>'.concat(QZ.wrong.slice(0, 10).map((q) => "<div><span>".concat(q.q, "</span><i>").concat(esc(q.a), "</i></div>")).join(""), "</div>") : "", '\n <div class="qendb">').concat(QZ.wrong.length ? '<button class="btn" id="qzRev">🔁 Ôn lại ' + QZ.wrong.length + " câu sai</button>" : "", '<button class="btn').concat(QZ.wrong.length ? " ghost" : "", '" id="qzAgain">Làm lại</button><button class="btn ghost" id="qzDone">Xong</button></div></div>');
     if (st) chime2(true);
   }, flash2 = function(T) {
     qzOpen2(T.e + " " + T.n, '<div class="fctop"><button class="btn" id="fcAll">▶ Nghe tất cả</button><button class="btn ghost" data-enq="'.concat(T.k, '">✏️ Luyện tập</button></div><div class="fcs">').concat(T.w.map((w) => '<button class="fc" data-en="'.concat(esc(w[0]), '"><span class="fe">').concat(w[1], "</span><b>").concat(esc(w[0]), "</b><small>").concat(esc(w[2]), "</small></button>")).join(""), "</div>"));
@@ -5672,6 +5746,8 @@ body {
   }, trCards2 = function() {
     const L = trTab === "tr" ? STORIES : RHYMES;
     return L.map((it) => '<button class="trc'.concat(H["tr." + it.k] ? " seen" : "", '" data-tr="').concat(it.k, '"><span class="fe">').concat(it.e, "</span><b>").concat(esc(it.n), "</b><small>").concat(trTab === "tr" ? it.p.length + " đoạn" : it.p.length + " câu").concat(H["tr." + it.k] ? " · đã nghe" : "", "</small></button>")).join("");
+  }, nextSkill2 = function(g) {
+    return MATH[g].find((x) => (H["toan." + g + "." + x.k] || 0) < 2) || MATH[g].find((x) => (H["toan." + g + "." + x.k] || 0) < 3) || MATH[g][(/* @__PURE__ */ new Date()).getDate() % MATH[g].length];
   }, dayPick2 = function(list, key) {
     const d = /* @__PURE__ */ new Date(), seed = d.getFullYear() * 400 + d.getMonth() * 31 + d.getDate();
     const todo = list.filter((x) => (H[key(x)] || 0) < 3);
@@ -5679,17 +5755,18 @@ body {
     return l[seed % l.length];
   }, thRender2 = function() {
     $("#toanG").innerHTML = [1, 2, 3, 4, 5].map((g2) => '<button data-tg="'.concat(g2, '"').concat(g2 === thG ? ' class="on"' : "", ">Lớp ").concat(g2, "</button>")).join("");
-    $("#toanList").innerHTML = MATH[thG].map((m2) => '<div class="sk"><span class="fe">'.concat(m2.e, "</span><div><b>").concat(esc(m2.n), "</b>").concat(stars(H["toan." + thG + "." + m2.k]), '</div><button class="btn" data-mq="').concat(thG, ".").concat(m2.k, '">Làm bài</button></div>')).join("");
+    const nx = nextSkill2(thG);
+    $("#toanList").innerHTML = MATH[thG].map((m2) => '<div class="sk'.concat(m2 === nx ? " nx" : "", '">').concat(m2 === nx ? '<em class="nxb">👉 Bài tiếp theo</em>' : "", '<span class="fe">').concat(m2.e, "</span><div><b>").concat(esc(m2.n), "</b>").concat(stars(H["toan." + thG + "." + m2.k]), '</div><button class="btn" data-mq="').concat(thG, ".").concat(m2.k, '">Làm bài</button></div>')).join("");
     $("#enList").innerHTML = ENT.map((T2) => '<div class="sk"><span class="fe">'.concat(T2.e, "</span><div><b>").concat(esc(T2.n), '</b><small class="mut">').concat(T2.w.length, " từ</small>").concat(stars(H["en." + T2.k]), '</div><div class="skb"><button class="btn ghost" data-fc="').concat(T2.k, '">🃏 Thẻ từ</button><button class="btn" data-enq="').concat(T2.k, '">✏️ Luyện</button></div></div>')).join("");
     $("#trTabs").innerHTML = [["tr", "📖 Truyện kể"], ["dd", "🎵 Đồng dao"]].map(([k, n]) => '<button data-trt="'.concat(k, '"').concat(k === trTab ? ' class="on"' : "", ">").concat(n, "</button>")).join("");
     $("#trList").innerHTML = trCards2();
     if (!KTH) return;
-    const g = KID.grade || 2, m = dayPick2(MATH[g], (x) => "toan." + g + "." + x.k), T = dayPick2(ENT, (x) => "en." + x.k), st = dayPick2(STORIES.concat(RHYMES), (x) => "tr." + x.k);
+    const g = KID.grade || 2, m = nextSkill2(g), T = dayPick2(ENT, (x) => "en." + x.k), st = dayPick2(STORIES.concat(RHYMES), (x) => "tr." + x.k);
     let tot = 0;
     for (const k in H) if (/^(toan|en)\./.test(k)) tot += H[k];
     $("#thHi").innerHTML = "".concat(avHtml2(KID), " Chào ").concat(esc(KID.name || "bé"), "!");
     $("#thSub").textContent = "Lớp ".concat(g, " · Đã có ").concat(tot, " ⭐");
-    $("#thToday").innerHTML = '<a class="thc" href="#thu-cung" style="--c:#9b5de5;text-decoration:none;color:inherit"><span class="fe">'.concat(PT.sp ? ptEmoji2() : "🥚", "</span><small>Thú cưng</small><b>").concat(PT.sp ? esc(PT.name) + " · " + PT.coin + " 🪙" : "Nhận nuôi một bạn thú cưng", '</b><span class="mut">').concat(PT.sp ? PT.food < 30 ? "Đang đói, học bài để mua đồ ăn nhé!" : PT.joy < 30 ? "Đang buồn, chơi với bạn ấy nhé!" : "Học bài để có xu nuôi bạn ấy" : "Học bài được xu để nuôi", '</span><span class="btn ghost">Thăm ').concat(PT.sp ? "bạn ấy" : "ngay", '</span></a>\n <div class="thc" style="--c:#3a86ff"><span class="fe">🔢</span><small>Toán hôm nay</small><b>').concat(esc(m.n), "</b>").concat(stars(H["toan." + g + "." + m.k]), '<button class="btn" data-mq="').concat(g, ".").concat(m.k, '">Làm 10 câu</button></div>\n <div class="thc" style="--c:#e8457c"><span class="fe">').concat(T.e, "</span><small>Tiếng Anh hôm nay</small><b>").concat(esc(T.n), "</b>").concat(stars(H["en." + T.k]), '<div class="skb"><button class="btn ghost" data-fc="').concat(T.k, '">🃏 Thẻ từ</button><button class="btn" data-enq="').concat(T.k, '">✏️ Luyện</button></div></div>\n <div class="thc" style="--c:#2bb673"><span class="fe">').concat(st.e, "</span><small>").concat(RHYMES.includes(st) ? "Đồng dao" : "Truyện", " hôm nay</small><b>").concat(esc(st.n), '</b><button class="btn" data-tr="').concat(st.k, '">▶ Nghe</button></div>\n <a class="thc" href="#video" style="--c:#f2a900;text-decoration:none;color:inherit"><span class="fe">🎬</span><small>Xem</small><b>Video học Toán, Tiếng Anh, Khoa học</b><span class="btn ghost">Mở video</span></a>');
+    $("#thToday").innerHTML = '<a class="thc" href="#thu-cung" style="--c:#9b5de5;text-decoration:none;color:inherit"><span class="fe">'.concat(PT.sp ? ptEmoji2() : "🥚", "</span><small>Thú cưng</small><b>").concat(PT.sp ? esc(PT.name) + " · " + PT.coin + " 🪙" : "Nhận nuôi một bạn thú cưng", '</b><span class="mut">').concat(PT.sp ? PT.food < 30 ? "Đang đói, học bài để mua đồ ăn nhé!" : PT.joy < 30 ? "Đang buồn, chơi với bạn ấy nhé!" : "Học bài để có xu nuôi bạn ấy" : "Học bài được xu để nuôi", '</span><span class="btn ghost">Thăm ').concat(PT.sp ? "bạn ấy" : "ngay", '</span></a>\n <div class="thc" style="--c:#3a86ff"><span class="fe">🔢</span><small>Bài Toán tiếp theo</small><b>').concat(esc(m.n), "</b>").concat(stars(H["toan." + g + "." + m.k]), '<button class="btn" data-mq="').concat(g, ".").concat(m.k, '">Làm 10 câu</button></div>\n <div class="thc" style="--c:#e8457c"><span class="fe">').concat(T.e, "</span><small>Tiếng Anh hôm nay</small><b>").concat(esc(T.n), "</b>").concat(stars(H["en." + T.k]), '<div class="skb"><button class="btn ghost" data-fc="').concat(T.k, '">🃏 Thẻ từ</button><button class="btn" data-enq="').concat(T.k, '">✏️ Luyện</button></div></div>\n <div class="thc" style="--c:#2bb673"><span class="fe">').concat(st.e, "</span><small>").concat(RHYMES.includes(st) ? "Đồng dao" : "Truyện", " hôm nay</small><b>").concat(esc(st.n), '</b><button class="btn" data-tr="').concat(st.k, '">▶ Nghe</button></div>\n <a class="thc" href="#video" style="--c:#f2a900;text-decoration:none;color:inherit"><span class="fe">🎬</span><small>Xem</small><b>Video học Toán, Tiếng Anh, Khoa học</b><span class="btn ghost">Mở video</span></a>');
   }, ymdOf2 = function(t) {
     return ymd(new Date(t));
   }, ptStage2 = function() {
@@ -6003,7 +6080,7 @@ body {
     $("#lcForm").innerHTML = "<h3>".concat(e ? "Sửa lịch" : "Thêm lịch", '</h3><div class="lcic">').concat(LCI.map((i) => '<button type="button" data-lci="'.concat(i, '"').concat(x.i === i ? ' class="on"' : "", ">").concat(i, "</button>")).join(""), '</div>\n <label>Việc gì<input id="lfN" maxlength="40" value="').concat(esc(x.n), '" placeholder="Ví dụ: Học bơi"></label>\n <div class="lc2"><label>Từ<input type="time" id="lfT" value="').concat(esc(x.t), '"></label><label>Đến<input type="time" id="lfT2" value="').concat(esc(x.t2 || ""), '"></label></div>\n <label class="lcck"><input type="checkbox" id="lfR"').concat(x.rep ? " checked" : "", '> Lặp lại hằng tuần</label>\n <div class="lcwd"').concat(x.rep ? "" : " hidden", ">").concat(WDN.map((w, i) => '<button type="button" data-lwd="'.concat(i, '"').concat(x.wd.includes(i) ? ' class="on"' : "", ">").concat(w, "</button>")).join(""), '</div>\n <label class="lcdd"').concat(x.rep ? " hidden" : "", '>Ngày<input type="date" id="lfD" value="').concat(esc(x.d || lcSel), '"></label>\n <div class="lc2"><label>Ai đưa<input id="lfDua" maxlength="20" value="').concat(esc(x.dua || ""), '" placeholder="Bố"></label><label>Ai đón<input id="lfDon" maxlength="20" value="').concat(esc(x.don || ""), '" placeholder="Mẹ"></label></div>\n <label>Ghi chú<input id="lfO" maxlength="60" value="').concat(esc(x.o || ""), '" placeholder="Mang đồ bơi"></label>\n <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="lfSave" type="button">Lưu</button><button class="btn ghost" id="lfX" type="button">Huỷ</button>').concat(e ? '<button class="btn ghost" id="lfDel" type="button">🗑️ Xoá</button>' : "", "</div>");
     $("#lcForm").scrollIntoView({ block: "nearest" });
   };
-  var fromV1 = fromV12, bkDump = bkDump2, persist = persist2, queue = queue2, writeErr = writeErr2, note = note2, setMs = setMs2, setDone = setDone2, saveProfile = saveProfile2, saveScreen = saveScreen2, resolveNames = resolveNames2, who = who2, birth = birth2, ageMonths = ageMonths2, ageLabel = ageLabel2, band = band2, pool = pool3, hash = hash2, picks = picks2, doneRec = doneRec2, weekCount = weekCount2, actCard = actCard2, domPct = domPct2, drawFlower = drawFlower2, renderLib = renderLib2, fmtD = fmtD2, msReport = msReport2, renderMs = renderMs2, renderFeed = renderFeed2, renderScreen = renderScreen2, render = render2, route = route2, vScore = vScore2, pickVoice = pickVoice2, renderVoice = renderVoice2, webSay = webSay2, unlockAudio = unlockAudio2, clipUrl = clipUrl2, playClip = playClip2, say = say2, sayDev = sayDev2, chime = chime2, apples = apples2, items = items2, renderGames = renderGames2, renderPC = renderPC2, placePrompt = placePrompt2, custom = custom2, initPaint = initPaint2, initTrace = initTrace2, pool2 = pool22, initGhep = initGhep2, initLat = initLat2, playNote = playNote2, stopDemo = stopDemo2, initDan = initDan2, prog = prog2, mark = mark2, burst = burst2, hit = hit2, curMonth = curMonth2, themeOf = themeOf2, quarterOf = quarterOf2, tvAgeOk = tvAgeOk2, themeList = themeList2, rot = rot2, active = active2, slotAgeOk = slotAgeOk2, markBad = markBad2, mix = mix2, allVideos = allVideos2, catOf = catOf2, catItems = catItems2, hocItems = hocItems2, phimAll = phimAll2, phimItems = phimItems2, kidItems = kidItems2, vidsFor = vidsFor2, msVids = msVids2, openPick = openPick2, lvAuto = lvAuto2, renderPath = renderPath2, setHocSub = setHocSub2, actVids = actVids2, renderPhim = renderPhim2, monthItems = monthItems2, checkThumbs = checkThumbs2, ytId = ytId2, thumb = thumb2, renderVideos = renderVideos2, pinDlg = pinDlg2, loadYT = loadYT2, endScreen = endScreen2, ytCmd = ytCmd2, vFail = vFail2, vUi = vUi2, related = related2, renderRel = renderRel2, vToggle = vToggle2, initVideo = initVideo2, cols = cols2, shuffle = shuffle2, layout = layout2, setPrompt = setPrompt2, round = round2, tap = tap2, fmt = fmt2, startPlay = startPlay2, hideCurVideo = hideCurVideo2, stopPlay = stopPlay2, holdBtn = holdBtn2, avHtml = avHtml2, kidLbl = kidLbl2, pfSync = pfSync2, avShow = avShow2, kidsRender = kidsRender2, kidGo = kidGo2, kidAdd = kidAdd2, kwOpen = kwOpen2, kwDraw = kwDraw2, kwSave = kwSave2, nOpts = nOpts2, MQ = MQ2, oSet = oSet2, viNum = viNum2, clockSvg = clockSvg2, enSay = enSay2, enQ = enQ2, qzOpen = qzOpen2, qzClose = qzClose2, quiz = quiz2, qzNext = qzNext2, qzAns = qzAns2, qzEnd = qzEnd2, flash = flash2, fcAll = fcAll2, readOpen = readOpen2, readPlay = readPlay2, trCards = trCards2, dayPick = dayPick2, thRender = thRender2, ymdOf = ymdOf2, ptStage = ptStage2, ptDecay = ptDecay2, ptToast = ptToast2, newSticker = newSticker2, petEarn = petEarn2, ptEmoji = ptEmoji2, ptChip = ptChip2, ptSay = ptSay2, petRender = petRender2, ptAnim = ptAnim2, ptBuy = ptBuy2, petRest = petRest2, songItems = songItems2, renderSongs = renderSongs2, shelfHtml = shelfHtml2, shelfV = shelfV2, shelfP = shelfP2, shelfS = shelfS2, dayMark = dayMark2, renderMiss = renderMiss2, weekDays = weekDays2, habRender = habRender2, journey = journey2, rwdList = rwdList2, rwdHtml = rwdHtml2, rwdEditor = rwdEditor2, rwdRead = rwdRead2, kidData = kidData2, ring = ring2, renderWeek = renderWeek2, lcOn = lcOn2, lcItem = lcItem2, renderLich = renderLich2, lcToday = lcToday2, lcForm = lcForm2;
+  var fromV1 = fromV12, bkDump = bkDump2, persist = persist2, queue = queue2, writeErr = writeErr2, note = note2, setMs = setMs2, setDone = setDone2, saveProfile = saveProfile2, saveScreen = saveScreen2, resolveNames = resolveNames2, who = who2, birth = birth2, ageMonths = ageMonths2, ageLabel = ageLabel2, band = band2, pool = pool3, hash = hash2, picks = picks2, doneRec = doneRec2, weekCount = weekCount2, actCard = actCard2, domPct = domPct2, drawFlower = drawFlower2, renderLib = renderLib2, fmtD = fmtD2, msReport = msReport2, renderMs = renderMs2, renderFeed = renderFeed2, renderScreen = renderScreen2, render = render2, route = route2, vScore = vScore2, pickVoice = pickVoice2, renderVoice = renderVoice2, webSay = webSay2, unlockAudio = unlockAudio2, clipUrl = clipUrl2, playClip = playClip2, say = say2, sayDev = sayDev2, chime = chime2, apples = apples2, items = items2, renderGames = renderGames2, renderPC = renderPC2, placePrompt = placePrompt2, custom = custom2, initPaint = initPaint2, initTrace = initTrace2, pool2 = pool22, initGhep = initGhep2, initLat = initLat2, playNote = playNote2, stopDemo = stopDemo2, initDan = initDan2, prog = prog2, mark = mark2, burst = burst2, hit = hit2, curMonth = curMonth2, themeOf = themeOf2, quarterOf = quarterOf2, tvAgeOk = tvAgeOk2, themeList = themeList2, rot = rot2, active = active2, slotAgeOk = slotAgeOk2, markBad = markBad2, mix = mix2, allVideos = allVideos2, catOf = catOf2, catItems = catItems2, hocItems = hocItems2, phimAll = phimAll2, phimItems = phimItems2, kidItems = kidItems2, vidsFor = vidsFor2, msVids = msVids2, openPick = openPick2, lvAuto = lvAuto2, renderPath = renderPath2, setHocSub = setHocSub2, actVids = actVids2, renderPhim = renderPhim2, monthItems = monthItems2, checkThumbs = checkThumbs2, ytId = ytId2, thumb = thumb2, renderVideos = renderVideos2, pinDlg = pinDlg2, loadYT = loadYT2, endScreen = endScreen2, ytCmd = ytCmd2, vFail = vFail2, vUi = vUi2, related = related2, renderRel = renderRel2, vToggle = vToggle2, initVideo = initVideo2, cols = cols2, shuffle = shuffle2, layout = layout2, setPrompt = setPrompt2, round = round2, tap = tap2, fmt = fmt2, startPlay = startPlay2, hideCurVideo = hideCurVideo2, stopPlay = stopPlay2, holdBtn = holdBtn2, avHtml = avHtml2, kidLbl = kidLbl2, pfSync = pfSync2, avShow = avShow2, kidsRender = kidsRender2, kidGo = kidGo2, kidAdd = kidAdd2, kwOpen = kwOpen2, kwDraw = kwDraw2, kwSave = kwSave2, nOpts = nOpts2, MQ = MQ2, oSet = oSet2, viNum = viNum2, clockSvg = clockSvg2, enSay = enSay2, enQ = enQ2, qzOpen = qzOpen2, qzClose = qzClose2, quiz = quiz2, qzNext = qzNext2, qzAns = qzAns2, qzReview = qzReview2, qzEnd = qzEnd2, flash = flash2, fcAll = fcAll2, readOpen = readOpen2, readPlay = readPlay2, trCards = trCards2, nextSkill = nextSkill2, dayPick = dayPick2, thRender = thRender2, ymdOf = ymdOf2, ptStage = ptStage2, ptDecay = ptDecay2, ptToast = ptToast2, newSticker = newSticker2, petEarn = petEarn2, ptEmoji = ptEmoji2, ptChip = ptChip2, ptSay = ptSay2, petRender = petRender2, ptAnim = ptAnim2, ptBuy = ptBuy2, petRest = petRest2, songItems = songItems2, renderSongs = renderSongs2, shelfHtml = shelfHtml2, shelfV = shelfV2, shelfP = shelfP2, shelfS = shelfS2, dayMark = dayMark2, renderMiss = renderMiss2, weekDays = weekDays2, habRender = habRender2, journey = journey2, rwdList = rwdList2, rwdHtml = rwdHtml2, rwdEditor = rwdEditor2, rwdRead = rwdRead2, kidData = kidData2, ring = ring2, renderWeek = renderWeek2, lcOn = lcOn2, lcItem = lcItem2, renderLich = renderLich2, lcToday = lcToday2, lcForm = lcForm2;
   const DOM = { tho: "Vận động thô", tinh: "Vận động tinh", ngon: "Ngôn ngữ", nhan: "Nhận thức", camxuc: "Cảm xúc – xã hội", tulap: "Tự lập" };
   const DK = Object.keys(DOM);
   const A = [
@@ -7570,6 +7647,10 @@ body {
     }
     if (b = t.closest("[data-rp]")) {
       readPlay2(+b.dataset.rp);
+      return;
+    }
+    if (t.closest("#qzRev")) {
+      qzReview2();
       return;
     }
     if (t.closest("#qzAgain")) {
