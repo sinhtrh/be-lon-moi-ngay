@@ -162,19 +162,21 @@ function qzClose(){$('#qz').hidden=true;document.body.classList.remove('qzon');Q
 function quiz(title,key,gen){Object.assign(QZ,{title,key,gen,i:0,ok:0,n:10,lock:false});QZ.tok=(QZ.tok||0)+1;qzOpen(title);qzNext()}
 function qzNext(){if(QZ.i>=QZ.n)return qzEnd();let q;for(let t=0;t<20;t++){q=QZ.gen();if(!QZ.last||q.q!==QZ.last)break}QZ.last=q.q;QZ.cur=q;QZ.lock=false;
  $('#qzP').innerHTML=`Câu ${QZ.i+1}/${QZ.n} · ⭐ ${QZ.ok}`;
- $('#qzB').innerHTML=`<div class="qcard">${q.q}</div><div class="qopts${q.pic?' pic':''}${q.o.length===3?' three':''}">${q.o.map(o=>`<button data-qo="${esc(o)}">${esc(o)}</button>`).join('')}</div><div class="qbarp"><i style="width:${QZ.i*10}%"></i></div>`;
+ $('#qzB').innerHTML=`<div class="qcard">${q.q}</div><div class="qopts${q.pic?' pic':''}${q.o.length===3?' three':''}">${q.o.map(o=>`<button data-qo="${esc(o)}">${esc(o)}</button>`).join('')}</div><div class="qhint" aria-live="polite"></div><div class="qbarp"><i style="width:${QZ.i*10}%"></i></div>`;
  if(q.auto)setTimeout(()=>enSay(q.en),250)}
-function qzAns(b){if(QZ.lock)return;QZ.lock=true;const q=QZ.cur,ok=b.dataset.qo===q.a;b.classList.add(ok?'ok':'bad');
- if(ok)QZ.ok++;else $('#qzB').querySelectorAll('[data-qo]').forEach(x=>{if(x.dataset.qo===q.a)x.classList.add('ok')});
- chime(ok);if(q.en&&ok)setTimeout(()=>enSay(q.en),350);QZ.i++;setTimeout(qzNext,ok?1100:2000)}
-function qzEnd(){const st=QZ.ok>=9?3:QZ.ok>=7?2:QZ.ok>=5?1:0;if(st>(H[QZ.key]||0)){H[QZ.key]=st;hSave()}const earn=QZ.ok?petEarn(QZ.ok+st*2,QZ.key.indexOf('en.')===0?'Tiếng Anh':'Toán',null,0,st>=2):0;
+function qzAns(b){if(QZ.lock||b.classList.contains('bad'))return;const q=QZ.cur,ok=b.dataset.qo===q.a;b.classList.add(ok?'ok':'bad');
+ if(!ok){q.miss=(q.miss||0)+1;chime(false);
+  if(q.miss>=2){QZ.lock=true;$('#qzB').querySelectorAll('[data-qo]').forEach(x=>{if(x.dataset.qo===q.a)x.classList.add('ok')});QZ.i++;setTimeout(qzNext,2200)}
+  else{const h=$('#qzB .qhint');if(h)h.textContent='Chưa đúng, bé thử lại nhé!';say('Chưa đúng, thử lại nhé')}return}
+ QZ.lock=true;if(!q.miss)QZ.ok++;chime(true);setTimeout(()=>{if(q.en)enSay(q.en);else say('Giỏi quá!')},350);QZ.i++;setTimeout(qzNext,1400)}
+function qzEnd(){const st=QZ.ok>=9?3:QZ.ok>=7?2:QZ.ok>=5?1:0;if(st>(H[QZ.key]||0)){H[QZ.key]=st;hSave()}dayMark(QZ.key.indexOf('en.')===0?'en':'toan');const earn=QZ.ok?petEarn(QZ.ok+st*2,QZ.key.indexOf('en.')===0?'Tiếng Anh':'Toán',null,0,st>=2):0;
  $('#qzP').textContent='';$('#qzB').innerHTML=`<div class="qend"><div class="qstars">${'⭐'.repeat(st)||'💪'}</div><h2>${st===3?'Xuất sắc!':st===2?'Giỏi lắm!':st===1?'Khá lắm!':'Cố lên nào!'}</h2><p>Đúng ${QZ.ok}/${QZ.n} câu${earn?` · <b>+${earn} 🪙</b>`:''}</p>${PT.sp&&earn?`<p><a href="#thu-cung" id="qzPet">${ptEmoji()} Cho ${esc(PT.name)} ăn</a></p>`:''}
  <div class="qendb"><button class="btn" id="qzAgain">Làm lại</button><button class="btn ghost" id="qzDone">Xong</button></div></div>`;if(st)chime(true)}
 function flash(T){qzOpen(T.e+' '+T.n,`<div class="fctop"><button class="btn" id="fcAll">▶ Nghe tất cả</button><button class="btn ghost" data-enq="${T.k}">✏️ Luyện tập</button></div><div class="fcs">${T.w.map(w=>`<button class="fc" data-en="${esc(w[0])}"><span class="fe">${w[1]}</span><b>${esc(w[0])}</b><small>${esc(w[2])}</small></button>`).join('')}</div>`)}
 function fcAll(){const tok=QZ.tok,bs=[...$('#qzB').querySelectorAll('.fc')];let i=0;const go=()=>{if(QZ.tok!==tok||i>=bs.length){bs.forEach(b=>b.classList.remove('on'));AEL.onended=null;return}
  bs.forEach(b=>b.classList.remove('on'));const b=bs[i++];b.classList.add('on');b.scrollIntoView({block:'nearest',behavior:'smooth'});AEL.onended=()=>setTimeout(go,500);enSay(b.dataset.en)};go()}
 /* ----- truyện, đồng dao ----- */
-function readOpen(it,rh){H['tr.'+it.k]=1;hSave();setTimeout(()=>petEarn(3,rh?'Đồng dao':'Truyện','tr'+it.k,0),1500);qzOpen(it.e+' '+it.n,`<div class="rd${rh?' rh':''}"><div class="rdtop"><span class="rde">${it.e}</span><h2>${esc(it.n)}</h2><button class="btn" id="rdPlay">▶ Nghe ${rh?'đồng dao':'kể chuyện'}</button></div>
+function readOpen(it,rh){H['tr.'+it.k]=1;hSave();setTimeout(()=>{petEarn(3,rh?'Đồng dao':'Truyện','tr'+it.k,0);dayMark('tr')},1500);qzOpen(it.e+' '+it.n,`<div class="rd${rh?' rh':''}"><div class="rdtop"><span class="rde">${it.e}</span><h2>${esc(it.n)}</h2><button class="btn" id="rdPlay">▶ Nghe ${rh?'đồng dao':'kể chuyện'}</button></div>
  ${it.p.map((p,i)=>`<p data-rp="${i}">${esc(p)}</p>`).join('')}<p class="mut rdh">Chạm vào một đoạn để nghe lại đoạn đó.</p></div>`);QZ.rd=it;QZ.tok++}
 function readPlay(from){const it=QZ.rd,tok=++QZ.tok,ps=[...$('#qzB').querySelectorAll('[data-rp]')];let i=from==null?-1:from;$('#rdPlay').textContent='⏸ Dừng';$('#rdPlay').dataset.on='1';
  const stop=()=>{ps.forEach(p=>p.classList.remove('on'));const b=$('#rdPlay');if(b){b.textContent='▶ Nghe lại';delete b.dataset.on}AEL.onended=null};

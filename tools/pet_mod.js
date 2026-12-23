@@ -39,7 +39,7 @@ let ptTab='an',ptPend='';
 function petRender(){ptDecay();ptSave();ptChip();const box=$('#petBox');if(!box)return;
  if(!PT.sp){box.innerHTML=`<div class="adopt"><h2>Chọn một bạn thú cưng</h2><p class="mut">Bé học bài, làm đúng sẽ được xu 🪙. Dùng xu mua đồ ăn, đồ chơi, quần áo cho bạn ấy. Bạn ấy sẽ lớn dần theo từng bài bé học.</p>
   <div class="spgrid">${SP.map(s=>`<button data-sp="${s.k}"${ptPend===s.k?' class="on"':''}><span>${s.e}</span>${s.n}</button>`).join('')}</div>
-  <label class="form" style="max-width:360px">Đặt tên cho bạn ấy<input id="ptName" maxlength="20" placeholder="Ví dụ: Mochi"></label><button class="btn" id="ptAdopt"${ptPend?'':' disabled'}>🥚 Nhận nuôi</button></div>`;return}
+  <div class="adbar"><label>Đặt tên cho bạn ấy<input id="ptName" maxlength="20" placeholder="Ví dụ: Mochi"></label><button class="btn" id="ptAdopt"${ptPend?'':' disabled'}>${ptPend?'🥚 Nhận nuôi '+esc(SP.find(x=>x.k===ptPend).n):'👆 Chọn một bạn ở trên'}</button></div></div>`;return}
  const st=ptStage(),nx=STG[st+1],bg=SHOP.nen.find(x=>x.k===PT.bg)||SHOP.nen[0],w=SHOP.mac.find(x=>x.k===PT.wear),nS=Object.keys(PT.stk).length,td=today();
  const bar=(l,v,c)=>`<div class="pbar2"><span>${l}</span><div><i style="width:${Math.round(v)}%;background:${c}"></i></div></div>`;
  const items=ptTab==='stk'?'':SHOP[ptTab].map(it=>{const own=PT.own.includes(it.k)||it.c===0,on=PT.wear===it.k||PT.bg===it.k,lock=it.s&&st<it.s,perm=ptTab==='mac'||ptTab==='nen';
