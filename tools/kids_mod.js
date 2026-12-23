@@ -159,17 +159,30 @@ function enQ(T){const W=T.w,w=pk(W),others=shuffle(W.filter(x=>x!==w&&x[1]!==w[1
 const QZ={tok:0};
 function qzOpen(title,body){$('#qzT').textContent=title;$('#qzP').textContent='';$('#qzB').innerHTML=body||'';$('#qz').hidden=false;document.body.classList.add('qzon');$('#qz').scrollTop=0}
 function qzClose(){$('#qz').hidden=true;document.body.classList.remove('qzon');QZ.tok=(QZ.tok||0)+1;AEL.onended=null;try{AEL.pause()}catch(e){}thRender()}
-function quiz(title,key,gen,n){Object.assign(QZ,{title,key,gen,i:0,ok:0,n:n||10,lock:false,wrong:[]});QZ.tok=(QZ.tok||0)+1;qzOpen(title);qzNext()}
+/* đọc to đề Toán lớp 1, 2 */
+const MU={km:'ki-lô-mét',dm:'đề-xi-mét',cm:'xăng-ti-mét',m:'mét'};
+function mSay(q){const d=document.createElement('div');d.innerHTML=q.q;const big=d.querySelector('.qbig'),tx=d.querySelector('.qtxt'),w=d.querySelector('.qword');let s='';
+ if(tx)s+=tx.textContent.trim()+' ';if(w)s+=q.a;
+ if(big){const b=big.textContent.trim();if(/^\d+ \? \d+$/.test(b)){const m=b.split(' ? ');s+='So sánh '+m[0]+' và '+m[1]}
+  else s+=b.replace(/\s*=\s*\?\s*$/,' bằng mấy').replace(/\?/g,'mấy').replace(/=/g,' bằng ').replace(/\+/g,' cộng ').replace(/−/g,' trừ ').replace(/×/g,' nhân ').replace(/:/g,' chia ')}
+ return s.replace(/(^|[\d\s])(km|dm|cm|m)(?=[\s,.?]|$)/g,(x,p,u)=>p+MU[u]).replace(/\s+/g,' ').trim()}
+function mHash(t){let h=5381;for(let i=0;i<t.length;i++)h=(h*33+t.charCodeAt(i))>>>0;return h.toString(36)}
+function mSeg(t){const L=[];t.split(/(\d+)/).forEach(x=>{if(/^\d+$/.test(x)){L.push('so/'+(+x)+'.mp3');return}
+ x.split(/(Lan|Minh|Hoa|Nam|Mai|Bình|Linh|An)(?=[\s,.?]|$)/).forEach(y=>{y=y.trim().replace(/^[,.]\s*/,'');if(/\p{L}/u.test(y))L.push('mt/'+mHash(y)+'.mp3')})});return L}
+function mSegT(t){const L=[];t.split(/(\d+)/).forEach(x=>{if(/^\d+$/.test(x)){L.push(['so/'+(+x)+'.mp3',x]);return}
+ x.split(/(Lan|Minh|Hoa|Nam|Mai|Bình|Linh|An)(?=[\s,.?]|$)/).forEach(y=>{y=y.trim().replace(/^[,.]\s*/,'');if(/\p{L}/u.test(y))L.push(['mt/'+mHash(y)+'.mp3',y])})});return L}
+function mPlay(q){const tok=++QZ.tok,L=mSeg(mSay(q));let i=0;const go=()=>{if(QZ.tok!==tok||i>=L.length){if(QZ.tok===tok)AEL.onended=null;return}const f=L[i++];AEL.onended=()=>setTimeout(go,40);const p=playClip(f);if(p&&p.catch)p.catch(()=>{AEL.onended=null;setTimeout(go,40)})};go()}
+function quiz(title,key,gen,n,rev){Object.assign(QZ,{title,key,gen,i:0,ok:0,n:n||10,lock:false,wrong:[],revOf:rev||null,read:/^toan\.[12]\./.test(key||rev||'')});QZ.tok=(QZ.tok||0)+1;qzOpen(title);qzNext()}
 function qzNext(){if(QZ.i>=QZ.n)return qzEnd();let q;for(let t=0;t<20;t++){q=QZ.gen();if(!QZ.last||q.q!==QZ.last)break}QZ.last=q.q;QZ.cur=q;QZ.lock=false;
  $('#qzP').innerHTML=`Câu ${QZ.i+1}/${QZ.n} · ⭐ ${QZ.ok}`;
- $('#qzB').innerHTML=`<div class="qcard">${q.q}</div><div class="qopts${q.pic?' pic':''}${q.o.length===3?' three':''}">${q.o.map(o=>`<button data-qo="${esc(o)}">${esc(o)}</button>`).join('')}</div><div class="qhint" aria-live="polite"></div><div class="qbarp"><i style="width:${QZ.i*10}%"></i></div>`;
- if(q.auto)setTimeout(()=>enSay(q.en),250)}
-function qzAns(b){if(QZ.lock||b.classList.contains('bad'))return;const q=QZ.cur,ok=b.dataset.qo===q.a;b.classList.add(ok?'ok':'bad');
+ $('#qzB').innerHTML=`<div class="qcard${QZ.read?' rd2':''}">${QZ.read?'<button class="qsay" id="qzSay" aria-label="Nghe đề">🔊</button>':''}${q.q}</div><div class="qopts${q.pic?' pic':''}${q.o.length===3?' three':''}">${q.o.map(o=>`<button data-qo="${esc(o)}">${esc(o)}</button>`).join('')}</div><div class="qhint" aria-live="polite"></div><div class="qbarp"><i style="width:${QZ.i*10}%"></i></div>`;
+ if(q.auto)setTimeout(()=>enSay(q.en),250);if(QZ.read){const tk=QZ.tok;setTimeout(()=>{if(QZ.tok===tk&&QZ.cur===q)mPlay(q)},350)}}
+function qzAns(b){if(QZ.lock||b.classList.contains('bad'))return;if(QZ.read){QZ.tok++;AEL.onended=null}const q=QZ.cur,ok=b.dataset.qo===q.a;b.classList.add(ok?'ok':'bad');
  if(!ok){q.miss=(q.miss||0)+1;chime(false);if(q.miss===1)QZ.wrong.push(q);
   if(q.miss>=2){QZ.lock=true;$('#qzB').querySelectorAll('[data-qo]').forEach(x=>{if(x.dataset.qo===q.a)x.classList.add('ok')});QZ.i++;setTimeout(qzNext,2200)}
   else{const h=$('#qzB .qhint');if(h)h.textContent='Chưa đúng, bé thử lại nhé!';say('Chưa đúng, thử lại nhé')}return}
  QZ.lock=true;if(!q.miss)QZ.ok++;chime(true);setTimeout(()=>{if(q.en)enSay(q.en);else say('Giỏi quá!')},350);QZ.i++;setTimeout(qzNext,1400)}
-function qzReview(){const L=QZ.wrong.map(q=>Object.assign({},q,{miss:0,o:shuffle(q.o.slice())}));let j=0;const k=QZ.key;quiz('Ôn lại câu sai',null,()=>L[j++%L.length],L.length);QZ.revOf=k}
+function qzReview(){const L=QZ.wrong.map(q=>Object.assign({},q,{miss:0,o:shuffle(q.o.slice())}));let j=0;const k=QZ.key;quiz('Ôn lại câu sai',null,()=>L[j++%L.length],L.length,k);}
 function qzEnd(){if(!QZ.key){const all=QZ.ok===QZ.n;$('#qzP').textContent='';$('#qzB').innerHTML=`<div class="qend"><div class="qstars">${all?'🌟':'💪'}</div><h2>${all?'Bé đã sửa hết câu sai!':'Gần được rồi!'}</h2><p>Đúng ${QZ.ok}/${QZ.n} câu ôn lại</p><div class="qendb">${QZ.wrong.length?'<button class="btn" id="qzRev">🔁 Ôn tiếp '+QZ.wrong.length+' câu</button>':''}<button class="btn ghost" id="qzDone">Xong</button></div></div>`;if(all){chime(true);say('Giỏi quá!')}return}
  const st=QZ.ok>=9?3:QZ.ok>=7?2:QZ.ok>=5?1:0;if(st>(H[QZ.key]||0)){H[QZ.key]=st;hSave()}dayMark(QZ.key.indexOf('en.')===0?'en':'toan');const earn=QZ.ok?petEarn(QZ.ok+st*2,QZ.key.indexOf('en.')===0?'Tiếng Anh':'Toán',null,0,st>=2):0;
  $('#qzP').textContent='';$('#qzB').innerHTML=`<div class="qend"><div class="qstars">${'⭐'.repeat(st)||'💪'}</div><h2>${st===3?'Xuất sắc!':st===2?'Giỏi lắm!':st===1?'Khá lắm!':'Cố lên nào!'}</h2><p>Đúng ${QZ.ok}/${QZ.n} câu${earn?` · <b>+${earn} 🪙</b>`:''}</p>${PT.sp&&earn?`<p><a href="#thu-cung" id="qzPet">${ptEmoji()} Cho ${esc(PT.name)} ăn</a></p>`:''}
@@ -221,9 +234,10 @@ document.addEventListener('click',e=>{const t=e.target;let b;
  if(b=t.closest('#rdPlay')){if(b.dataset.on){QZ.tok++;try{AEL.pause()}catch(x){}AEL.onended=null;b.textContent='▶ Nghe tiếp';delete b.dataset.on;$('#qzB').querySelectorAll('[data-rp]').forEach(p=>p.classList.remove('on'))}else readPlay();return}
  if(b=t.closest('[data-rp]')){readPlay(+b.dataset.rp);return}
  if(t.closest('#qzRev')){qzReview();return}
+ if(t.closest('#qzSay')){mPlay(QZ.cur);return}
  if(t.closest('#qzAgain')){quiz(QZ.title,QZ.key,QZ.gen);return}
  if(t.closest('#qzX,#qzDone,#qzPet')){qzClose();return}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#qz').hidden)qzClose()});
 let kwSk='';try{kwSk=localStorage.getItem('be-kw-skip')||''}catch(x){}
 if(KR.list.length===1&&!KID.name&&!KID.birth&&!kwSk)setTimeout(()=>kwOpen('first'),300);
-pfSync();kidsRender();window.__th={QZ,MATH,enQ,ENT};
+pfSync();kidsRender();window.__th={mSay,mSegT,QZ,MATH,enQ,ENT};
