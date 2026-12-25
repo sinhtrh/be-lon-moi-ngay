@@ -89,6 +89,43 @@ function clockSvg(h,m){const a=(h%12+m/60)*30,b=m*6,p=(ang,l)=>[50+l*Math.sin(an
 const tLbl=(h,m)=>h+' giờ'+(m?' '+m+' phút':'');
 const NAMES=['Lan','Minh','An','Hoa','Nam','Mai','Bình','Linh'];
 /* ----- Toán theo lớp (chương trình GDPT 2018) ----- */
+
+/* chọn phép tính: sơ đồ đoạn thẳng */
+const BT=(x,y,t,c,f)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${f||17}" font-weight="700" fill="${c||'#1d1a14'}">${t}</text>`;
+function svgCmp(nb,ns,lb,ls,ld){return `<svg class="qbar" viewBox="0 0 300 122" role="img" aria-label="Sơ đồ"><text x="0" y="27" font-size="16" font-weight="700">${ns}</text><rect x="62" y="8" width="140" height="28" rx="6" fill="#8ecbff"/>${BT(132,28,ls)}
+<line x1="202" y1="4" x2="202" y2="96" stroke="#888" stroke-dasharray="4 3"/><text x="0" y="79" font-size="16" font-weight="700">${nb}</text><rect x="62" y="60" width="140" height="28" rx="6" fill="#8ecbff"/><rect x="202" y="60" width="96" height="28" rx="6" fill="#ff9bb3"/>${BT(250,80,ld)}${BT(250,54,'phần hơn','#c2185b',14)}
+<path d="M62 96 v6 h236 v-6" fill="none" stroke="#555" stroke-width="1.5"/>${BT(180,119,lb)}</svg>`}
+function svgPart(parts,tot,eq){const W=290,n=parts.length;let ws=eq?parts.map(()=>W/n):[.58,.42].slice(0,n).map(f=>f*W),x=5,o='',C=['#ffd84d','#8ee6b0','#8ecbff','#ffb38e'];
+ parts.forEach((p,i)=>{o+=`<rect x="${x}" y="6" width="${ws[i]-3}" height="32" rx="6" fill="${C[eq?0:i%4]}"/>`+(ws[i]>=26?BT(x+ws[i]/2,28,p,null,ws[i]<40?14:17):'');x+=ws[i]});
+ return `<svg class="qbar" viewBox="0 0 300 76" role="img" aria-label="Sơ đồ">${o}<path d="M5 46 v6 h${W-3} v-6" fill="none" stroke="#555" stroke-width="1.5"/>${BT(5+W/2,72,tot)}</svg>`}
+const PTO=['+ Cộng','− Trừ','× Nhân',': Chia'],PTH1='Gợi ý: nhìn sơ đồ. Câu hỏi hỏi số lớn, số bé hay phần hơn?',PTH2='Gợi ý: tìm tổng thể hay tìm bộ phận? Các phần có bằng nhau không?';
+const PTOBJ=['quyển vở','viên bi','bông hoa','cái kẹo','quả táo','con tem'],PTEQ=[['hộp','cái bánh'],['túi','quả cam'],['đĩa','quả táo'],['bình','bông hoa']];
+function ptQ(){const A=pk(NAMES),B=pk(NAMES.filter(x=>x!==A)),o=pk(PTOBJ),t=RN(0,11),x=RN(20,70),y=RN(8,x-5),d=RN(3,19);let q,a,w,h=PTH1,g;
+ const M=(q,a,w,g,h)=>MQ(`<div class="qtxt story">${q}</div>${g}`,a,PTO.slice(),{why:w,hint:h||PTH1});
+ if(t===0)return M(`${A} có ${x} ${o}, ${B} có ${y} ${o}. Hỏi ${A} có nhiều hơn ${B} bao nhiêu ${o}?`,PTO[1],`Hỏi “nhiều hơn bao nhiêu” là tìm phần hơn: số lớn − số bé = ${x} − ${y} = ${x-y}`,svgCmp(A,B,x,y,'?'));
+ if(t===1)return M(`${B} có ${y} ${o}, ${A} có ${x} ${o}. Hỏi ${B} có ít hơn ${A} bao nhiêu ${o}?`,PTO[1],`Hỏi “ít hơn bao nhiêu” cũng là tìm phần hơn: số lớn − số bé = ${x} − ${y} = ${x-y}`,svgCmp(A,B,x,y,'?'));
+ if(t===2)return M(`${A} có ${y} ${o}, ${B} có nhiều hơn ${A} ${d} ${o}. Hỏi ${B} có bao nhiêu ${o}?`,PTO[0],`${B} nhiều hơn nên ${B} là số lớn. Số lớn = số bé + phần hơn = ${y} + ${d} = ${y+d}`,svgCmp(B,A,'?',y,d));
+ if(t===3)return M(`${A} có ${x} ${o}, ${B} có ít hơn ${A} ${d} ${o}. Hỏi ${B} có bao nhiêu ${o}?`,PTO[1],`${B} ít hơn nên ${B} là số bé. Số bé = số lớn − phần hơn = ${x} − ${d} = ${x-d}`,svgCmp(A,B,x,'?',d));
+ if(t===4)return M(`${A} có ${x} ${o}. ${A} có nhiều hơn ${B} ${d} ${o}. Hỏi ${B} có bao nhiêu ${o}?`,PTO[1],`Cẩn thận! Có chữ “nhiều hơn”, nhưng người nhiều hơn là ${A}. Vậy ${B} là số bé: ${x} − ${d} = ${x-d}`,svgCmp(A,B,x,'?',d),'Gợi ý: ai nhiều hơn? Bạn được hỏi là số lớn hay số bé?');
+ if(t===5)return M(`${A} có ${y} ${o}. ${A} có ít hơn ${B} ${d} ${o}. Hỏi ${B} có bao nhiêu ${o}?`,PTO[0],`Cẩn thận! Có chữ “ít hơn”, nhưng người ít hơn là ${A}. Vậy ${B} là số lớn: ${y} + ${d} = ${y+d}`,svgCmp(B,A,'?',y,d),'Gợi ý: ai ít hơn? Bạn được hỏi là số lớn hay số bé?');
+ if(t===6){if(Math.random()<.5){const c=RN(100,125),e=RN(3,12);return M(`${A} cao ${c} cm, ${B} cao hơn ${A} ${e} cm. Hỏi ${B} cao bao nhiêu xăng-ti-mét?`,PTO[0],`${B} cao hơn nên là số lớn: ${c} + ${e} = ${c+e} (cm)`,svgCmp(B,A,'?',c,e))}
+  const k=RN(22,35),e=RN(2,8);return M(`${A} nặng ${k} kg, ${B} nhẹ hơn ${A} ${e} kg. Hỏi ${B} nặng bao nhiêu ki-lô-gam?`,PTO[1],`${B} nhẹ hơn nên là số bé: ${k} − ${e} = ${k-e} (kg)`,svgCmp(A,B,k,'?',e))}
+ if(t===7){const a1=RN(10,45),b1=RN(6,40);return M(`Trong vườn có ${a1} cây cam và ${b1} cây bưởi. Hỏi trong vườn có tất cả bao nhiêu cây?`,PTO[0],`Biết hai bộ phận, tìm tổng thể → phép cộng: ${a1} + ${b1} = ${a1+b1}`,svgPart([a1,b1],'? cây'),PTH2)}
+ if(t===8){if(Math.random()<.5){const T=RN(25,40),a1=RN(10,T-8);return M(`Lớp em có ${T} bạn, trong đó có ${a1} bạn nữ. Hỏi lớp em có bao nhiêu bạn nam?`,PTO[1],`Biết tổng thể và một bộ phận, tìm bộ phận còn lại → phép trừ: ${T} − ${a1} = ${T-a1}`,svgPart([a1,'?'],T+' bạn'),PTH2)}
+  const T=RN(20,60),a1=RN(5,T-6);return M(`Mẹ mua ${T} quả trứng, mẹ đã dùng ${a1} quả. Hỏi còn lại bao nhiêu quả trứng?`,PTO[1],`Biết tổng thể và phần đã dùng, tìm phần còn lại → phép trừ: ${T} − ${a1} = ${T-a1}`,svgPart([a1,'?'],T+' quả'),PTH2)}
+ const [c,o2]=pk(PTEQ),m=pk([2,5]),n=RN(3,8);
+ if(t===9)return M(`Mỗi ${c} có ${m} ${o2}. Hỏi ${n} ${c} có bao nhiêu ${o2}?`,PTO[2],`Có ${n} phần bằng nhau, mỗi phần ${m} → tìm tổng thể bằng phép nhân: ${m} × ${n} = ${m*n}`,svgPart(Array(n).fill(m),'?',1),PTH2);
+ if(t===10)return M(`Có ${m*n} ${o2} chia đều vào ${m} ${c}. Hỏi mỗi ${c} có mấy ${o2}?`,PTO[3],`Biết tổng thể, chia thành ${m} phần bằng nhau → phép chia: ${m*n} : ${m} = ${n}`,svgPart(Array(m).fill('?'),m*n+' '+o2,1),PTH2);
+ return M(`Có ${m*n} ${o2}, xếp vào mỗi ${c} ${m} ${o2}. Hỏi xếp được mấy ${c}?`,PTO[3],`Biết tổng thể, mỗi phần ${m} bằng nhau → phép chia: ${m*n} : ${m} = ${n}`,svgPart(Array(n).fill(m),m*n+' '+o2,1),PTH2)}
+const PTGUIDE=`<div class="ptg"><h2>Chọn phép tính thế nào?</h2>
+<h3>1. Bài toán so sánh: nhiều hơn, ít hơn</h3>${svgCmp('Số lớn','Số bé','Số lớn','Số bé','')}
+<div class="ptr"><b>Số lớn</b> = Số bé <b>+</b> Phần hơn</div><div class="ptr"><b>Số bé</b> = Số lớn <b>−</b> Phần hơn</div><div class="ptr"><b>Phần hơn</b> (hơn, kém bao nhiêu) = Số lớn <b>−</b> Số bé</div>
+<p class="ptw">⚠️ Đừng chỉ nhìn chữ “nhiều hơn” là cộng. Hãy hỏi: <b>bạn được hỏi là số lớn hay số bé?</b> Ví dụ: “An có 20 viên bi, An nhiều hơn Bình 5 viên. Hỏi Bình có mấy viên?” → Bình là số bé → 20 − 5.</p>
+<h3>2. Tổng thể và bộ phận</h3>${svgPart(['bộ phận','bộ phận'],'tổng thể')}
+<div class="ptt"><div><b>Tìm tổng thể</b><span>Các phần khác nhau → <b>cộng</b></span><span>Các phần bằng nhau → <b>nhân</b></span></div><div><b>Tìm bộ phận</b><span>Biết 1 phần, tìm phần kia → <b>trừ</b></span><span>Chia thành phần bằng nhau → <b>chia</b></span></div></div>
+<p class="ptw">Từ hay gặp: “tất cả, cả hai” → tìm tổng thể. “còn lại, bao nhiêu bạn nam” → tìm bộ phận. “mỗi … có” → các phần bằng nhau.</p>
+<h3>3 bước khi làm bài</h3><ol><li>Đọc kỹ đề, tìm cái đã biết và cái phải tìm.</li><li>Vẽ sơ đồ đoạn thẳng.</li><li>Hỏi: tìm số lớn hay số bé? Tìm tổng thể hay bộ phận? Các phần có bằng nhau không?</li></ol>
+<button class="btn" data-mqgo="2.pt">Bắt đầu luyện tập</button></div>`;
 const MATH={
 1:[
  {k:'c10',e:'➕',n:'Cộng trong phạm vi 10',g:()=>{const a=RN(0,9),b=RN(0,10-a);return MQ(qx(a,'+',b),a+b,nOpts(a+b,3))}},
@@ -114,6 +151,7 @@ const MATH={
  {k:'gio',e:'🕒',n:'Xem đồng hồ',g:()=>{const h=RN(1,12),m=pk([0,15,30]),s=new Set([tLbl(h,m)]);while(s.size<4)s.add(tLbl(Math.random()<.5?h:RN(1,12),pk([0,15,30])));return MQ(`<div class="qtxt">Đồng hồ chỉ mấy giờ?</div>${clockSvg(h,m)}`,tLbl(h,m),shuffle([...s]))}},
  {k:'dv',e:'📏',n:'Đơn vị đo: cm, dm, m, km',g:()=>{const n=RN(2,9),t=pk([['1 dm','cm',10],[n+' dm','cm',n*10],['1 m','dm',10],['1 m','cm',100],[n+' m','dm',n*10],['1 km','m',1000],[n*10+' cm','dm',n]]);
   return MQ(`<div class="qbig">${t[0]} = ? ${t[1]}</div>`,t[2],oSet(t[2],[t[2]*10,t[2]/10,t[2]+n,t[2]+1]))}},
+ {k:'pt',e:'🤔',n:'Chọn phép tính cho bài toán có lời văn',guide:1,g:ptQ},
  {k:'loi',e:'📝',n:'Giải bài toán có lời văn',g:()=>{const A=pk(NAMES),B=pk(NAMES.filter(x=>x!==A)),t=RN(0,4);let q,a;
   if(t===0){const x=RN(12,60),y=RN(5,30);q=`${A} có ${x} bông hoa, ${B} có nhiều hơn ${A} ${y} bông hoa. Hỏi ${B} có bao nhiêu bông hoa?`;a=x+y}
   else if(t===1){const x=RN(30,90),y=RN(5,25);q=`Thùng thứ nhất có ${x} lít nước, thùng thứ hai ít hơn thùng thứ nhất ${y} lít. Hỏi thùng thứ hai có bao nhiêu lít nước?`;a=x-y}
@@ -160,12 +198,12 @@ const QZ={tok:0};
 function qzOpen(title,body){$('#qzT').textContent=title;$('#qzP').textContent='';$('#qzB').innerHTML=body||'';$('#qz').hidden=false;document.body.classList.add('qzon');$('#qz').scrollTop=0}
 function qzClose(){$('#qz').hidden=true;document.body.classList.remove('qzon');QZ.tok=(QZ.tok||0)+1;AEL.onended=null;try{AEL.pause()}catch(e){}thRender()}
 /* đọc to đề Toán lớp 1, 2 */
-const MU={km:'ki-lô-mét',dm:'đề-xi-mét',cm:'xăng-ti-mét',m:'mét'};
+const MU={kg:'ki-lô-gam',km:'ki-lô-mét',dm:'đề-xi-mét',cm:'xăng-ti-mét',m:'mét'};
 function mSay(q){const d=document.createElement('div');d.innerHTML=q.q;const big=d.querySelector('.qbig'),tx=d.querySelector('.qtxt'),w=d.querySelector('.qword');let s='';
  if(tx)s+=tx.textContent.trim()+' ';if(w)s+=q.a;
  if(big){const b=big.textContent.trim();if(/^\d+ \? \d+$/.test(b)){const m=b.split(' ? ');s+='So sánh '+m[0]+' và '+m[1]}
   else s+=b.replace(/\s*=\s*\?\s*$/,' bằng mấy').replace(/\?/g,'mấy').replace(/=/g,' bằng ').replace(/\+/g,' cộng ').replace(/−/g,' trừ ').replace(/×/g,' nhân ').replace(/:/g,' chia ')}
- return s.replace(/(^|[\d\s])(km|dm|cm|m)(?=[\s,.?]|$)/g,(x,p,u)=>p+MU[u]).replace(/\s+/g,' ').trim()}
+ return s.replace(/(^|[\d\s])(kg|km|dm|cm|m)(?=[\s,.?]|$)/g,(x,p,u)=>p+MU[u]).replace(/\s+/g,' ').trim()}
 function mHash(t){let h=5381;for(let i=0;i<t.length;i++)h=(h*33+t.charCodeAt(i))>>>0;return h.toString(36)}
 function mSeg(t){const L=[];t.split(/(\d+)/).forEach(x=>{if(/^\d+$/.test(x)){L.push('so/'+(+x)+'.mp3');return}
  x.split(/(Lan|Minh|Hoa|Nam|Mai|Bình|Linh|An)(?=[\s,.?]|$)/).forEach(y=>{y=y.trim().replace(/^[,.]\s*/,'');if(/\p{L}/u.test(y))L.push('mt/'+mHash(y)+'.mp3')})});return L}
@@ -179,9 +217,11 @@ function qzNext(){if(QZ.i>=QZ.n)return qzEnd();let q;for(let t=0;t<20;t++){q=QZ.
  if(q.auto)setTimeout(()=>enSay(q.en),250);if(QZ.read){const tk=QZ.tok;setTimeout(()=>{if(QZ.tok===tk&&QZ.cur===q)mPlay(q)},350)}}
 function qzAns(b){if(QZ.lock||b.classList.contains('bad'))return;if(QZ.read){QZ.tok++;AEL.onended=null}const q=QZ.cur,ok=b.dataset.qo===q.a;b.classList.add(ok?'ok':'bad');
  if(!ok){q.miss=(q.miss||0)+1;chime(false);if(q.miss===1)QZ.wrong.push(q);
-  if(q.miss>=2){QZ.lock=true;$('#qzB').querySelectorAll('[data-qo]').forEach(x=>{if(x.dataset.qo===q.a)x.classList.add('ok')});QZ.i++;setTimeout(qzNext,2200)}
-  else{const h=$('#qzB .qhint');if(h)h.textContent='Chưa đúng, bé thử lại nhé!';say('Chưa đúng, thử lại nhé')}return}
- QZ.lock=true;if(!q.miss)QZ.ok++;chime(true);setTimeout(()=>{if(q.en)enSay(q.en);else say('Giỏi quá!')},350);QZ.i++;setTimeout(qzNext,1400)}
+  if(q.miss>=2){QZ.lock=true;$('#qzB').querySelectorAll('[data-qo]').forEach(x=>{if(x.dataset.qo===q.a)x.classList.add('ok')});qzWhy(q);QZ.i++;q.why?qzWait():setTimeout(qzNext,2200)}
+  else{const h=$('#qzB .qhint');if(h)h.textContent=q.hint||'Chưa đúng, bé thử lại nhé!';say('Chưa đúng, thử lại nhé')}return}
+ QZ.lock=true;if(!q.miss)QZ.ok++;chime(true);setTimeout(()=>{if(q.en)enSay(q.en);else say('Giỏi quá!')},350);QZ.i++;if(q.why){qzWhy(q);qzWait()}else setTimeout(qzNext,1400)}
+function qzWhy(q){const h=$('#qzB .qhint');if(h&&q.why){h.classList.add('why');h.innerHTML='💡 '+esc(q.why)}}
+function qzWait(){const h=$('#qzB .qhint');if(h)h.insertAdjacentHTML('afterend','<button class="btn qnext" id="qzNx">Câu tiếp theo ›</button>')}
 function qzReview(){const L=QZ.wrong.map(q=>Object.assign({},q,{miss:0,o:shuffle(q.o.slice())}));let j=0;const k=QZ.key;quiz('Ôn lại câu sai',null,()=>L[j++%L.length],L.length,k);}
 function qzEnd(){if(!QZ.key){const all=QZ.ok===QZ.n;$('#qzP').textContent='';$('#qzB').innerHTML=`<div class="qend"><div class="qstars">${all?'🌟':'💪'}</div><h2>${all?'Bé đã sửa hết câu sai!':'Gần được rồi!'}</h2><p>Đúng ${QZ.ok}/${QZ.n} câu ôn lại</p><div class="qendb">${QZ.wrong.length?'<button class="btn" id="qzRev">🔁 Ôn tiếp '+QZ.wrong.length+' câu</button>':''}<button class="btn ghost" id="qzDone">Xong</button></div></div>`;if(all){chime(true);say('Giỏi quá!')}return}
  const st=QZ.ok>=9?3:QZ.ok>=7?2:QZ.ok>=5?1:0;if(st>(H[QZ.key]||0)){H[QZ.key]=st;hSave()}dayMark(QZ.key.indexOf('en.')===0?'en':'toan');const earn=QZ.ok?petEarn(QZ.ok+st*2,QZ.key.indexOf('en.')===0?'Tiếng Anh':'Toán',null,0,st>=2):0;
@@ -208,7 +248,7 @@ const stars=n=>'<span class="st">'+'★'.repeat(n||0)+'<i>'+'★'.repeat(3-(n||0
 function dayPick(list,key){const d=new Date(),seed=d.getFullYear()*400+d.getMonth()*31+d.getDate();const todo=list.filter(x=>(H[key(x)]||0)<3);const l=todo.length?todo:list;return l[seed%l.length]}
 function thRender(){
  $('#toanG').innerHTML=[1,2,3,4,5].map(g=>`<button data-tg="${g}"${g===thG?' class="on"':''}>Lớp ${g}</button>`).join('');
- const nx=nextSkill(thG);$('#toanList').innerHTML=MATH[thG].map(m=>`<div class="sk${m===nx?' nx':''}">${m===nx?'<em class="nxb">👉 Bài tiếp theo</em>':''}<span class="fe">${m.e}</span><div><b>${esc(m.n)}</b>${stars(H['toan.'+thG+'.'+m.k])}</div><button class="btn" data-mq="${thG}.${m.k}">Làm bài</button></div>`).join('');
+ const nx=nextSkill(thG);$('#toanList').innerHTML=MATH[thG].map(m=>`<div class="sk${m===nx?' nx':''}">${m===nx?'<em class="nxb">👉 Bài tiếp theo</em>':''}<span class="fe">${m.e}</span><div><b>${esc(m.n)}</b>${stars(H['toan.'+thG+'.'+m.k])}${m.guide?`<button class="lnk" data-mg="${m.k}">📘 Xem cách làm</button>`:''}</div><button class="btn" data-mq="${thG}.${m.k}">Làm bài</button></div>`).join('');
  $('#enList').innerHTML=ENT.map(T=>`<div class="sk"><span class="fe">${T.e}</span><div><b>${esc(T.n)}</b><small class="mut">${T.w.length} từ</small>${stars(H['en.'+T.k])}</div><div class="skb"><button class="btn ghost" data-fc="${T.k}">🃏 Thẻ từ</button><button class="btn" data-enq="${T.k}">✏️ Luyện</button></div></div>`).join('');
  $('#trTabs').innerHTML=[['tr','📖 Truyện kể'],['dd','🎵 Đồng dao']].map(([k,n])=>`<button data-trt="${k}"${k===trTab?' class="on"':''}>${n}</button>`).join('');
  $('#trList').innerHTML=trCards();
@@ -223,7 +263,7 @@ function thRender(){
  <a class="thc" href="#video" style="--c:#f2a900;text-decoration:none;color:inherit"><span class="fe">🎬</span><small>Xem</small><b>Video học Toán, Tiếng Anh, Khoa học</b><span class="btn ghost">Mở video</span></a>`}
 document.addEventListener('click',e=>{const t=e.target;let b;
  if(b=t.closest('[data-tg]')){thG=+b.dataset.tg;thRender();return}
- if(b=t.closest('[data-mq]')){const [g,k]=b.dataset.mq.split('.'),m=MATH[g].find(x=>x.k===k);quiz('Toán lớp '+g+' · '+m.n,'toan.'+g+'.'+k,m.g);return}
+ if(b=t.closest('[data-mq]')){const [g,k]=b.dataset.mq.split('.'),m=MATH[g].find(x=>x.k===k);if(m.guide&&!H['toan.'+g+'.'+k]&&!H['seen.g'+k]){H['seen.g'+k]=1;hSave();qzOpen('📘 Cách làm',PTGUIDE);return}quiz('Toán lớp '+g+' · '+m.n,'toan.'+g+'.'+k,m.g);return}
  if(b=t.closest('[data-enq]')){const T=ENT.find(x=>x.k===b.dataset.enq);quiz('Tiếng Anh · '+T.n,'en.'+T.k,()=>enQ(T));return}
  if(b=t.closest('[data-fc]')){flash(ENT.find(x=>x.k===b.dataset.fc));return}
  if(b=t.closest('[data-qo]')){qzAns(b);return}
@@ -234,6 +274,9 @@ document.addEventListener('click',e=>{const t=e.target;let b;
  if(b=t.closest('#rdPlay')){if(b.dataset.on){QZ.tok++;try{AEL.pause()}catch(x){}AEL.onended=null;b.textContent='▶ Nghe tiếp';delete b.dataset.on;$('#qzB').querySelectorAll('[data-rp]').forEach(p=>p.classList.remove('on'))}else readPlay();return}
  if(b=t.closest('[data-rp]')){readPlay(+b.dataset.rp);return}
  if(t.closest('#qzRev')){qzReview();return}
+ if(t.closest('#qzNx')){qzNext();return}
+ if(b=t.closest('[data-mqgo]')){const [g,k]=b.dataset.mqgo.split('.'),m=MATH[g].find(x=>x.k===k);quiz('Toán lớp '+g+' · '+m.n,'toan.'+g+'.'+k,m.g);return}
+ if(b=t.closest('[data-mg]')){qzOpen('📘 Cách làm',PTGUIDE);return}
  if(t.closest('#qzSay')){mPlay(QZ.cur);return}
  if(t.closest('#qzAgain')){quiz(QZ.title,QZ.key,QZ.gen);return}
  if(t.closest('#qzX,#qzDone,#qzPet')){qzClose();return}});
