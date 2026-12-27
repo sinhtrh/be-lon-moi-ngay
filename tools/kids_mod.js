@@ -126,6 +126,72 @@ const PTGUIDE=`<div class="ptg"><h2>Chọn phép tính thế nào?</h2>
 <p class="ptw">Từ hay gặp: “tất cả, cả hai” → tìm tổng thể. “còn lại, bao nhiêu bạn nam” → tìm bộ phận. “mỗi … có” → các phần bằng nhau.</p>
 <h3>3 bước khi làm bài</h3><ol><li>Đọc kỹ đề, tìm cái đã biết và cái phải tìm.</li><li>Vẽ sơ đồ đoạn thẳng.</li><li>Hỏi: tìm số lớn hay số bé? Tìm tổng thể hay bộ phận? Các phần có bằng nhau không?</li></ol>
 <button class="btn" data-mqgo="2.pt">Bắt đầu luyện tập</button></div>`;
+/* toán giờ: khoảng thời gian */
+const H12=h=>h>12?h-12:h,PD=h=>h<=10?'sáng':h<=12?'trưa':h<=18?'chiều':h<=21?'tối':'đêm',hL=h=>`${H12(h)} giờ ${PD(h)}`,hO=h=>h>12?`${h} giờ (${hL(h)})`:hL(h);
+const TX=(x,y,t,c,f,a)=>`<text x="${x}" y="${y}" text-anchor="${a||'middle'}" font-size="${f||15}" font-weight="700" fill="${c||'#1d1a14'}">${t}</text>`;
+function svgTime(l,r,mid){return `<svg class="qbar" viewBox="0 0 300 84" role="img" aria-label="Sơ đồ thời gian">${TX(4,16,l,'#2a6fd6',15,'start')}${TX(296,16,r,'#c2185b',15,'end')}<line x1="20" y1="34" x2="280" y2="34" stroke="#8ecbff" stroke-width="7" stroke-linecap="round"/><circle cx="20" cy="34" r="8" fill="#3a86ff"/><circle cx="280" cy="34" r="8" fill="#e8457c"/><path d="M20 50 v6 h260 v-6" fill="none" stroke="#555" stroke-width="1.5"/>${TX(150,76,mid,null,17)}</svg>`}
+function svgHop(s,e){const n=e-s,X=h=>+(20+(h-s)*260/n).toFixed(1);let o='';
+ for(let h=s;h<=e;h++){const x=X(h),c=h===s?'#2a6fd6':h===e?'#c2185b':h===12?'#a86400':'#1d1a14';if(h<e)o+=`<path d="M${x} 46 Q${(x+X(h+1))/2} 14 ${X(h+1)} 46" fill="none" stroke="#2bb673" stroke-width="2"/>`;
+  o+=`<circle cx="${x}" cy="46" r="${h===s||h===e?6:3.5}" fill="${c}"/>`+TX(x,66,h,c,n>9?12:14)}
+ return `<svg class="qbar" viewBox="0 0 300 102" role="img" aria-label="Đếm từng giờ từ ${s} giờ đến ${e} giờ">${TX(4,14,hL(s),'#2a6fd6',14,'start')}${TX(296,14,hL(e),'#c2185b',14,'end')}<line x1="20" y1="46" x2="280" y2="46" stroke="#bbb" stroke-width="2"/>${o}<path d="M20 74 v5 h260 v-5" fill="none" stroke="#555" stroke-width="1.5"/>${TX(150,97,n+' giờ',null,16)}</svg>`}
+/* [câu đầu, câu giữa, câu hỏi, giờ đi từ-đến, số giờ từ-đến] */
+const KTX=[
+ [n=>`Gia đình ${n} đi ô tô từ Hà Nội lúc`,'và đến Sa Pa lúc',n=>`Hỏi gia đình ${n} đi từ Hà Nội đến Sa Pa hết mấy giờ?`,5,10,5,7],
+ [()=>'Một đoàn tàu rời ga lúc','và đến nơi lúc',()=>'Hỏi đoàn tàu chạy hết mấy giờ?',6,15,2,6],
+ [n=>`Lớp của ${n} đi tham quan lúc`,'và về đến trường lúc',()=>'Hỏi chuyến tham quan kéo dài mấy giờ?',7,8,6,9],
+ [()=>'Một cửa hàng mở cửa lúc','và đóng cửa lúc',()=>'Hỏi cửa hàng mở cửa trong mấy giờ?',7,9,8,12],
+ [()=>'Bác nông dân ra đồng lúc','và về nhà lúc',()=>'Hỏi bác nông dân ở ngoài đồng trong mấy giờ?',5,8,3,6]];
+const optN=(a,c)=>{const l=[a];c.forEach(x=>{if(l.length<4&&!l.includes(x))l.push(x)});return shuffle(l)};
+function ktQ(){const A=pk(NAMES),r=Math.random(),T=(q,g,a,o,ex)=>MQ(`<div class="qtxt story">${q}</div>${g}`,a,o,ex);
+ if(r<.75){const calc=r<.2;let c,s,e;do{c=pk(KTX);s=RN(c[3],c[4]);e=s+RN(c[5],c[6])}while(calc&&(s>11||e<13));
+  const d=e-s,x=H12(e),cv=[s,e].filter(h=>h>12).map(h=>`${hL(h)} là ${h} giờ`).join(', ');
+  const q=`${c[0](A)} ${hL(s)} ${c[1]} ${hL(e)}. ${c[2](A)}`,sum='Con vừa cộng hai giờ trên đồng hồ. Muốn biết hết bao lâu thì lấy giờ kết thúc trừ giờ bắt đầu.';
+  const why=(cv?`Đổi: ${cv}. `:'')+`Muốn biết hết bao lâu thì lấy giờ kết thúc − giờ bắt đầu: ${e} − ${s} = ${d} (giờ).`+(s<12&&e>12?` Đếm lại: từ ${s} giờ đến 12 giờ trưa là ${12-s} giờ, từ 12 giờ trưa đến ${hL(e)} là ${e-12} giờ, ${12-s} + ${e-12} = ${d}.`:'');
+  const ex={why,whyH:svgHop(s,e),hint:cv?'Gợi ý: đổi giờ chiều, giờ tối trước (cộng thêm 12). Rồi lấy giờ kết thúc trừ giờ bắt đầu.':'Gợi ý: đếm từng giờ từ lúc bắt đầu đến lúc kết thúc.'},g=svgTime(hL(s),hL(e),'? giờ');
+  if(calc){const a=`${e} − ${s}`,k=`${e} + ${s}`,wr=[[k,e+s],[`${x} + ${s}`,x+s],[Math.max(x,s)+' − '+Math.min(x,s),Math.abs(x-s)],[`${e} − 12`,x],[`${e} + 12`,e+12]].filter(y=>y[1]!==d).map(y=>y[0]);ex.hb={[k]:sum};if(x+s!==d)ex.hb[`${x} + ${s}`]=sum;
+   return T(q+' Phép tính nào đúng?',g,a,optN(a,wr),ex)}
+  const w=n=>n+' giờ';ex.hb={[w(e+s)]:sum,[w(e)]:`${e} giờ là lúc kết thúc, không phải số giờ đã trôi qua.`};
+  return T(q,g,w(d),optN(w(d),[w(e+s)].concat(shuffle([w(d+1),w(d-1),w(Math.abs(x-s)||d+2),w(e)]))),ex)}
+ const s=RN(6,14),d=RN(2,6),e=s+d,ship=Math.random()<.5;
+ if(r<.88)return T(ship?`Một đoàn tàu rời ga lúc ${hL(s)} và chạy trong ${d} giờ. Hỏi đoàn tàu đến nơi lúc mấy giờ?`:`${A} đi về quê lúc ${hL(s)}, đi trong ${d} giờ thì đến nơi. Hỏi ${A} đến nơi lúc mấy giờ?`,svgTime(hL(s),'? giờ',d+' giờ'),hO(e),optN(hO(e),[hO(s-d>0?s-d:e+2)].concat(shuffle([hO(e+1),hO(e-1)]))),
+  {why:`Biết giờ bắt đầu và số giờ trôi qua, tìm giờ kết thúc thì làm phép cộng: ${s} + ${d} = ${e}. ${e>12?`${e} giờ là ${hL(e)}.`:''}`,whyH:svgHop(s,e),hint:'Gợi ý: đến nơi thì muộn hơn lúc đi. Muộn hơn thì cộng hay trừ?'});
+ return T(ship?`Một đoàn tàu chạy trong ${d} giờ và đến nơi lúc ${hL(e)}. Hỏi đoàn tàu rời ga lúc mấy giờ?`:`${A} đi về quê trong ${d} giờ và đến nơi lúc ${hL(e)}. Hỏi ${A} bắt đầu đi lúc mấy giờ?`,svgTime('? giờ',hL(e),d+' giờ'),hO(s),optN(hO(s),[hO(e+d)].concat(shuffle([hO(s+1),hO(s-1)]))),
+  {why:`Biết giờ kết thúc và số giờ trôi qua, tìm giờ bắt đầu thì làm phép trừ: ${e} − ${d} = ${s}.${e>12?` (${hL(e)} là ${e} giờ)`:''}`,whyH:svgHop(s,e),hint:'Gợi ý: lúc đi thì sớm hơn lúc đến nơi. Sớm hơn thì cộng hay trừ?'})}
+const KTGUIDE=`<div class="ptg"><h2>Tính khoảng thời gian thế nào?</h2>
+<h3>1. Có hai loại “giờ”, đừng lẫn nhé</h3><div class="ptt"><div><b>🕗 Giờ trên đồng hồ</b><span>Có chữ <b>“lúc”</b></span><span>đi <b>lúc</b> 8 giờ sáng, đến <b>lúc</b> 2 giờ chiều</span></div><div><b>⏳ Số giờ trôi qua</b><span>Có chữ <b>“hết mấy giờ”, “trong mấy giờ”</b></span><span>đi <b>hết</b> 6 giờ</span></div></div>
+<h3>2. Làm phép tính gì?</h3>${svgTime('Bắt đầu','Kết thúc','Số giờ trôi qua')}
+<div class="ptr"><b>Số giờ trôi qua</b> = Kết thúc <b>−</b> Bắt đầu</div><div class="ptr"><b>Giờ kết thúc</b> = Bắt đầu <b>+</b> Số giờ trôi qua</div><div class="ptr"><b>Giờ bắt đầu</b> = Kết thúc <b>−</b> Số giờ trôi qua</div>
+<h3>3. Giờ chiều, giờ tối: cộng thêm 12</h3><div class="ptr">1 giờ chiều = 13 giờ, 2 giờ chiều = 14 giờ, 3 giờ chiều = 15 giờ, …, 8 giờ tối = 20 giờ</div>
+<h3>Bài mẫu</h3><p>Gia đình An đi ô tô từ Hà Nội <b>lúc</b> 8 giờ sáng và đến Nghệ An <b>lúc</b> 2 giờ chiều. Hỏi gia đình An đi <b>hết mấy giờ</b>?</p>${svgHop(8,14)}
+<div class="ptr pts"><i>Bài giải</i><span>Đổi: 2 giờ chiều = 14 giờ</span><span>Gia đình An đi từ Hà Nội đến Nghệ An hết số giờ là:</span><b>14 − 8 = 6 (giờ)</b><span>Đáp số: 6 giờ</span></div>
+<p class="ptw">⚠️ Hay nhầm: lấy <b>14 + 8</b>. 14 giờ và 8 giờ đều là giờ trên đồng hồ. Cộng hai giờ trên đồng hồ thì không ra số giờ đã đi.</p>
+<p class="ptw">✅ Thử lại: từ 8 giờ đến 12 giờ trưa là 4 giờ, từ 12 giờ trưa đến 2 giờ chiều là 2 giờ. 4 + 2 = 6 (giờ). Đúng rồi!</p>
+<button class="btn" data-mqgo="2.kt">Bắt đầu luyện tập</button></div>`;
+/* toán tuần: tuần trước, tuần sau */
+const TH=['thứ Hai','thứ Ba','thứ Tư','thứ Năm','thứ Sáu','thứ Bảy','Chủ nhật'],THS=['T2','T3','T4','T5','T6','T7','CN'],MD=[31,28,31,30,31,30,31,31,30,31,30,31],cap=t=>t[0].toUpperCase()+t.slice(1);
+/* D: ngày đã biết, w: cột của thứ, hi: ngày cần tìm, m: 0 = chỉ ngày đã biết, 1 = thêm ô "?", 2 = đủ các ngày */
+function svgWeek(D,w,dim,hi,m){let o='';THS.forEach((t,c)=>{o+=TX(84+c*33,15,t,c===6?'#c2185b':'#555',13)});
+ [-1,0,1].forEach(r=>{const y=22+(r+1)*30;o+=TX(0,y+19,['Tuần trước','Tuần này','Tuần sau'][r+1],r?'#555':'#2a6fd6',11.5,'start');
+  for(let c=0;c<7;c++){const n=D+r*7+c-w,ok=n>=1&&n<=dim,k=n===D,q=n===hi;o+=`<rect x="${69+c*33}" y="${y}" width="30" height="27" rx="6" fill="${k?'#8ecbff':q&&m?'#ffd84d':ok?'#fff':'#f1ede0'}" stroke="#d9d2bd"/>`;
+   const t=!ok?'':k?n:q&&m===1?'?':m===2?n:'';if(t!=='')o+=TX(84+c*33,y+19,t,null,14)}});
+ return `<svg class="qbar" viewBox="0 0 300 114" role="img" aria-label="Ba tuần trên tờ lịch">${o}</svg>`}
+function tuQ(){const t=pk([0,0,1,1,2,2,3]);let mo,D,k;do{mo=RN(1,12);D=RN(1,MD[mo-1]);k=t===0?7:t===1?-7:t===2?pk([7,-7]):pk([-2,-1,1,2,3])}while(D+k<1||D+k>MD[mo-1]);
+ const w=RN(0,6),n=D+k,dim=MD[mo-1],W=TH[w],sau=k>0;
+ if(t<2){const op=D-k,o=optN(String(n),(op>=1&&op<=dim?[op]:[]).concat(shuffle([n+1,n-1,D+(sau?1:-1),n+2]).filter(x=>x>=1&&x<=dim)).map(String));
+  return MQ(`<div class="qtxt story">${cap(W)} tuần này là ngày ${D} tháng ${mo}. Hỏi ${W} tuần ${sau?'sau':'trước'} là ngày bao nhiêu?</div>${svgWeek(D,w,dim,n,1)}`,String(n),o,
+   {why:`Một tuần có 7 ngày. “Tuần ${sau?'sau':'trước'}” là ${sau?'đi tới':'lùi lại'} 7 ngày nên làm phép ${sau?'cộng':'trừ'}: ${D} ${sau?'+':'−'} 7 = ${n}.`,whyH:svgWeek(D,w,dim,n,2),hb:{[op]:`Con nhầm chiều rồi. Tuần ${sau?'sau thì ngày lớn hơn':'trước thì ngày bé hơn'}, cộng 7 hay trừ 7 nhỉ?`},hint:'Gợi ý: một tuần có 7 ngày. Tuần sau thì cộng 7, tuần trước thì trừ 7.'})}
+ const a=((w+k)%7+7)%7,steps=[];for(let i=1;i<=Math.abs(k);i++)steps.push(TH[((w+(sau?i:-i))%7+7)%7]);
+ return MQ(`<div class="qtxt story">${cap(W)} tuần này là ngày ${D} tháng ${mo}. Hỏi ngày ${n} tháng ${mo} là thứ mấy?</div>${svgWeek(D,w,dim,n,0)}`,cap(TH[a]),optN(cap(TH[a]),shuffle([a+1,a+6,a+2,a+5]).map(i=>cap(TH[i%7]))),
+  {why:t===2?`Ngày ${D} và ngày ${n} cách nhau 7 ngày, đúng một tuần, nên cùng là ${W}.`:`Từ ngày ${D} ${sau?'đếm tới':'đếm lùi'} ${Math.abs(k)} ngày: ${steps.join(', ')}. Vậy ngày ${n} là ${TH[a]}.`,whyH:svgWeek(D,w,dim,n,2),hint:'Gợi ý: hai ngày cách nhau mấy ngày? Cách đúng 7 ngày thì cùng thứ. Nếu ít hơn 7 thì đếm từng ngày.'})}
+const TUGUIDE=`<div class="ptg"><h2>Tuần trước, tuần sau</h2>
+<h3>1. Một tuần có 7 ngày</h3><p>Trên tờ lịch, các ngày cùng thứ nằm thẳng một cột. Xuống một hàng là thêm 7 ngày, lên một hàng là bớt 7 ngày.</p>${svgWeek(15,1,31,22,2)}
+<div class="ptr"><b>Tuần sau</b>, cùng thứ = ngày đó <b>+&nbsp;7</b></div><div class="ptr"><b>Tuần trước</b>, cùng thứ = ngày đó <b>−&nbsp;7</b></div>
+<h3>Bài mẫu</h3><p>Thứ Ba tuần này là ngày 15 tháng 1. Vậy thứ Ba tuần trước là ngày mấy? Ngày 22 tháng 1 là thứ mấy?</p>
+<div class="ptr pts"><span>Tuần trước thì trừ 7: <b>15 − 7 = 8</b>. Thứ Ba tuần trước là ngày 8.</span><span>Từ ngày 15 đến ngày 22: <b>22 − 15 = 7</b>, đúng một tuần. Ngày 22 cũng là thứ Ba.</span></div>
+<p class="ptw">⚠️ Đừng lẫn: <b>trước</b> là đã qua, ngày bé hơn, làm phép <b>trừ</b>. <b>Sau</b> là chưa đến, ngày lớn hơn, làm phép <b>cộng</b>.</p>
+<p class="ptw">Nếu hai ngày cách nhau ít hơn 7 ngày thì đếm từng ngày. Ví dụ: ngày 15 là thứ Ba, ngày 16 là thứ Tư, ngày 17 là thứ Năm.</p>
+<button class="btn" data-mqgo="2.tuan">Bắt đầu luyện tập</button></div>`;
+const GUIDES={pt:PTGUIDE,kt:KTGUIDE,tuan:TUGUIDE};
 const MATH={
 1:[
  {k:'c10',e:'➕',n:'Cộng trong phạm vi 10',g:()=>{const a=RN(0,9),b=RN(0,10-a);return MQ(qx(a,'+',b),a+b,nOpts(a+b,3))}},
@@ -149,6 +215,8 @@ const MATH={
  {k:'tim',e:'🔍',n:'Tìm số còn thiếu',g:()=>{const t=RN(0,2);if(t===0){const a=RN(5,60),b=RN(5,39);return MQ(`<div class="qbig">? + ${b} = ${a+b}</div>`,a,nOpts(a,6))}
   if(t===1){const a=RN(5,60),b=RN(5,39);return MQ(`<div class="qbig">${a} + ? = ${a+b}</div>`,b,nOpts(b,6))}const c=RN(5,50),b=RN(5,40);return MQ(`<div class="qbig">? − ${b} = ${c}</div>`,b+c,nOpts(b+c,6))}},
  {k:'gio',e:'🕒',n:'Xem đồng hồ',g:()=>{const h=RN(1,12),m=pk([0,15,30]),s=new Set([tLbl(h,m)]);while(s.size<4)s.add(tLbl(Math.random()<.5?h:RN(1,12),pk([0,15,30])));return MQ(`<div class="qtxt">Đồng hồ chỉ mấy giờ?</div>${clockSvg(h,m)}`,tLbl(h,m),shuffle([...s]))}},
+ {k:'kt',e:'⏳',n:'Tính khoảng thời gian: đi hết mấy giờ?',guide:1,g:ktQ},
+ {k:'tuan',e:'📅',n:'Tuần trước, tuần sau: ngày mấy, thứ mấy?',guide:1,g:tuQ},
  {k:'dv',e:'📏',n:'Đơn vị đo: cm, dm, m, km',g:()=>{const n=RN(2,9),t=pk([['1 dm','cm',10],[n+' dm','cm',n*10],['1 m','dm',10],['1 m','cm',100],[n+' m','dm',n*10],['1 km','m',1000],[n*10+' cm','dm',n]]);
   return MQ(`<div class="qbig">${t[0]} = ? ${t[1]}</div>`,t[2],oSet(t[2],[t[2]*10,t[2]/10,t[2]+n,t[2]+1]))}},
  {k:'pt',e:'🤔',n:'Chọn phép tính cho bài toán có lời văn',guide:1,g:ptQ},
@@ -211,16 +279,16 @@ function mSegT(t){const L=[];t.split(/(\d+)/).forEach(x=>{if(/^\d+$/.test(x)){L.
  x.split(/(Lan|Minh|Hoa|Nam|Mai|Bình|Linh|An)(?=[\s,.?]|$)/).forEach(y=>{y=y.trim().replace(/^[,.]\s*/,'');if(/\p{L}/u.test(y))L.push(['mt/'+mHash(y)+'.mp3',y])})});return L}
 function mPlay(q){const tok=++QZ.tok,L=mSeg(mSay(q));let i=0;const go=()=>{if(QZ.tok!==tok||i>=L.length){if(QZ.tok===tok)AEL.onended=null;return}const f=L[i++];AEL.onended=()=>setTimeout(go,40);const p=playClip(f);if(p&&p.catch)p.catch(()=>{AEL.onended=null;setTimeout(go,40)})};go()}
 function quiz(title,key,gen,n,rev){Object.assign(QZ,{title,key,gen,i:0,ok:0,n:n||10,lock:false,wrong:[],revOf:rev||null,read:/^toan\.[12]\./.test(key||rev||'')});QZ.tok=(QZ.tok||0)+1;qzOpen(title);qzNext()}
-function qzNext(){if(QZ.i>=QZ.n)return qzEnd();let q;for(let t=0;t<20;t++){q=QZ.gen();if(!QZ.last||q.q!==QZ.last)break}QZ.last=q.q;QZ.cur=q;QZ.lock=false;
+function qzNext(){$('#qz').scrollTop=0;if(QZ.i>=QZ.n)return qzEnd();let q;for(let t=0;t<20;t++){q=QZ.gen();if(!QZ.last||q.q!==QZ.last)break}QZ.last=q.q;QZ.cur=q;QZ.lock=false;
  $('#qzP').innerHTML=`Câu ${QZ.i+1}/${QZ.n} · ⭐ ${QZ.ok}`;
  $('#qzB').innerHTML=`<div class="qcard${QZ.read?' rd2':''}">${QZ.read?'<button class="qsay" id="qzSay" aria-label="Nghe đề">🔊</button>':''}${q.q}</div><div class="qopts${q.pic?' pic':''}${q.o.length===3?' three':''}">${q.o.map(o=>`<button data-qo="${esc(o)}">${esc(o)}</button>`).join('')}</div><div class="qhint" aria-live="polite"></div><div class="qbarp"><i style="width:${QZ.i*10}%"></i></div>`;
  if(q.auto)setTimeout(()=>enSay(q.en),250);if(QZ.read){const tk=QZ.tok;setTimeout(()=>{if(QZ.tok===tk&&QZ.cur===q)mPlay(q)},350)}}
 function qzAns(b){if(QZ.lock||b.classList.contains('bad'))return;if(QZ.read){QZ.tok++;AEL.onended=null}const q=QZ.cur,ok=b.dataset.qo===q.a;b.classList.add(ok?'ok':'bad');
  if(!ok){q.miss=(q.miss||0)+1;chime(false);if(q.miss===1)QZ.wrong.push(q);
   if(q.miss>=2){QZ.lock=true;$('#qzB').querySelectorAll('[data-qo]').forEach(x=>{if(x.dataset.qo===q.a)x.classList.add('ok')});qzWhy(q);QZ.i++;q.why?qzWait():setTimeout(qzNext,2200)}
-  else{const h=$('#qzB .qhint');if(h)h.textContent=q.hint||'Chưa đúng, bé thử lại nhé!';say('Chưa đúng, thử lại nhé')}return}
+  else{const h=$('#qzB .qhint');if(h)h.textContent=(q.hb&&q.hb[b.dataset.qo])||q.hint||'Chưa đúng, bé thử lại nhé!';if(h)h.scrollIntoView({block:'nearest'});say('Chưa đúng, thử lại nhé')}return}
  QZ.lock=true;if(!q.miss)QZ.ok++;chime(true);setTimeout(()=>{if(q.en)enSay(q.en);else say('Giỏi quá!')},350);QZ.i++;if(q.why){qzWhy(q);qzWait()}else setTimeout(qzNext,1400)}
-function qzWhy(q){const h=$('#qzB .qhint');if(h&&q.why){h.classList.add('why');h.innerHTML='💡 '+esc(q.why)}}
+function qzWhy(q){const h=$('#qzB .qhint');if(h&&q.why){h.classList.add('why');h.innerHTML='💡 '+esc(q.why)+(q.whyH||'')}}
 function qzWait(){const h=$('#qzB .qhint');if(h)h.insertAdjacentHTML('afterend','<button class="btn qnext" id="qzNx">Câu tiếp theo ›</button>')}
 function qzReview(){const L=QZ.wrong.map(q=>Object.assign({},q,{miss:0,o:shuffle(q.o.slice())}));let j=0;const k=QZ.key;quiz('Ôn lại câu sai',null,()=>L[j++%L.length],L.length,k);}
 function qzEnd(){if(!QZ.key){const all=QZ.ok===QZ.n;$('#qzP').textContent='';$('#qzB').innerHTML=`<div class="qend"><div class="qstars">${all?'🌟':'💪'}</div><h2>${all?'Bé đã sửa hết câu sai!':'Gần được rồi!'}</h2><p>Đúng ${QZ.ok}/${QZ.n} câu ôn lại</p><div class="qendb">${QZ.wrong.length?'<button class="btn" id="qzRev">🔁 Ôn tiếp '+QZ.wrong.length+' câu</button>':''}<button class="btn ghost" id="qzDone">Xong</button></div></div>`;if(all){chime(true);say('Giỏi quá!')}return}
@@ -263,7 +331,7 @@ function thRender(){
  <a class="thc" href="#video" style="--c:#f2a900;text-decoration:none;color:inherit"><span class="fe">🎬</span><small>Xem</small><b>Video học Toán, Tiếng Anh, Khoa học</b><span class="btn ghost">Mở video</span></a>`}
 document.addEventListener('click',e=>{const t=e.target;let b;
  if(b=t.closest('[data-tg]')){thG=+b.dataset.tg;thRender();return}
- if(b=t.closest('[data-mq]')){const [g,k]=b.dataset.mq.split('.'),m=MATH[g].find(x=>x.k===k);if(m.guide&&!H['toan.'+g+'.'+k]&&!H['seen.g'+k]){H['seen.g'+k]=1;hSave();qzOpen('📘 Cách làm',PTGUIDE);return}quiz('Toán lớp '+g+' · '+m.n,'toan.'+g+'.'+k,m.g);return}
+ if(b=t.closest('[data-mq]')){const [g,k]=b.dataset.mq.split('.'),m=MATH[g].find(x=>x.k===k);if(m.guide&&!H['toan.'+g+'.'+k]&&!H['seen.g'+k]){H['seen.g'+k]=1;hSave();qzOpen('📘 Cách làm',GUIDES[k]);return}quiz('Toán lớp '+g+' · '+m.n,'toan.'+g+'.'+k,m.g);return}
  if(b=t.closest('[data-enq]')){const T=ENT.find(x=>x.k===b.dataset.enq);quiz('Tiếng Anh · '+T.n,'en.'+T.k,()=>enQ(T));return}
  if(b=t.closest('[data-fc]')){flash(ENT.find(x=>x.k===b.dataset.fc));return}
  if(b=t.closest('[data-qo]')){qzAns(b);return}
@@ -276,7 +344,7 @@ document.addEventListener('click',e=>{const t=e.target;let b;
  if(t.closest('#qzRev')){qzReview();return}
  if(t.closest('#qzNx')){qzNext();return}
  if(b=t.closest('[data-mqgo]')){const [g,k]=b.dataset.mqgo.split('.'),m=MATH[g].find(x=>x.k===k);quiz('Toán lớp '+g+' · '+m.n,'toan.'+g+'.'+k,m.g);return}
- if(b=t.closest('[data-mg]')){qzOpen('📘 Cách làm',PTGUIDE);return}
+ if(b=t.closest('[data-mg]')){qzOpen('📘 Cách làm',GUIDES[b.dataset.mg]);return}
  if(t.closest('#qzSay')){mPlay(QZ.cur);return}
  if(t.closest('#qzAgain')){quiz(QZ.title,QZ.key,QZ.gen);return}
  if(t.closest('#qzX,#qzDone,#qzPet')){qzClose();return}});
