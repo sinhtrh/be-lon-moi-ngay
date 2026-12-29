@@ -191,7 +191,121 @@ const TUGUIDE=`<div class="ptg"><h2>Tuần trước, tuần sau</h2>
 <p class="ptw">⚠️ Đừng lẫn: <b>trước</b> là đã qua, ngày bé hơn, làm phép <b>trừ</b>. <b>Sau</b> là chưa đến, ngày lớn hơn, làm phép <b>cộng</b>.</p>
 <p class="ptw">Nếu hai ngày cách nhau ít hơn 7 ngày thì đếm từng ngày. Ví dụ: ngày 15 là thứ Ba, ngày 16 là thứ Tư, ngày 17 là thứ Năm.</p>
 <button class="btn" data-mqgo="2.tuan">Bắt đầu luyện tập</button></div>`;
-const GUIDES={pt:PTGUIDE,kt:KTGUIDE,tuan:TUGUIDE};
+/* ----- hình học lớp 2 ----- */
+const HP='#2a6fd6',HF=['#ffe28a','#a9ecc4','#b5dcff','#ffc6ad','#e3ccff'];
+const hSvg=(h,b,l)=>`<svg class="qbar" viewBox="0 0 300 ${h}" role="img" aria-label="${l||'Hình vẽ'}">${b}</svg>`;
+const hPath=(p,o)=>`<path d="M${p.map(a=>a.map(v=>+v.toFixed(1)).join(' ')).join('L')}${o&&o.z?'Z':''}" fill="${(o&&o.f)||'none'}" stroke="${(o&&o.c)||HP}" stroke-width="${(o&&o.w)||4}" stroke-linejoin="round" stroke-linecap="round"/>`;
+const hDot=(x,y,n,dx,dy)=>`<circle cx="${+x.toFixed(1)}" cy="${+y.toFixed(1)}" r="5" fill="#c2185b"/>`+(n?TX(+(x+(dx||0)).toFixed(1),+(y+(dy==null?-11:dy)).toFixed(1),n,null,16):'');
+/* 4 (hoặc 6) ô, mỗi ô một hình 140 x 92, đánh số */
+function hTiles(L,cols){const c=cols||2,w=300/c-4,h=c===3?84:96;let o='';L.forEach((b,i)=>{const x=(i%c)*(w+6)-(c===3?1:0)+1,y=Math.floor(i/c)*(h+6)+1;
+  o+=`<g transform="translate(${x.toFixed(1)} ${y})"><rect width="${(w-2).toFixed(1)}" height="${h}" rx="10" fill="#fffdf5" stroke="#d9d2bd"/><g transform="translate(${((w-2)/2).toFixed(1)} ${h/2})${c===3?' scale(.78)':''}">${b}</g>${c===2?`<circle cx="15" cy="15" r="11" fill="#1d1a14"/>${TX(15,20,i+1,'#fff',14)}`:''}</g>`});
+ return hSvg(Math.ceil(L.length/c)*(h+6),o,'Các hình để chọn')}
+const hPick=n=>['Hình 1','Hình 2','Hình 3','Hình 4'].slice(0,n||4);
+const hRot=(p,a)=>{const r=a*Math.PI/180,c=Math.cos(r),s=Math.sin(r);return p.map(([x,y])=>[x*c-y*s,x*s+y*c])};
+const hAbc=n=>shuffle(['A','B','C','D','E','G','H','I','K','M','N','P']).slice(0,n).sort();
+
+/* 1. điểm, đoạn thẳng, đường thẳng, đường cong, đường gấp khúc, ba điểm thẳng hàng */
+const LK={doan:'Đoạn thẳng',thang:'Đường thẳng',cong:'Đường cong',gk:'Đường gấp khúc'};
+const LW={doan:'Đoạn thẳng thì thẳng và có hai điểm ở hai đầu, dừng lại ở đó.',thang:'Đường thẳng thì thẳng và kéo dài mãi về hai phía, không dừng ở điểm nào.',cong:'Đường cong thì uốn lượn, không thẳng.',gk:'Đường gấp khúc gồm nhiều đoạn thẳng nối tiếp nhau, gấp lại ở mỗi chỗ nối.'};
+function hLine(k,nm){const a=RN(-14,14),f=Math.random()<.5?-1:1,n=nm||[];
+ if(k==='doan'){const [p,q]=hRot([[-42,0],[42,0]],a);return hPath([p,q])+hDot(p[0],p[1],n[0])+hDot(q[0],q[1],n[1])}
+ if(k==='thang'){const [p,q,r,s]=hRot([[-66,0],[66,0],[-28,0],[28,0]],a*.7);return hPath([p,q])+hDot(r[0],r[1],n[0])+hDot(s[0],s[1],n[1])}
+ if(k==='cong')return pk([`<path d="M-52 ${18*f}C-25 ${-55*f} 15 ${55*f} 52 ${-18*f}"`,`<path d="M-50 ${20*f}Q0 ${-58*f} 50 ${20*f}"`])+` fill="none" stroke="${HP}" stroke-width="4" stroke-linecap="round"/>`;
+ const y=RN(18,25)*f,p=Math.random()<.5?[[-50,y],[-10,-y],[48,y*.7]]:[[-54,y],[-22,-y],[14,y],[52,-y]];return hPath(p)+p.map(q=>hDot(q[0],q[1])).join('')}
+const HLH='Gợi ý: nét thẳng hay cong? Có dừng ở hai đầu không? Có chỗ gấp không?';
+function hTriple(p,nm,ln){const b=[];if(ln)b.push(hPath([ln[0],ln[1]],{c:ln[2]||'#8ecbff',w:3}));p.forEach((q,i)=>b.push(hDot(q[0],q[1],nm[i],0,q[1]<30?24:-12)));return hSvg(170,b.join(''),'Bốn điểm')}
+function duongQ(){const t=RN(0,9),k=pk(Object.keys(LK));
+ if(t<3){return MQ(`<div class="qtxt">Hình vẽ dưới đây là gì?</div>${hSvg(110,`<g transform="translate(150 58) scale(1.25)">${hLine(k)}</g>`)}`,LK[k],shuffle(Object.values(LK)),{why:LW[k],hint:HLH,hb:k==='doan'?{'Đường thẳng':'Đường thẳng kéo dài mãi về hai phía. Hình này dừng lại ở hai điểm đầu mà.'}:k==='thang'?{'Đoạn thẳng':'Đoạn thẳng dừng ở hai điểm đầu. Hình này còn kéo dài qua hai điểm đó.'}:{}})}
+ if(t<6){const L=shuffle(Object.keys(LK)),i=L.indexOf(k);return MQ(`<div class="qtxt">Hình nào là ${LK[k].toLowerCase()}?</div>${hTiles(L.map(x=>`<g transform="translate(7 4) scale(.84)">${hLine(x)}</g>`))}`,'Hình '+(i+1),hPick(),{why:LW[k],hint:HLH})}
+ /* ba điểm thẳng hàng: đúng một bộ ba trong bốn điểm */
+ const m=RN(-20,20)/100,y0=RN(80,90),xs=[RN(35,60),RN(120,170),RN(225,262)],Y=x=>y0+(x-150)*m,p=xs.map(x=>[x,Y(x)]),up=Math.random()<.5?-1:1,dx=RN(70,230);p.push([dx,Y(dx)+up*RN(48,56)]);
+ const nm=shuffle(hAbc(4)),tri=[[0,1,2],[0,1,3],[0,2,3],[1,2,3]].map(a=>a.map(i=>nm[i]).sort().join(', ')),full=[[12,Y(12)],[288,Y(288)]],show=Math.random()<.4;
+ return MQ(`<div class="qtxt">Ba điểm nào thẳng hàng?</div>${hTriple(p,nm,show?full:null)}`,tri[0],shuffle(tri),{why:`Ba điểm thẳng hàng là ba điểm cùng nằm trên một đường thẳng. Đặt thước qua ba điểm ${tri[0]} thì vừa khít, còn điểm ${nm[3]} nằm ngoài.`,whyH:hTriple(p,nm,full.concat('#2bb673')),hint:'Gợi ý: tưởng tượng đặt cái thước. Thước đi qua được ba điểm nào?'})}
+
+/* 2. hình tứ giác */
+const TG=[[[-40,-26],[34,-32],[46,24],[-30,30]],[[-30,-30],[30,-30],[30,30],[-30,30]],[[-46,-26],[46,-26],[46,26],[-46,26]],[[-24,-28],[24,-28],[46,28],[-46,28]],[[-22,-28],[48,-28],[22,28],[-48,28]],[[-6,-36],[34,-6],[-6,36],[-34,-6]],[[-44,4],[2,-34],[46,-8],[6,34]]];
+const KTG={tam:[[[0,-32],[44,28],[-44,28]],[[-44,-28],[40,-6],[-20,32]],[[-38,-30],[-38,30],[44,30]]],nam:[[[0,-36],[38,-8],[24,32],[-24,32],[-38,-8]],[[-34,-30],[24,-30],[46,2],[20,32],[-40,24]]],sau:[[[-22,-32],[22,-32],[44,0],[22,32],[-22,32],[-44,0]]]};
+const KTW={tam:'chỉ có 3 cạnh, là hình tam giác',nam:'có 5 cạnh',sau:'có 6 cạnh',tron:'không có cạnh nào, là hình tròn',cong:'có một nét cong, không phải cạnh thẳng'};
+const hQuad=i=>hPath(hRot(TG[i==null?RN(0,TG.length-1):i],RN(-10,10)),{z:1,f:pk(HF)});
+function hNot(k){if(k==='tron')return `<circle r="33" fill="${pk(HF)}" stroke="${HP}" stroke-width="4"/>`;if(k==='cong')return `<path d="M-40 26V-14Q0 -56 40 -14V26Z" fill="${pk(HF)}" stroke="${HP}" stroke-width="4" stroke-linejoin="round"/>`;return hPath(hRot(pk(KTG[k]),RN(-10,10)),{z:1,f:pk(HF)})}
+const TGH='Gợi ý: lấy ngón tay lần theo hình và đếm số cạnh thẳng. Hình tứ giác có đúng 4 cạnh.';
+function tugiacQ(){const t=RN(0,9),nk=shuffle(['tam','nam','sau','tron','cong']);
+ if(t<3){const L=shuffle([null].concat(nk.slice(0,3))),i=L.indexOf(null);return MQ(`<div class="qtxt">Hình nào là hình tứ giác?</div>${hTiles(L.map(x=>x?hNot(x):hQuad()))}`,'Hình '+(i+1),hPick(),{why:`Hình ${i+1} có 4 cạnh và 4 đỉnh nên là hình tứ giác. `+L.map((x,j)=>x?`Hình ${j+1} ${KTW[x]}.`:'').filter(Boolean).join(' '),hint:TGH})}
+ if(t<6){const k=nk[0],v=shuffle(TG.map((_,i)=>i)).slice(0,3),L=shuffle([null].concat(v)),i=L.indexOf(null);return MQ(`<div class="qtxt">Hình nào không phải là hình tứ giác?</div>${hTiles(L.map(x=>x===null?hNot(k):hQuad(x)))}`,'Hình '+(i+1),hPick(),{why:`Hình ${i+1} ${KTW[k]} nên không phải hình tứ giác. Ba hình kia đều có 4 cạnh. Hình vuông và hình chữ nhật cũng là hình tứ giác.`,hint:TGH})}
+ if(t<9){const n=RN(1,5),L=shuffle(Array(n).fill(null).concat(Array(6-n).fill(0).map(()=>pk(nk))));return MQ(`<div class="qtxt">Có bao nhiêu hình tứ giác?</div>${hTiles(L.map(x=>x?hNot(x):hQuad()),3)}`,n,shuffle([n].concat(shuffle([0,1,2,3,4,5,6].filter(x=>x!==n&&Math.abs(x-n)<4)).slice(0,3))).map(String),{why:`Đếm những hình có đúng 4 cạnh thẳng: có ${n} hình. Hình vuông, hình chữ nhật cũng là hình tứ giác.`,hint:TGH})}
+ const c=Math.random()<.5;return MQ(`<div class="qtxt">Hình tứ giác có mấy ${c?'cạnh':'đỉnh'}?</div>${hSvg(110,`<g transform="translate(150 55) scale(1.25)">${hQuad()}</g>`)}`,4,['2','3','4','5'],{why:'“Tứ” nghĩa là bốn. Hình tứ giác có 4 cạnh và 4 đỉnh.',hint:'Gợi ý: '+(c?'cạnh là các đoạn thẳng bao quanh hình.':'đỉnh là chỗ hai cạnh gặp nhau.')})}
+
+/* 3. đường gấp khúc */
+function hZig(L,nm,o){o=o||{};const S=L.reduce((a,b)=>a+(b||20),0),W=248;let x=26,y=0,d=Math.random()<.5&&!o.fix?1:-1;const p=[[x,y]];
+ L.forEach(l=>{const w=W*(l||20)/S;x+=w;y+=d*Math.min(95,w*1.5);d=-d;p.push([x,y])});
+ const mn=Math.min(...p.map(q=>q[1])),mx=Math.max(...p.map(q=>q[1])),k=Math.min(1,98/(mx-mn));p.forEach(q=>q[1]=38+(q[1]-mn)*k);
+ let b=hPath(p);p.forEach((q,i)=>{const pr=p[i-1]||p[i+1],top=q[1]<=pr[1];b+=hDot(q[0],q[1],o.e&&(i===0||i===p.length-1)?o.e[i?1:0]:nm?nm[i]:'',0,top?-11:22)});
+ if(!o.no)L.forEach((l,i)=>{const [a,c]=[p[i],p[i+1]],up=c[1]<a[1],mxx=(a[0]+c[0])/2,my=(a[1]+c[1])/2;const tw=l?(l+'').length*9+28:36;b+=`<rect x="${(mxx-tw/2).toFixed(1)}" y="${(my-10).toFixed(1)}" width="${tw}" height="20" rx="6" fill="#fff"/>${TX(+mxx.toFixed(1),+(my+5).toFixed(1),l?l+' cm':'? cm',l?'#1d1a14':'#c2185b',14)}`});
+ return hSvg(166,b,'Đường gấp khúc')}
+const GKH='Gợi ý: độ dài đường gấp khúc bằng tổng độ dài tất cả các đoạn. Con cộng đủ các đoạn chưa?';
+function gkQ(){const t=RN(0,9);
+ if(t<2){const n=RN(2,5);return MQ(`<div class="qtxt">Đường gấp khúc này gồm mấy đoạn thẳng?</div>${hZig(Array(n).fill(0).map(()=>RN(14,26)),hAbc(n+1),{no:1})}`,n,shuffle([n,n+1,n-1,n+2]).map(String),{why:`Đếm từng đoạn nối hai điểm liền nhau: có ${n} đoạn. Có ${n+1} điểm nhưng chỉ có ${n} đoạn thôi.`,hint:'Gợi ý: đếm các đoạn thẳng, đừng đếm các điểm nhé.',hb:{[n+1]:`Có ${n+1} điểm, nhưng câu hỏi hỏi số đoạn thẳng. Con đếm lại các đoạn nhé.`}})}
+ if(t<4){const a=RN(12,40),b=RN(12,40),s=a+b;return MQ(`<div class="qtxt story">Đường gấp khúc dài ${s} cm gồm hai đoạn thẳng. Một đoạn dài ${a} cm. Hỏi đoạn còn lại dài bao nhiêu xăng-ti-mét?</div>${hZig([a,0],null)}`,b,hOpt(b,[s+a,b+10,b-10,b+1,b-1]),{why:`Biết cả đường dài ${s} cm và một đoạn dài ${a} cm, tìm đoạn còn lại thì làm phép trừ: ${s} − ${a} = ${b} (cm).`,hint:'Gợi ý: biết tổng thể và một bộ phận, tìm bộ phận còn lại thì cộng hay trừ?',hb:{[s+a]:'Con vừa cộng thêm. Đoạn còn lại phải ngắn hơn cả đường gấp khúc chứ nhỉ?'}})}
+ const eq=t===4,n=eq?RN(3,4):pk([2,3,3,4]),e=pk([2,5]),L=eq?Array(n).fill(e):Array(n).fill(0).map(()=>n===4?RN(14,24):n===3?RN(10,32):RN(15,48)),s=L.reduce((a,b)=>a+b,0),ant=t>7;
+ const miss=L.slice(0,-1).reduce((a,b)=>a+b,0),m2=L.slice(1).reduce((a,b)=>a+b,0),hb={};if(n>2){hb[miss]=hb[m2]='Con còn quên một đoạn. Đường này có '+n+' đoạn, cộng đủ '+n+' số nhé.'}
+ return MQ(ant?`<div class="qtxt story">Con kiến bò theo đường gấp khúc để đến chỗ viên kẹo. Hỏi con kiến phải bò bao nhiêu xăng-ti-mét?</div>${hZig(L,null,{e:['🐜','🍬']})}`:`<div class="qtxt">Đường gấp khúc này dài bao nhiêu xăng-ti-mét?</div>${hZig(L,hAbc(n+1))}`,s,hOpt(s,[miss,s+10,s-10,s+1,s-1,s+2]),{why:`Độ dài đường gấp khúc bằng tổng độ dài các đoạn: ${L.join(' + ')} = ${s} (cm).`+(eq?` Các đoạn bằng nhau nên làm phép nhân cũng được: ${e} × ${n} = ${s}.`:''),hint:GKH,hb})}
+/* đáp án số, luôn có lỗi hay gặp (phần tử đầu) */
+function hOpt(a,c){const l=[a,c[0]].filter((x,i,r)=>x>0&&r.indexOf(x)===i);shuffle(c.slice(1).concat([a+3,a+4])).forEach(x=>{if(l.length<4&&x>0&&!l.includes(x))l.push(x)});return shuffle(l).map(fmtN)}
+
+/* 4. đếm đoạn thẳng, đếm hình */
+function demhQ(){const t=RN(0,9),F=()=>pk(HF),L4=(a)=>shuffle([a].concat(shuffle([a-1,a+1,a+2,a+3,a-2].filter(x=>x>0)).slice(0,3))).map(String);
+ if(t<2){const n=pk([3,3,4]),nm=hAbc(n),y=50,xs=n===3?[30,RN(110,190),270]:[26,RN(90,115),RN(180,210),274],a=n*(n-1)/2,pr=[];for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)pr.push([nm[i]+nm[j],j-i]);
+  return MQ(`<div class="qtxt">Trong hình có bao nhiêu đoạn thẳng?</div>${hSvg(80,hPath([[xs[0],y],[xs[n-1],y]])+xs.map((x,i)=>hDot(x,y,nm[i])).join(''))}`,a,L4(a),{why:`Đoạn ngắn: ${pr.filter(p=>p[1]===1).map(p=>p[0]).join(', ')}. Đoạn dài hơn: ${pr.filter(p=>p[1]>1).map(p=>p[0]).join(', ')}. Tất cả có ${a} đoạn thẳng.`,hint:'Gợi ý: đếm các đoạn ngắn trước, rồi đếm cả đoạn dài ghép từ nhiều đoạn ngắn.',hb:{[n-1]:'Đó mới là các đoạn ngắn. Còn đoạn dài ghép từ nhiều đoạn ngắn nữa.'}})}
+ if(t<4){const k=RN(0,2),q=[[60,RN(20,40)],[RN(210,235),RN(14,28)],[250,110],[RN(40,60),122]],p=k===0?[[RN(110,190),16],[250,118],[50,RN(100,118)]]:q,a=[3,4,5][k];
+  return MQ(`<div class="qtxt">Trong hình có bao nhiêu đoạn thẳng?</div>${hSvg(134,hPath(p,{z:1,f:F()})+(k===2?hPath([p[0],p[2]]):'')+p.map(x=>hDot(x[0],x[1])).join(''))}`,a,L4(a),{why:k===2?'Có 4 đoạn bao quanh và 1 đoạn ở giữa: 4 + 1 = 5 đoạn thẳng.':`Mỗi cạnh của hình là một đoạn thẳng. Hình này có ${a} cạnh nên có ${a} đoạn thẳng.`,hint:'Gợi ý: mỗi nét thẳng nối hai điểm là một đoạn thẳng. Đánh dấu từng nét để không đếm sót.'})}
+ const num=(x,y,i)=>TX(+x.toFixed(1),y,i,null,16);
+ if(t<9){const tam=t<7,k=RN(2,3),a=k*(k+1)/2,w='hình '+(tam?'tam giác':'tứ giác');let b='',x0=RN(24,50),x1=RN(250,276),cs=k===2?[.5+RN(-10,10)/100]:[.33+RN(-4,4)/100,.67+RN(-4,4)/100];const X=[0].concat(cs,1);
+  if(tam){const ap=[RN(110,190),14],B=X.map(f=>[x0+(x1-x0)*f,118]);b=hPath([ap,B[0],B[k]],{z:1,f:F()})+cs.map((_,i)=>hPath([ap,B[i+1]])).join('')+B.slice(1).map((q,i)=>num((q[0]+B[i][0])/2*.72+ap[0]*.28,104,i+1)).join('')}
+  else{const sk=RN(0,28),T=X.map(f=>[x0+sk+(x1-x0-sk*2)*f,20]),B=X.map(f=>[x0+(x1-x0)*f,112]);b=hPath([T[0],T[k],B[k],B[0]],{z:1,f:F()})+cs.map((_,i)=>hPath([T[i+1],B[i+1]])).join('')+B.slice(1).map((q,i)=>num((q[0]+B[i][0]+T[i][0]+T[i+1][0])/4,72,i+1)).join('')}
+  return MQ(`<div class="qtxt">Trong hình có bao nhiêu ${w}?</div>${hSvg(130,b)}`,a,L4(a),{why:k===2?`Hình 1, hình 2, và hình to ghép từ cả hai: 2 + 1 = 3 ${w}.`:`Hình nhỏ: 1, 2, 3 (3 hình). Ghép hai hình cạnh nhau: 1 và 2, 2 và 3 (2 hình). Ghép cả ba (1 hình). Tất cả: 3 + 2 + 1 = 6 ${w}.`,hint:'Gợi ý: đếm các hình nhỏ trước, rồi ghép 2 hình, 3 hình cạnh nhau xem có thêm hình nào không.',hb:{[k]:`Đó mới là ${k} hình nhỏ. Ghép các hình nhỏ lại còn được hình to nữa đấy.`}})}
+ const ap=[RN(120,180),12],l=[RN(30,50),120],r=[RN(250,270),120],f=RN(45,60)/100,g=(p)=>[ap[0]+(p[0]-ap[0])*f,ap[1]+(p[1]-ap[1])*f],tam=Math.random()<.6,w=tam?'tam giác':'tứ giác',a=tam?2:1;
+ return MQ(`<div class="qtxt">Trong hình có bao nhiêu hình ${w}?</div>${hSvg(132,hPath([ap,r,l],{z:1,f:F()})+hPath([g(l),g(r)])+num((ap[0]*2+g(l)[0]+g(r)[0])/4,54,1)+num((l[0]+r[0]+g(l)[0]+g(r)[0])/4,102,2))}`,a,['1','2','3','4'],{why:tam?'Hình 1 là hình tam giác nhỏ. Cả hình to ghép từ 1 và 2 cũng là hình tam giác. Tất cả có 2 hình tam giác.':'Hình 2 có 4 cạnh nên là hình tứ giác. Hình 1 và hình to đều là hình tam giác. Vậy chỉ có 1 hình tứ giác.',hint:'Gợi ý: xem từng hình nhỏ có mấy cạnh, rồi xem cả hình to có mấy cạnh.'})}
+
+/* 5. khối trụ, khối cầu */
+const KH={tru:'Khối trụ',cau:'Khối cầu',lp:'Khối lập phương',hop:'Khối hộp chữ nhật'};
+const KHW={tru:'Khối trụ có hai đáy là hai hình tròn bằng nhau, thân tròn, giống lon nước.',cau:'Khối cầu tròn đều mọi phía, giống quả bóng.',lp:'Khối lập phương có các mặt đều là hình vuông, giống con xúc xắc.',hop:'Khối hộp chữ nhật có các mặt là hình chữ nhật, giống viên gạch.'};
+function hKhoi(k,c){c=c||pk(HF);const s=`stroke="#1d1a14" stroke-width="2.5" stroke-linejoin="round"`;
+ if(k==='cau')return `<circle r="33" fill="${c}" ${s}/><ellipse rx="33" ry="10" fill="none" stroke="#1d1a14" stroke-width="1.5" stroke-dasharray="4 3"/><ellipse cx="-12" cy="-16" rx="8" ry="5" fill="#fff" opacity=".8"/>`;
+ if(k==='tru'){const nam=Math.random()<.35;return `<g${nam?' transform="rotate(90)"':''}><path d="M-22 -26V26A22 8 0 0 0 22 26V-26" fill="${c}" ${s}/><ellipse cy="-26" rx="22" ry="8" fill="#fff" ${s}/></g>`}
+ const [w,h,d]=k==='lp'?[44,44,16]:pk([[66,30,16],[30,52,14]]),x=-(w+d)/2,y=-(h-d)/2;
+ return `<path d="M${x} ${y}h${w}v${h}h${-w}Z" fill="${c}" ${s}/><path d="M${x} ${y}l${d} ${-d}h${w}l${-d} ${d}Z" fill="#fff" ${s}/><path d="M${x+w} ${y}l${d} ${-d}v${h}l${-d} ${d}Z" fill="${c}" ${s}/><path d="M${x+w} ${y}l${d} ${-d}v${h}l${-d} ${d}Z" fill="#0002"/>`}
+const KVAT=[['⚽','Quả bóng đá','cau'],['🏀','Quả bóng rổ','cau'],['🌍','Quả địa cầu','cau'],['🎾','Quả bóng tennis','cau'],['🥫','Hộp sữa bột','tru'],['🔋','Cục pin tiểu','tru'],['🥁','Cái trống','tru'],['🕯️','Cây nến','tru'],['🎲','Con xúc xắc','lp'],['🧱','Viên gạch','hop']];
+const KHH='Gợi ý: khối cầu tròn như quả bóng. Khối trụ có hai đầu là hình tròn, thân dài như lon nước.';
+function khoiQ(){const t=RN(0,9),K=Object.keys(KH),k=pk(['tru','cau','tru','cau','lp','hop']),N=()=>shuffle(Object.values(KH));
+ if(t<2)return MQ(`<div class="qtxt">Đây là khối gì?</div>${hSvg(116,`<g transform="translate(150 58) scale(1.4)">${hKhoi(k)}</g>`)}`,KH[k],N(),{why:KHW[k],hint:KHH});
+ if(t<4){const j=pk(['tru','cau']),L=shuffle(K),i=L.indexOf(j);return MQ(`<div class="qtxt">Hình nào là ${KH[j].toLowerCase()}?</div>${hTiles(L.map(x=>hKhoi(x)))}`,'Hình '+(i+1),hPick(),{why:KHW[j],hint:KHH})}
+ if(t<7){const v=pk(KVAT);return MQ(`<div class="qtxt">${v[1]} có dạng khối gì?</div><div class="qemoji">${v[0]}</div>`,KH[v[2]],N(),{why:KHW[v[2]],hint:KHH})}
+ if(t<9){const j=pk(['tru','cau']),n=RN(1,5),o=K.filter(x=>x!==j),L=shuffle(Array(n).fill(j).concat(Array(6-n).fill(0).map(()=>pk(o))));return MQ(`<div class="qtxt">Có bao nhiêu ${KH[j].toLowerCase()}?</div>${hTiles(L.map(x=>hKhoi(x)),3)}`,n,shuffle([n].concat(shuffle([1,2,3,4,5,6].filter(x=>x!==n&&Math.abs(x-n)<4)).slice(0,3))).map(String),{why:`Có ${n} ${KH[j].toLowerCase()}. ${KHW[j]}`+(j==='tru'?' Khối trụ đặt nằm hay đặt đứng vẫn là khối trụ.':''),hint:KHH})}
+ const j=Math.random()<.5;return MQ(`<div class="qtxt">${j?'Khối nào có hai đáy là hai hình tròn bằng nhau?':'Khối nào lăn được về mọi phía?'}</div>${hTiles(K.map(x=>hKhoi(x)))}`,KH[j?'tru':'cau'],N(),{why:j?KHW.tru:'Khối cầu tròn đều nên lăn được về mọi phía. Khối trụ chỉ lăn được khi đặt nằm.',hint:KHH})}
+
+const hGo=k=>`<button class="btn" data-mqgo="2.${k}">Bắt đầu luyện tập</button></div>`;
+const hCap=(k,b)=>`<b>${k}</b>${hSvg(90,`<g transform="translate(150 47)">${b}</g>`,k)}`;
+const DUONGGUIDE=`<div class="ptg"><h2>Điểm, đoạn thẳng, đường thẳng, đường cong</h2>
+${['doan','thang','cong','gk'].map(k=>`<div class="ptr">${hCap(LK[k],hLine(k,k==='doan'||k==='thang'?['A','B']:null))}<span>${LW[k]}</span></div>`).join('')}
+<h3>Ba điểm thẳng hàng</h3>${hSvg(96,hPath([[14,50],[286,50]],{c:'#2bb673',w:3})+hDot(50,50,'A')+hDot(150,50,'B')+hDot(250,50,'C')+hDot(200,82,'D',18,5))}
+<p class="ptw">A, B, C cùng nằm trên một đường thẳng nên là <b>ba điểm thẳng hàng</b>. D nằm ngoài nên A, B, D không thẳng hàng. Muốn biết chắc, con đặt thước vào thử.</p>${hGo('duong')}`;
+const TGGUIDE=`<div class="ptg"><h2>Hình tứ giác</h2><p><b>Tứ</b> nghĩa là bốn. Hình tứ giác có <b>4 cạnh</b> thẳng và <b>4 đỉnh</b>.</p>
+<h3>Đây đều là hình tứ giác</h3>${hTiles([0,1,2,3].map(i=>hPath(TG[i],{z:1,f:HF[i]})))}
+<p class="ptw">Hình vuông (hình 2) và hình chữ nhật (hình 3) cũng có 4 cạnh, nên cũng là hình tứ giác.</p>
+<h3>Đây không phải hình tứ giác</h3>${hTiles(['tam','nam','tron','cong'].map(k=>hNot(k)))}
+<p>Hình 1 có 3 cạnh, hình 2 có 5 cạnh. Hình 3 là hình tròn. Hình 4 có một nét cong.</p>${hGo('tugiac')}`;
+const GKGUIDE=`<div class="ptg"><h2>Độ dài đường gấp khúc</h2><p>Đường gấp khúc gồm nhiều đoạn thẳng nối tiếp nhau.</p>
+<div class="ptr"><b>Độ dài đường gấp khúc</b> = tổng độ dài <b>tất cả</b> các đoạn</div>
+<h3>Bài mẫu</h3><p>Tính độ dài đường gấp khúc ABCD.</p>${hZig([20,15,25],['A','B','C','D'],{fix:1})}
+<div class="ptr pts"><i>Bài giải</i><span>Độ dài đường gấp khúc ABCD là:</span><b>20 + 15 + 25 = 60 (cm)</b><span>Đáp số: 60 cm</span></div>
+<p class="ptw">⚠️ Đếm xem có mấy đoạn rồi cộng đủ bấy nhiêu số. Đường ABCD có 4 điểm nhưng chỉ có 3 đoạn.</p>
+<p class="ptw">Nếu biết cả đường và một đoạn, muốn tìm đoạn còn lại thì làm phép <b>trừ</b>.</p>${hGo('gk')}`;
+const DHGUIDE=`<div class="ptg"><h2>Đếm hình không bị sót</h2><h3>1. Đánh số các hình nhỏ</h3>${hSvg(130,hPath([[150,14],[30,118],[270,118]],{z:1,f:HF[0]})+hPath([[150,14],[110,118]])+hPath([[150,14],[190,118]])+TX(95,106,1)+TX(150,106,2)+TX(205,106,3))}
+<h3>2. Đếm theo thứ tự</h3><div class="ptr">Hình nhỏ: 1, 2, 3 → <b>3 hình</b></div><div class="ptr">Ghép 2 hình cạnh nhau: 1 và 2, 2 và 3 → <b>2 hình</b></div><div class="ptr">Ghép cả 3 hình → <b>1 hình</b></div><div class="ptr">Tất cả: 3 + 2 + 1 = <b>6 hình tam giác</b></div>
+<p class="ptw">⚠️ Hay quên nhất là hình to ghép từ các hình nhỏ. Đếm đoạn thẳng cũng làm như vậy.</p>${hGo('demh')}`;
+const KHOIGUIDE=`<div class="ptg"><h2>Khối trụ, khối cầu</h2>${['tru','cau','lp','hop'].map(k=>`<div class="ptr">${hCap(KH[k],hKhoi(k,HF[2]))}<span>${KHW[k]}</span></div>`).join('')}
+<p class="ptw">Tìm quanh nhà: lon nước, cuộn giấy là khối trụ. Quả bóng, viên bi là khối cầu.</p>${hGo('khoi')}`;
+const GUIDES={pt:PTGUIDE,kt:KTGUIDE,tuan:TUGUIDE,duong:DUONGGUIDE,tugiac:TGGUIDE,gk:GKGUIDE,demh:DHGUIDE,khoi:KHOIGUIDE};
 const MATH={
 1:[
  {k:'c10',e:'➕',n:'Cộng trong phạm vi 10',g:()=>{const a=RN(0,9),b=RN(0,10-a);return MQ(qx(a,'+',b),a+b,nOpts(a+b,3))}},
@@ -206,8 +320,13 @@ const MATH={
  {k:'t20',e:'➖',n:'Trừ qua 10 trong phạm vi 20',g:()=>{const a=RN(11,18),b=RN(Math.max(a-9,a%10+1),9);return MQ(qx(a,'−',b),a-b,nOpts(a-b,3))}},
  {k:'c100',e:'🧮',n:'Cộng có nhớ trong phạm vi 100',g:()=>{let a,b;do{a=RN(11,79);const au=a%10;if(!au)continue;const bu=RN(10-au,9),bt=RN(0,Math.floor((100-a-bu)/10));b=bt*10+bu}while(!b||a+b>100);return MQ(qx(a,'+',b),a+b,nOpts(a+b,10))}},
  {k:'t100',e:'🧾',n:'Trừ có nhớ trong phạm vi 100',g:()=>{let a,b;do{a=RN(21,98);const au=a%10;if(au>8)continue;const bu=RN(au+1,9),bt=RN(0,Math.floor(a/10)-1);b=bt*10+bu}while(!b);return MQ(qx(a,'−',b),a-b,nOpts(a-b,10))}},
+ {k:'duong',e:'📐',n:'Điểm, đoạn thẳng, đường thẳng, ba điểm thẳng hàng',guide:1,g:duongQ},
+ {k:'tugiac',e:'🔷',n:'Nhận biết hình tứ giác',guide:1,g:tugiacQ},
+ {k:'gk',e:'📈',n:'Đường gấp khúc và độ dài đường gấp khúc',guide:1,g:gkQ},
+ {k:'demh',e:'🔺',n:'Đếm đoạn thẳng, đếm hình',guide:1,g:demhQ},
  {k:'nhan',e:'✖️',n:'Bảng nhân 2, bảng nhân 5',g:()=>{const m=pk([2,5]),n=RN(1,10);return MQ(qx(m,'×',n),m*n,nOpts(m*n,m))}},
  {k:'chia',e:'➗',n:'Bảng chia 2, bảng chia 5',g:()=>{const m=pk([2,5]),n=RN(1,10);return MQ(qx(m*n,':',m),n,nOpts(n,3))}},
+ {k:'khoi',e:'⚽',n:'Khối trụ, khối cầu',guide:1,g:khoiQ},
  {k:'doc',e:'🔤',n:'Đọc, viết số có ba chữ số',g:()=>{const n=RN(100,999),h=Math.floor(n/100),t=Math.floor(n%100/10),u=n%10,s=new Set([n]);
   [h*100+u*10+t,t*100+h*10+u,h*100+t,h*100+u*10,u*100+t*10+h,h*100+(t+1)%10*10+u].forEach(x=>{if(s.size<4&&x>=100&&x<=999)s.add(x)});while(s.size<4)s.add(RN(100,999));
   return MQ(`<div class="qtxt">Số nào đọc là:</div><div class="qword">${viNum(n)}</div>`,n,shuffle([...s]).map(String))}},

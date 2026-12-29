@@ -5850,6 +5850,166 @@ body {
       optN(cap(TH[a]), shuffle2([a + 1, a + 6, a + 2, a + 5]).map((i) => cap(TH[i % 7]))),
       { why: t === 2 ? "Ngày ".concat(D, " và ngày ").concat(n, " cách nhau 7 ngày, đúng một tuần, nên cùng là ").concat(W, ".") : "Từ ngày ".concat(D, " ").concat(sau ? "đếm tới" : "đếm lùi", " ").concat(Math.abs(k), " ngày: ").concat(steps.join(", "), ". Vậy ngày ").concat(n, " là ").concat(TH[a], "."), whyH: svgWeek2(D, w, dim, n, 2), hint: "Gợi ý: hai ngày cách nhau mấy ngày? Cách đúng 7 ngày thì cùng thứ. Nếu ít hơn 7 thì đếm từng ngày." }
     );
+  }, hTiles2 = function(L, cols3) {
+    const c = cols3 || 2, w = 300 / c - 4, h = c === 3 ? 84 : 96;
+    let o = "";
+    L.forEach((b, i) => {
+      const x = i % c * (w + 6) - (c === 3 ? 1 : 0) + 1, y = Math.floor(i / c) * (h + 6) + 1;
+      o += '<g transform="translate('.concat(x.toFixed(1), " ").concat(y, ')"><rect width="').concat((w - 2).toFixed(1), '" height="').concat(h, '" rx="10" fill="#fffdf5" stroke="#d9d2bd"/><g transform="translate(').concat(((w - 2) / 2).toFixed(1), " ").concat(h / 2, ")").concat(c === 3 ? " scale(.78)" : "", '">').concat(b, "</g>").concat(c === 2 ? '<circle cx="15" cy="15" r="11" fill="#1d1a14"/>'.concat(TX(15, 20, i + 1, "#fff", 14)) : "", "</g>");
+    });
+    return hSvg(Math.ceil(L.length / c) * (h + 6), o, "Các hình để chọn");
+  }, hLine2 = function(k, nm) {
+    const a = RN(-14, 14), f = Math.random() < 0.5 ? -1 : 1, n = nm || [];
+    if (k === "doan") {
+      const [p2, q] = hRot([[-42, 0], [42, 0]], a);
+      return hPath([p2, q]) + hDot(p2[0], p2[1], n[0]) + hDot(q[0], q[1], n[1]);
+    }
+    if (k === "thang") {
+      const [p2, q, r, s] = hRot([[-66, 0], [66, 0], [-28, 0], [28, 0]], a * 0.7);
+      return hPath([p2, q]) + hDot(r[0], r[1], n[0]) + hDot(s[0], s[1], n[1]);
+    }
+    if (k === "cong") return pk(['<path d="M-52 '.concat(18 * f, "C-25 ").concat(-55 * f, " 15 ").concat(55 * f, " 52 ").concat(-18 * f, '"'), '<path d="M-50 '.concat(20 * f, "Q0 ").concat(-58 * f, " 50 ").concat(20 * f, '"')]) + ' fill="none" stroke="'.concat(HP, '" stroke-width="4" stroke-linecap="round"/>');
+    const y = RN(18, 25) * f, p = Math.random() < 0.5 ? [[-50, y], [-10, -y], [48, y * 0.7]] : [[-54, y], [-22, -y], [14, y], [52, -y]];
+    return hPath(p) + p.map((q) => hDot(q[0], q[1])).join("");
+  }, hTriple2 = function(p, nm, ln) {
+    const b = [];
+    if (ln) b.push(hPath([ln[0], ln[1]], { c: ln[2] || "#8ecbff", w: 3 }));
+    p.forEach((q, i) => b.push(hDot(q[0], q[1], nm[i], 0, q[1] < 30 ? 24 : -12)));
+    return hSvg(170, b.join(""), "Bốn điểm");
+  }, duongQ2 = function() {
+    const t = RN(0, 9), k = pk(Object.keys(LK));
+    if (t < 3) {
+      return MQ2('<div class="qtxt">Hình vẽ dưới đây là gì?</div>'.concat(hSvg(110, '<g transform="translate(150 58) scale(1.25)">'.concat(hLine2(k), "</g>"))), LK[k], shuffle2(Object.values(LK)), { why: LW[k], hint: HLH, hb: k === "doan" ? { "Đường thẳng": "Đường thẳng kéo dài mãi về hai phía. Hình này dừng lại ở hai điểm đầu mà." } : k === "thang" ? { "Đoạn thẳng": "Đoạn thẳng dừng ở hai điểm đầu. Hình này còn kéo dài qua hai điểm đó." } : {} });
+    }
+    if (t < 6) {
+      const L = shuffle2(Object.keys(LK)), i = L.indexOf(k);
+      return MQ2('<div class="qtxt">Hình nào là '.concat(LK[k].toLowerCase(), "?</div>").concat(hTiles2(L.map((x) => '<g transform="translate(7 4) scale(.84)">'.concat(hLine2(x), "</g>")))), "Hình " + (i + 1), hPick(), { why: LW[k], hint: HLH });
+    }
+    const m = RN(-20, 20) / 100, y0 = RN(80, 90), xs = [RN(35, 60), RN(120, 170), RN(225, 262)], Y = (x) => y0 + (x - 150) * m, p = xs.map((x) => [x, Y(x)]), up = Math.random() < 0.5 ? -1 : 1, dx = RN(70, 230);
+    p.push([dx, Y(dx) + up * RN(48, 56)]);
+    const nm = shuffle2(hAbc(4)), tri = [[0, 1, 2], [0, 1, 3], [0, 2, 3], [1, 2, 3]].map((a) => a.map((i) => nm[i]).sort().join(", ")), full = [[12, Y(12)], [288, Y(288)]], show = Math.random() < 0.4;
+    return MQ2('<div class="qtxt">Ba điểm nào thẳng hàng?</div>'.concat(hTriple2(p, nm, show ? full : null)), tri[0], shuffle2(tri), { why: "Ba điểm thẳng hàng là ba điểm cùng nằm trên một đường thẳng. Đặt thước qua ba điểm ".concat(tri[0], " thì vừa khít, còn điểm ").concat(nm[3], " nằm ngoài."), whyH: hTriple2(p, nm, full.concat("#2bb673")), hint: "Gợi ý: tưởng tượng đặt cái thước. Thước đi qua được ba điểm nào?" });
+  }, hNot2 = function(k) {
+    if (k === "tron") return '<circle r="33" fill="'.concat(pk(HF), '" stroke="').concat(HP, '" stroke-width="4"/>');
+    if (k === "cong") return '<path d="M-40 26V-14Q0 -56 40 -14V26Z" fill="'.concat(pk(HF), '" stroke="').concat(HP, '" stroke-width="4" stroke-linejoin="round"/>');
+    return hPath(hRot(pk(KTG[k]), RN(-10, 10)), { z: 1, f: pk(HF) });
+  }, tugiacQ2 = function() {
+    const t = RN(0, 9), nk2 = shuffle2(["tam", "nam", "sau", "tron", "cong"]);
+    if (t < 3) {
+      const L = shuffle2([null].concat(nk2.slice(0, 3))), i = L.indexOf(null);
+      return MQ2('<div class="qtxt">Hình nào là hình tứ giác?</div>'.concat(hTiles2(L.map((x) => x ? hNot2(x) : hQuad()))), "Hình " + (i + 1), hPick(), { why: "Hình ".concat(i + 1, " có 4 cạnh và 4 đỉnh nên là hình tứ giác. ") + L.map((x, j) => x ? "Hình ".concat(j + 1, " ").concat(KTW[x], ".") : "").filter(Boolean).join(" "), hint: TGH });
+    }
+    if (t < 6) {
+      const k = nk2[0], v = shuffle2(TG.map((_, i2) => i2)).slice(0, 3), L = shuffle2([null].concat(v)), i = L.indexOf(null);
+      return MQ2('<div class="qtxt">Hình nào không phải là hình tứ giác?</div>'.concat(hTiles2(L.map((x) => x === null ? hNot2(k) : hQuad(x)))), "Hình " + (i + 1), hPick(), { why: "Hình ".concat(i + 1, " ").concat(KTW[k], " nên không phải hình tứ giác. Ba hình kia đều có 4 cạnh. Hình vuông và hình chữ nhật cũng là hình tứ giác."), hint: TGH });
+    }
+    if (t < 9) {
+      const n = RN(1, 5), L = shuffle2(Array(n).fill(null).concat(Array(6 - n).fill(0).map(() => pk(nk2))));
+      return MQ2('<div class="qtxt">Có bao nhiêu hình tứ giác?</div>'.concat(hTiles2(L.map((x) => x ? hNot2(x) : hQuad()), 3)), n, shuffle2([n].concat(shuffle2([0, 1, 2, 3, 4, 5, 6].filter((x) => x !== n && Math.abs(x - n) < 4)).slice(0, 3))).map(String), { why: "Đếm những hình có đúng 4 cạnh thẳng: có ".concat(n, " hình. Hình vuông, hình chữ nhật cũng là hình tứ giác."), hint: TGH });
+    }
+    const c = Math.random() < 0.5;
+    return MQ2('<div class="qtxt">Hình tứ giác có mấy '.concat(c ? "cạnh" : "đỉnh", "?</div>").concat(hSvg(110, '<g transform="translate(150 55) scale(1.25)">'.concat(hQuad(), "</g>"))), 4, ["2", "3", "4", "5"], { why: "“Tứ” nghĩa là bốn. Hình tứ giác có 4 cạnh và 4 đỉnh.", hint: "Gợi ý: " + (c ? "cạnh là các đoạn thẳng bao quanh hình." : "đỉnh là chỗ hai cạnh gặp nhau.") });
+  }, hZig2 = function(L, nm, o) {
+    o = o || {};
+    const S2 = L.reduce((a, b2) => a + (b2 || 20), 0), W = 248;
+    let x = 26, y = 0, d = Math.random() < 0.5 && !o.fix ? 1 : -1;
+    const p = [[x, y]];
+    L.forEach((l) => {
+      const w = W * (l || 20) / S2;
+      x += w;
+      y += d * Math.min(95, w * 1.5);
+      d = -d;
+      p.push([x, y]);
+    });
+    const mn = Math.min(...p.map((q) => q[1])), mx = Math.max(...p.map((q) => q[1])), k = Math.min(1, 98 / (mx - mn));
+    p.forEach((q) => q[1] = 38 + (q[1] - mn) * k);
+    let b = hPath(p);
+    p.forEach((q, i) => {
+      const pr = p[i - 1] || p[i + 1], top = q[1] <= pr[1];
+      b += hDot(q[0], q[1], o.e && (i === 0 || i === p.length - 1) ? o.e[i ? 1 : 0] : nm ? nm[i] : "", 0, top ? -11 : 22);
+    });
+    if (!o.no) L.forEach((l, i) => {
+      const [a, c] = [p[i], p[i + 1]], up = c[1] < a[1], mxx = (a[0] + c[0]) / 2, my = (a[1] + c[1]) / 2;
+      const tw = l ? (l + "").length * 9 + 28 : 36;
+      b += '<rect x="'.concat((mxx - tw / 2).toFixed(1), '" y="').concat((my - 10).toFixed(1), '" width="').concat(tw, '" height="20" rx="6" fill="#fff"/>').concat(TX(+mxx.toFixed(1), +(my + 5).toFixed(1), l ? l + " cm" : "? cm", l ? "#1d1a14" : "#c2185b", 14));
+    });
+    return hSvg(166, b, "Đường gấp khúc");
+  }, gkQ2 = function() {
+    const t = RN(0, 9);
+    if (t < 2) {
+      const n2 = RN(2, 5);
+      return MQ2('<div class="qtxt">Đường gấp khúc này gồm mấy đoạn thẳng?</div>'.concat(hZig2(Array(n2).fill(0).map(() => RN(14, 26)), hAbc(n2 + 1), { no: 1 })), n2, shuffle2([n2, n2 + 1, n2 - 1, n2 + 2]).map(String), { why: "Đếm từng đoạn nối hai điểm liền nhau: có ".concat(n2, " đoạn. Có ").concat(n2 + 1, " điểm nhưng chỉ có ").concat(n2, " đoạn thôi."), hint: "Gợi ý: đếm các đoạn thẳng, đừng đếm các điểm nhé.", hb: { [n2 + 1]: "Có ".concat(n2 + 1, " điểm, nhưng câu hỏi hỏi số đoạn thẳng. Con đếm lại các đoạn nhé.") } });
+    }
+    if (t < 4) {
+      const a = RN(12, 40), b = RN(12, 40), s2 = a + b;
+      return MQ2('<div class="qtxt story">Đường gấp khúc dài '.concat(s2, " cm gồm hai đoạn thẳng. Một đoạn dài ").concat(a, " cm. Hỏi đoạn còn lại dài bao nhiêu xăng-ti-mét?</div>").concat(hZig2([a, 0], null)), b, hOpt2(b, [s2 + a, b + 10, b - 10, b + 1, b - 1]), { why: "Biết cả đường dài ".concat(s2, " cm và một đoạn dài ").concat(a, " cm, tìm đoạn còn lại thì làm phép trừ: ").concat(s2, " − ").concat(a, " = ").concat(b, " (cm)."), hint: "Gợi ý: biết tổng thể và một bộ phận, tìm bộ phận còn lại thì cộng hay trừ?", hb: { [s2 + a]: "Con vừa cộng thêm. Đoạn còn lại phải ngắn hơn cả đường gấp khúc chứ nhỉ?" } });
+    }
+    const eq = t === 4, n = eq ? RN(3, 4) : pk([2, 3, 3, 4]), e = pk([2, 5]), L = eq ? Array(n).fill(e) : Array(n).fill(0).map(() => n === 4 ? RN(14, 24) : n === 3 ? RN(10, 32) : RN(15, 48)), s = L.reduce((a, b) => a + b, 0), ant = t > 7;
+    const miss = L.slice(0, -1).reduce((a, b) => a + b, 0), m2 = L.slice(1).reduce((a, b) => a + b, 0), hb = {};
+    if (n > 2) {
+      hb[miss] = hb[m2] = "Con còn quên một đoạn. Đường này có " + n + " đoạn, cộng đủ " + n + " số nhé.";
+    }
+    return MQ2(ant ? '<div class="qtxt story">Con kiến bò theo đường gấp khúc để đến chỗ viên kẹo. Hỏi con kiến phải bò bao nhiêu xăng-ti-mét?</div>'.concat(hZig2(L, null, { e: ["🐜", "🍬"] })) : '<div class="qtxt">Đường gấp khúc này dài bao nhiêu xăng-ti-mét?</div>'.concat(hZig2(L, hAbc(n + 1))), s, hOpt2(s, [miss, s + 10, s - 10, s + 1, s - 1, s + 2]), { why: "Độ dài đường gấp khúc bằng tổng độ dài các đoạn: ".concat(L.join(" + "), " = ").concat(s, " (cm).") + (eq ? " Các đoạn bằng nhau nên làm phép nhân cũng được: ".concat(e, " × ").concat(n, " = ").concat(s, ".") : ""), hint: GKH, hb });
+  }, hOpt2 = function(a, c) {
+    const l = [a, c[0]].filter((x, i, r) => x > 0 && r.indexOf(x) === i);
+    shuffle2(c.slice(1).concat([a + 3, a + 4])).forEach((x) => {
+      if (l.length < 4 && x > 0 && !l.includes(x)) l.push(x);
+    });
+    return shuffle2(l).map(fmtN);
+  }, demhQ2 = function() {
+    const t = RN(0, 9), F = () => pk(HF), L4 = (a2) => shuffle2([a2].concat(shuffle2([a2 - 1, a2 + 1, a2 + 2, a2 + 3, a2 - 2].filter((x) => x > 0)).slice(0, 3))).map(String);
+    if (t < 2) {
+      const n = pk([3, 3, 4]), nm = hAbc(n), y = 50, xs = n === 3 ? [30, RN(110, 190), 270] : [26, RN(90, 115), RN(180, 210), 274], a2 = n * (n - 1) / 2, pr = [];
+      for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) pr.push([nm[i] + nm[j], j - i]);
+      return MQ2('<div class="qtxt">Trong hình có bao nhiêu đoạn thẳng?</div>'.concat(hSvg(80, hPath([[xs[0], y], [xs[n - 1], y]]) + xs.map((x, i) => hDot(x, y, nm[i])).join(""))), a2, L4(a2), { why: "Đoạn ngắn: ".concat(pr.filter((p) => p[1] === 1).map((p) => p[0]).join(", "), ". Đoạn dài hơn: ").concat(pr.filter((p) => p[1] > 1).map((p) => p[0]).join(", "), ". Tất cả có ").concat(a2, " đoạn thẳng."), hint: "Gợi ý: đếm các đoạn ngắn trước, rồi đếm cả đoạn dài ghép từ nhiều đoạn ngắn.", hb: { [n - 1]: "Đó mới là các đoạn ngắn. Còn đoạn dài ghép từ nhiều đoạn ngắn nữa." } });
+    }
+    if (t < 4) {
+      const k = RN(0, 2), q = [[60, RN(20, 40)], [RN(210, 235), RN(14, 28)], [250, 110], [RN(40, 60), 122]], p = k === 0 ? [[RN(110, 190), 16], [250, 118], [50, RN(100, 118)]] : q, a2 = [3, 4, 5][k];
+      return MQ2('<div class="qtxt">Trong hình có bao nhiêu đoạn thẳng?</div>'.concat(hSvg(134, hPath(p, { z: 1, f: F() }) + (k === 2 ? hPath([p[0], p[2]]) : "") + p.map((x) => hDot(x[0], x[1])).join(""))), a2, L4(a2), { why: k === 2 ? "Có 4 đoạn bao quanh và 1 đoạn ở giữa: 4 + 1 = 5 đoạn thẳng." : "Mỗi cạnh của hình là một đoạn thẳng. Hình này có ".concat(a2, " cạnh nên có ").concat(a2, " đoạn thẳng."), hint: "Gợi ý: mỗi nét thẳng nối hai điểm là một đoạn thẳng. Đánh dấu từng nét để không đếm sót." });
+    }
+    const num = (x, y, i) => TX(+x.toFixed(1), y, i, null, 16);
+    if (t < 9) {
+      const tam2 = t < 7, k = RN(2, 3), a2 = k * (k + 1) / 2, w2 = "hình " + (tam2 ? "tam giác" : "tứ giác");
+      let b = "", x0 = RN(24, 50), x1 = RN(250, 276), cs = k === 2 ? [0.5 + RN(-10, 10) / 100] : [0.33 + RN(-4, 4) / 100, 0.67 + RN(-4, 4) / 100];
+      const X = [0].concat(cs, 1);
+      if (tam2) {
+        const ap2 = [RN(110, 190), 14], B = X.map((f2) => [x0 + (x1 - x0) * f2, 118]);
+        b = hPath([ap2, B[0], B[k]], { z: 1, f: F() }) + cs.map((_, i) => hPath([ap2, B[i + 1]])).join("") + B.slice(1).map((q, i) => num((q[0] + B[i][0]) / 2 * 0.72 + ap2[0] * 0.28, 104, i + 1)).join("");
+      } else {
+        const sk = RN(0, 28), T = X.map((f2) => [x0 + sk + (x1 - x0 - sk * 2) * f2, 20]), B = X.map((f2) => [x0 + (x1 - x0) * f2, 112]);
+        b = hPath([T[0], T[k], B[k], B[0]], { z: 1, f: F() }) + cs.map((_, i) => hPath([T[i + 1], B[i + 1]])).join("") + B.slice(1).map((q, i) => num((q[0] + B[i][0] + T[i][0] + T[i + 1][0]) / 4, 72, i + 1)).join("");
+      }
+      return MQ2('<div class="qtxt">Trong hình có bao nhiêu '.concat(w2, "?</div>").concat(hSvg(130, b)), a2, L4(a2), { why: k === 2 ? "Hình 1, hình 2, và hình to ghép từ cả hai: 2 + 1 = 3 ".concat(w2, ".") : "Hình nhỏ: 1, 2, 3 (3 hình). Ghép hai hình cạnh nhau: 1 và 2, 2 và 3 (2 hình). Ghép cả ba (1 hình). Tất cả: 3 + 2 + 1 = 6 ".concat(w2, "."), hint: "Gợi ý: đếm các hình nhỏ trước, rồi ghép 2 hình, 3 hình cạnh nhau xem có thêm hình nào không.", hb: { [k]: "Đó mới là ".concat(k, " hình nhỏ. Ghép các hình nhỏ lại còn được hình to nữa đấy.") } });
+    }
+    const ap = [RN(120, 180), 12], l = [RN(30, 50), 120], r = [RN(250, 270), 120], f = RN(45, 60) / 100, g = (p) => [ap[0] + (p[0] - ap[0]) * f, ap[1] + (p[1] - ap[1]) * f], tam = Math.random() < 0.6, w = tam ? "tam giác" : "tứ giác", a = tam ? 2 : 1;
+    return MQ2('<div class="qtxt">Trong hình có bao nhiêu hình '.concat(w, "?</div>").concat(hSvg(132, hPath([ap, r, l], { z: 1, f: F() }) + hPath([g(l), g(r)]) + num((ap[0] * 2 + g(l)[0] + g(r)[0]) / 4, 54, 1) + num((l[0] + r[0] + g(l)[0] + g(r)[0]) / 4, 102, 2))), a, ["1", "2", "3", "4"], { why: tam ? "Hình 1 là hình tam giác nhỏ. Cả hình to ghép từ 1 và 2 cũng là hình tam giác. Tất cả có 2 hình tam giác." : "Hình 2 có 4 cạnh nên là hình tứ giác. Hình 1 và hình to đều là hình tam giác. Vậy chỉ có 1 hình tứ giác.", hint: "Gợi ý: xem từng hình nhỏ có mấy cạnh, rồi xem cả hình to có mấy cạnh." });
+  }, hKhoi2 = function(k, c) {
+    c = c || pk(HF);
+    const s = 'stroke="#1d1a14" stroke-width="2.5" stroke-linejoin="round"';
+    if (k === "cau") return '<circle r="33" fill="'.concat(c, '" ').concat(s, '/><ellipse rx="33" ry="10" fill="none" stroke="#1d1a14" stroke-width="1.5" stroke-dasharray="4 3"/><ellipse cx="-12" cy="-16" rx="8" ry="5" fill="#fff" opacity=".8"/>');
+    if (k === "tru") {
+      const nam = Math.random() < 0.35;
+      return "<g".concat(nam ? ' transform="rotate(90)"' : "", '><path d="M-22 -26V26A22 8 0 0 0 22 26V-26" fill="').concat(c, '" ').concat(s, '/><ellipse cy="-26" rx="22" ry="8" fill="#fff" ').concat(s, "/></g>");
+    }
+    const [w, h, d] = k === "lp" ? [44, 44, 16] : pk([[66, 30, 16], [30, 52, 14]]), x = -(w + d) / 2, y = -(h - d) / 2;
+    return '<path d="M'.concat(x, " ").concat(y, "h").concat(w, "v").concat(h, "h").concat(-w, 'Z" fill="').concat(c, '" ').concat(s, '/><path d="M').concat(x, " ").concat(y, "l").concat(d, " ").concat(-d, "h").concat(w, "l").concat(-d, " ").concat(d, 'Z" fill="#fff" ').concat(s, '/><path d="M').concat(x + w, " ").concat(y, "l").concat(d, " ").concat(-d, "v").concat(h, "l").concat(-d, " ").concat(d, 'Z" fill="').concat(c, '" ').concat(s, '/><path d="M').concat(x + w, " ").concat(y, "l").concat(d, " ").concat(-d, "v").concat(h, "l").concat(-d, " ").concat(d, 'Z" fill="#0002"/>');
+  }, khoiQ2 = function() {
+    const t = RN(0, 9), K = Object.keys(KH), k = pk(["tru", "cau", "tru", "cau", "lp", "hop"]), N = () => shuffle2(Object.values(KH));
+    if (t < 2) return MQ2('<div class="qtxt">Đây là khối gì?</div>'.concat(hSvg(116, '<g transform="translate(150 58) scale(1.4)">'.concat(hKhoi2(k), "</g>"))), KH[k], N(), { why: KHW[k], hint: KHH });
+    if (t < 4) {
+      const j2 = pk(["tru", "cau"]), L = shuffle2(K), i = L.indexOf(j2);
+      return MQ2('<div class="qtxt">Hình nào là '.concat(KH[j2].toLowerCase(), "?</div>").concat(hTiles2(L.map((x) => hKhoi2(x)))), "Hình " + (i + 1), hPick(), { why: KHW[j2], hint: KHH });
+    }
+    if (t < 7) {
+      const v = pk(KVAT);
+      return MQ2('<div class="qtxt">'.concat(v[1], ' có dạng khối gì?</div><div class="qemoji">').concat(v[0], "</div>"), KH[v[2]], N(), { why: KHW[v[2]], hint: KHH });
+    }
+    if (t < 9) {
+      const j2 = pk(["tru", "cau"]), n = RN(1, 5), o = K.filter((x) => x !== j2), L = shuffle2(Array(n).fill(j2).concat(Array(6 - n).fill(0).map(() => pk(o))));
+      return MQ2('<div class="qtxt">Có bao nhiêu '.concat(KH[j2].toLowerCase(), "?</div>").concat(hTiles2(L.map((x) => hKhoi2(x)), 3)), n, shuffle2([n].concat(shuffle2([1, 2, 3, 4, 5, 6].filter((x) => x !== n && Math.abs(x - n) < 4)).slice(0, 3))).map(String), { why: "Có ".concat(n, " ").concat(KH[j2].toLowerCase(), ". ").concat(KHW[j2]) + (j2 === "tru" ? " Khối trụ đặt nằm hay đặt đứng vẫn là khối trụ." : ""), hint: KHH });
+    }
+    const j = Math.random() < 0.5;
+    return MQ2('<div class="qtxt">'.concat(j ? "Khối nào có hai đáy là hai hình tròn bằng nhau?" : "Khối nào lăn được về mọi phía?", "</div>").concat(hTiles2(K.map((x) => hKhoi2(x)))), KH[j ? "tru" : "cau"], N(), { why: j ? KHW.tru : "Khối cầu tròn đều nên lăn được về mọi phía. Khối trụ chỉ lăn được khi đặt nằm.", hint: KHH });
   }, enSay2 = function(w) {
     playClip2("en/" + enSlug(w) + ".mp3").catch(() => {
       try {
@@ -6443,7 +6603,7 @@ body {
     $("#lcForm").innerHTML = "<h3>".concat(e ? "Sửa lịch" : "Thêm lịch", '</h3><div class="lcic">').concat(LCI.map((i) => '<button type="button" data-lci="'.concat(i, '"').concat(x.i === i ? ' class="on"' : "", ">").concat(i, "</button>")).join(""), '</div>\n <label>Việc gì<input id="lfN" maxlength="40" value="').concat(esc(x.n), '" placeholder="Ví dụ: Học bơi"></label>\n <div class="lc2"><label>Từ<input type="time" id="lfT" value="').concat(esc(x.t), '"></label><label>Đến<input type="time" id="lfT2" value="').concat(esc(x.t2 || ""), '"></label></div>\n <label class="lcck"><input type="checkbox" id="lfR"').concat(x.rep ? " checked" : "", '> Lặp lại hằng tuần</label>\n <div class="lcwd"').concat(x.rep ? "" : " hidden", ">").concat(WDN.map((w, i) => '<button type="button" data-lwd="'.concat(i, '"').concat(x.wd.includes(i) ? ' class="on"' : "", ">").concat(w, "</button>")).join(""), '</div>\n <label class="lcdd"').concat(x.rep ? " hidden" : "", '>Ngày<input type="date" id="lfD" value="').concat(esc(x.d || lcSel), '"></label>\n <div class="lc2"><label>Ai đưa<input id="lfDua" maxlength="20" value="').concat(esc(x.dua || ""), '" placeholder="Bố"></label><label>Ai đón<input id="lfDon" maxlength="20" value="').concat(esc(x.don || ""), '" placeholder="Mẹ"></label></div>\n <label>Ghi chú<input id="lfO" maxlength="60" value="').concat(esc(x.o || ""), '" placeholder="Mang đồ bơi"></label>\n <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="lfSave" type="button">Lưu</button><button class="btn ghost" id="lfX" type="button">Huỷ</button>').concat(e ? '<button class="btn ghost" id="lfDel" type="button">🗑️ Xoá</button>' : "", "</div>");
     $("#lcForm").scrollIntoView({ block: "nearest" });
   };
-  var fromV1 = fromV12, bkDump = bkDump2, persist = persist2, queue = queue2, writeErr = writeErr2, note = note2, setMs = setMs2, setDone = setDone2, saveProfile = saveProfile2, saveScreen = saveScreen2, resolveNames = resolveNames2, who = who2, birth = birth2, ageMonths = ageMonths2, ageLabel = ageLabel2, band = band2, pool = pool3, hash = hash2, picks = picks2, doneRec = doneRec2, weekCount = weekCount2, actCard = actCard2, domPct = domPct2, drawFlower = drawFlower2, renderLib = renderLib2, fmtD = fmtD2, msReport = msReport2, renderMs = renderMs2, renderFeed = renderFeed2, renderScreen = renderScreen2, render = render2, route = route2, vScore = vScore2, pickVoice = pickVoice2, renderVoice = renderVoice2, webSay = webSay2, unlockAudio = unlockAudio2, clipUrl = clipUrl2, playClip = playClip2, say = say2, sayDev = sayDev2, chime = chime2, apples = apples2, items = items2, renderGames = renderGames2, renderPC = renderPC2, placePrompt = placePrompt2, custom = custom2, initPaint = initPaint2, initTrace = initTrace2, pool2 = pool22, initGhep = initGhep2, initLat = initLat2, playNote = playNote2, stopDemo = stopDemo2, initDan = initDan2, prog = prog2, mark = mark2, burst = burst2, hit = hit2, curMonth = curMonth2, themeOf = themeOf2, quarterOf = quarterOf2, tvAgeOk = tvAgeOk2, themeList = themeList2, rot = rot2, active = active2, slotAgeOk = slotAgeOk2, markBad = markBad2, mix = mix2, allVideos = allVideos2, catOf = catOf2, catItems = catItems2, hocItems = hocItems2, phimAll = phimAll2, phimItems = phimItems2, kidItems = kidItems2, vidsFor = vidsFor2, msVids = msVids2, openPick = openPick2, lvAuto = lvAuto2, renderPath = renderPath2, setHocSub = setHocSub2, actVids = actVids2, renderPhim = renderPhim2, monthItems = monthItems2, checkThumbs = checkThumbs2, ytId = ytId2, thumb = thumb2, renderVideos = renderVideos2, pinDlg = pinDlg2, loadYT = loadYT2, endScreen = endScreen2, ytCmd = ytCmd2, vFail = vFail2, vUi = vUi2, related = related2, renderRel = renderRel2, vToggle = vToggle2, initVideo = initVideo2, cols = cols2, shuffle = shuffle2, layout = layout2, setPrompt = setPrompt2, round = round2, tap = tap2, fmt = fmt2, startPlay = startPlay2, hideCurVideo = hideCurVideo2, stopPlay = stopPlay2, holdBtn = holdBtn2, avHtml = avHtml2, kidLbl = kidLbl2, pfSync = pfSync2, avShow = avShow2, kidsRender = kidsRender2, kidGo = kidGo2, kidAdd = kidAdd2, kwOpen = kwOpen2, kwDraw = kwDraw2, kwSave = kwSave2, nOpts = nOpts2, MQ = MQ2, oSet = oSet2, viNum = viNum2, clockSvg = clockSvg2, svgCmp = svgCmp2, svgPart = svgPart2, ptQ = ptQ2, svgTime = svgTime2, svgHop = svgHop2, ktQ = ktQ2, svgWeek = svgWeek2, tuQ = tuQ2, enSay = enSay2, enQ = enQ2, qzOpen = qzOpen2, qzClose = qzClose2, mSay = mSay2, mHash = mHash2, mSeg = mSeg2, mSegT = mSegT2, mPlay = mPlay2, quiz = quiz2, qzNext = qzNext2, qzAns = qzAns2, qzWhy = qzWhy2, qzWait = qzWait2, qzReview = qzReview2, qzEnd = qzEnd2, flash = flash2, fcAll = fcAll2, readOpen = readOpen2, readPlay = readPlay2, trCards = trCards2, nextSkill = nextSkill2, dayPick = dayPick2, thRender = thRender2, ymdOf = ymdOf2, ptStage = ptStage2, ptDecay = ptDecay2, ptToast = ptToast2, newSticker = newSticker2, petEarn = petEarn2, ptEmoji = ptEmoji2, ptChip = ptChip2, ptSay = ptSay2, petRender = petRender2, ptAnim = ptAnim2, ptBuy = ptBuy2, petRest = petRest2, songItems = songItems2, renderSongs = renderSongs2, shelfHtml = shelfHtml2, shelfV = shelfV2, shelfP = shelfP2, shelfS = shelfS2, dayMark = dayMark2, renderMiss = renderMiss2, weekDays = weekDays2, habRender = habRender2, journey = journey2, rwdList = rwdList2, rwdHtml = rwdHtml2, rwdEditor = rwdEditor2, rwdRead = rwdRead2, kidData = kidData2, ring = ring2, renderWeek = renderWeek2, lcOn = lcOn2, lcItem = lcItem2, renderLich = renderLich2, lcToday = lcToday2, lcForm = lcForm2;
+  var fromV1 = fromV12, bkDump = bkDump2, persist = persist2, queue = queue2, writeErr = writeErr2, note = note2, setMs = setMs2, setDone = setDone2, saveProfile = saveProfile2, saveScreen = saveScreen2, resolveNames = resolveNames2, who = who2, birth = birth2, ageMonths = ageMonths2, ageLabel = ageLabel2, band = band2, pool = pool3, hash = hash2, picks = picks2, doneRec = doneRec2, weekCount = weekCount2, actCard = actCard2, domPct = domPct2, drawFlower = drawFlower2, renderLib = renderLib2, fmtD = fmtD2, msReport = msReport2, renderMs = renderMs2, renderFeed = renderFeed2, renderScreen = renderScreen2, render = render2, route = route2, vScore = vScore2, pickVoice = pickVoice2, renderVoice = renderVoice2, webSay = webSay2, unlockAudio = unlockAudio2, clipUrl = clipUrl2, playClip = playClip2, say = say2, sayDev = sayDev2, chime = chime2, apples = apples2, items = items2, renderGames = renderGames2, renderPC = renderPC2, placePrompt = placePrompt2, custom = custom2, initPaint = initPaint2, initTrace = initTrace2, pool2 = pool22, initGhep = initGhep2, initLat = initLat2, playNote = playNote2, stopDemo = stopDemo2, initDan = initDan2, prog = prog2, mark = mark2, burst = burst2, hit = hit2, curMonth = curMonth2, themeOf = themeOf2, quarterOf = quarterOf2, tvAgeOk = tvAgeOk2, themeList = themeList2, rot = rot2, active = active2, slotAgeOk = slotAgeOk2, markBad = markBad2, mix = mix2, allVideos = allVideos2, catOf = catOf2, catItems = catItems2, hocItems = hocItems2, phimAll = phimAll2, phimItems = phimItems2, kidItems = kidItems2, vidsFor = vidsFor2, msVids = msVids2, openPick = openPick2, lvAuto = lvAuto2, renderPath = renderPath2, setHocSub = setHocSub2, actVids = actVids2, renderPhim = renderPhim2, monthItems = monthItems2, checkThumbs = checkThumbs2, ytId = ytId2, thumb = thumb2, renderVideos = renderVideos2, pinDlg = pinDlg2, loadYT = loadYT2, endScreen = endScreen2, ytCmd = ytCmd2, vFail = vFail2, vUi = vUi2, related = related2, renderRel = renderRel2, vToggle = vToggle2, initVideo = initVideo2, cols = cols2, shuffle = shuffle2, layout = layout2, setPrompt = setPrompt2, round = round2, tap = tap2, fmt = fmt2, startPlay = startPlay2, hideCurVideo = hideCurVideo2, stopPlay = stopPlay2, holdBtn = holdBtn2, avHtml = avHtml2, kidLbl = kidLbl2, pfSync = pfSync2, avShow = avShow2, kidsRender = kidsRender2, kidGo = kidGo2, kidAdd = kidAdd2, kwOpen = kwOpen2, kwDraw = kwDraw2, kwSave = kwSave2, nOpts = nOpts2, MQ = MQ2, oSet = oSet2, viNum = viNum2, clockSvg = clockSvg2, svgCmp = svgCmp2, svgPart = svgPart2, ptQ = ptQ2, svgTime = svgTime2, svgHop = svgHop2, ktQ = ktQ2, svgWeek = svgWeek2, tuQ = tuQ2, hTiles = hTiles2, hLine = hLine2, hTriple = hTriple2, duongQ = duongQ2, hNot = hNot2, tugiacQ = tugiacQ2, hZig = hZig2, gkQ = gkQ2, hOpt = hOpt2, demhQ = demhQ2, hKhoi = hKhoi2, khoiQ = khoiQ2, enSay = enSay2, enQ = enQ2, qzOpen = qzOpen2, qzClose = qzClose2, mSay = mSay2, mHash = mHash2, mSeg = mSeg2, mSegT = mSegT2, mPlay = mPlay2, quiz = quiz2, qzNext = qzNext2, qzAns = qzAns2, qzWhy = qzWhy2, qzWait = qzWait2, qzReview = qzReview2, qzEnd = qzEnd2, flash = flash2, fcAll = fcAll2, readOpen = readOpen2, readPlay = readPlay2, trCards = trCards2, nextSkill = nextSkill2, dayPick = dayPick2, thRender = thRender2, ymdOf = ymdOf2, ptStage = ptStage2, ptDecay = ptDecay2, ptToast = ptToast2, newSticker = newSticker2, petEarn = petEarn2, ptEmoji = ptEmoji2, ptChip = ptChip2, ptSay = ptSay2, petRender = petRender2, ptAnim = ptAnim2, ptBuy = ptBuy2, petRest = petRest2, songItems = songItems2, renderSongs = renderSongs2, shelfHtml = shelfHtml2, shelfV = shelfV2, shelfP = shelfP2, shelfS = shelfS2, dayMark = dayMark2, renderMiss = renderMiss2, weekDays = weekDays2, habRender = habRender2, journey = journey2, rwdList = rwdList2, rwdHtml = rwdHtml2, rwdEditor = rwdEditor2, rwdRead = rwdRead2, kidData = kidData2, ring = ring2, renderWeek = renderWeek2, lcOn = lcOn2, lcItem = lcItem2, renderLich = renderLich2, lcToday = lcToday2, lcForm = lcForm2;
   const DOM = { tho: "Vận động thô", tinh: "Vận động tinh", ngon: "Ngôn ngữ", nhan: "Nhận thức", camxuc: "Cảm xúc – xã hội", tulap: "Tự lập" };
   const DK = Object.keys(DOM);
   const A = [
@@ -7712,7 +7872,37 @@ body {
   const KTGUIDE = '<div class="ptg"><h2>Tính khoảng thời gian thế nào?</h2>\n<h3>1. Có hai loại “giờ”, đừng lẫn nhé</h3><div class="ptt"><div><b>🕗 Giờ trên đồng hồ</b><span>Có chữ <b>“lúc”</b></span><span>đi <b>lúc</b> 8 giờ sáng, đến <b>lúc</b> 2 giờ chiều</span></div><div><b>⏳ Số giờ trôi qua</b><span>Có chữ <b>“hết mấy giờ”, “trong mấy giờ”</b></span><span>đi <b>hết</b> 6 giờ</span></div></div>\n<h3>2. Làm phép tính gì?</h3>'.concat(svgTime2("Bắt đầu", "Kết thúc", "Số giờ trôi qua"), '\n<div class="ptr"><b>Số giờ trôi qua</b> = Kết thúc <b>−</b> Bắt đầu</div><div class="ptr"><b>Giờ kết thúc</b> = Bắt đầu <b>+</b> Số giờ trôi qua</div><div class="ptr"><b>Giờ bắt đầu</b> = Kết thúc <b>−</b> Số giờ trôi qua</div>\n<h3>3. Giờ chiều, giờ tối: cộng thêm 12</h3><div class="ptr">1 giờ chiều = 13 giờ, 2 giờ chiều = 14 giờ, 3 giờ chiều = 15 giờ, …, 8 giờ tối = 20 giờ</div>\n<h3>Bài mẫu</h3><p>Gia đình An đi ô tô từ Hà Nội <b>lúc</b> 8 giờ sáng và đến Nghệ An <b>lúc</b> 2 giờ chiều. Hỏi gia đình An đi <b>hết mấy giờ</b>?</p>').concat(svgHop2(8, 14), '\n<div class="ptr pts"><i>Bài giải</i><span>Đổi: 2 giờ chiều = 14 giờ</span><span>Gia đình An đi từ Hà Nội đến Nghệ An hết số giờ là:</span><b>14 − 8 = 6 (giờ)</b><span>Đáp số: 6 giờ</span></div>\n<p class="ptw">⚠️ Hay nhầm: lấy <b>14 + 8</b>. 14 giờ và 8 giờ đều là giờ trên đồng hồ. Cộng hai giờ trên đồng hồ thì không ra số giờ đã đi.</p>\n<p class="ptw">✅ Thử lại: từ 8 giờ đến 12 giờ trưa là 4 giờ, từ 12 giờ trưa đến 2 giờ chiều là 2 giờ. 4 + 2 = 6 (giờ). Đúng rồi!</p>\n<button class="btn" data-mqgo="2.kt">Bắt đầu luyện tập</button></div>');
   const TH = ["thứ Hai", "thứ Ba", "thứ Tư", "thứ Năm", "thứ Sáu", "thứ Bảy", "Chủ nhật"], THS = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"], MD = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31], cap = (t) => t[0].toUpperCase() + t.slice(1);
   const TUGUIDE = '<div class="ptg"><h2>Tuần trước, tuần sau</h2>\n<h3>1. Một tuần có 7 ngày</h3><p>Trên tờ lịch, các ngày cùng thứ nằm thẳng một cột. Xuống một hàng là thêm 7 ngày, lên một hàng là bớt 7 ngày.</p>'.concat(svgWeek2(15, 1, 31, 22, 2), '\n<div class="ptr"><b>Tuần sau</b>, cùng thứ = ngày đó <b>+&nbsp;7</b></div><div class="ptr"><b>Tuần trước</b>, cùng thứ = ngày đó <b>−&nbsp;7</b></div>\n<h3>Bài mẫu</h3><p>Thứ Ba tuần này là ngày 15 tháng 1. Vậy thứ Ba tuần trước là ngày mấy? Ngày 22 tháng 1 là thứ mấy?</p>\n<div class="ptr pts"><span>Tuần trước thì trừ 7: <b>15 − 7 = 8</b>. Thứ Ba tuần trước là ngày 8.</span><span>Từ ngày 15 đến ngày 22: <b>22 − 15 = 7</b>, đúng một tuần. Ngày 22 cũng là thứ Ba.</span></div>\n<p class="ptw">⚠️ Đừng lẫn: <b>trước</b> là đã qua, ngày bé hơn, làm phép <b>trừ</b>. <b>Sau</b> là chưa đến, ngày lớn hơn, làm phép <b>cộng</b>.</p>\n<p class="ptw">Nếu hai ngày cách nhau ít hơn 7 ngày thì đếm từng ngày. Ví dụ: ngày 15 là thứ Ba, ngày 16 là thứ Tư, ngày 17 là thứ Năm.</p>\n<button class="btn" data-mqgo="2.tuan">Bắt đầu luyện tập</button></div>');
-  const GUIDES = { pt: PTGUIDE, kt: KTGUIDE, tuan: TUGUIDE };
+  const HP = "#2a6fd6", HF = ["#ffe28a", "#a9ecc4", "#b5dcff", "#ffc6ad", "#e3ccff"];
+  const hSvg = (h, b, l) => '<svg class="qbar" viewBox="0 0 300 '.concat(h, '" role="img" aria-label="').concat(l || "Hình vẽ", '">').concat(b, "</svg>");
+  const hPath = (p, o) => '<path d="M'.concat(p.map((a) => a.map((v) => +v.toFixed(1)).join(" ")).join("L")).concat(o && o.z ? "Z" : "", '" fill="').concat(o && o.f || "none", '" stroke="').concat(o && o.c || HP, '" stroke-width="').concat(o && o.w || 4, '" stroke-linejoin="round" stroke-linecap="round"/>');
+  const hDot = (x, y, n, dx, dy) => '<circle cx="'.concat(+x.toFixed(1), '" cy="').concat(+y.toFixed(1), '" r="5" fill="#c2185b"/>') + (n ? TX(+(x + (dx || 0)).toFixed(1), +(y + (dy == null ? -11 : dy)).toFixed(1), n, null, 16) : "");
+  const hPick = (n) => ["Hình 1", "Hình 2", "Hình 3", "Hình 4"].slice(0, n || 4);
+  const hRot = (p, a) => {
+    const r = a * Math.PI / 180, c = Math.cos(r), s = Math.sin(r);
+    return p.map(([x, y]) => [x * c - y * s, x * s + y * c]);
+  };
+  const hAbc = (n) => shuffle2(["A", "B", "C", "D", "E", "G", "H", "I", "K", "M", "N", "P"]).slice(0, n).sort();
+  const LK = { doan: "Đoạn thẳng", thang: "Đường thẳng", cong: "Đường cong", gk: "Đường gấp khúc" };
+  const LW = { doan: "Đoạn thẳng thì thẳng và có hai điểm ở hai đầu, dừng lại ở đó.", thang: "Đường thẳng thì thẳng và kéo dài mãi về hai phía, không dừng ở điểm nào.", cong: "Đường cong thì uốn lượn, không thẳng.", gk: "Đường gấp khúc gồm nhiều đoạn thẳng nối tiếp nhau, gấp lại ở mỗi chỗ nối." };
+  const HLH = "Gợi ý: nét thẳng hay cong? Có dừng ở hai đầu không? Có chỗ gấp không?";
+  const TG = [[[-40, -26], [34, -32], [46, 24], [-30, 30]], [[-30, -30], [30, -30], [30, 30], [-30, 30]], [[-46, -26], [46, -26], [46, 26], [-46, 26]], [[-24, -28], [24, -28], [46, 28], [-46, 28]], [[-22, -28], [48, -28], [22, 28], [-48, 28]], [[-6, -36], [34, -6], [-6, 36], [-34, -6]], [[-44, 4], [2, -34], [46, -8], [6, 34]]];
+  const KTG = { tam: [[[0, -32], [44, 28], [-44, 28]], [[-44, -28], [40, -6], [-20, 32]], [[-38, -30], [-38, 30], [44, 30]]], nam: [[[0, -36], [38, -8], [24, 32], [-24, 32], [-38, -8]], [[-34, -30], [24, -30], [46, 2], [20, 32], [-40, 24]]], sau: [[[-22, -32], [22, -32], [44, 0], [22, 32], [-22, 32], [-44, 0]]] };
+  const KTW = { tam: "chỉ có 3 cạnh, là hình tam giác", nam: "có 5 cạnh", sau: "có 6 cạnh", tron: "không có cạnh nào, là hình tròn", cong: "có một nét cong, không phải cạnh thẳng" };
+  const hQuad = (i) => hPath(hRot(TG[i == null ? RN(0, TG.length - 1) : i], RN(-10, 10)), { z: 1, f: pk(HF) });
+  const TGH = "Gợi ý: lấy ngón tay lần theo hình và đếm số cạnh thẳng. Hình tứ giác có đúng 4 cạnh.";
+  const GKH = "Gợi ý: độ dài đường gấp khúc bằng tổng độ dài tất cả các đoạn. Con cộng đủ các đoạn chưa?";
+  const KH = { tru: "Khối trụ", cau: "Khối cầu", lp: "Khối lập phương", hop: "Khối hộp chữ nhật" };
+  const KHW = { tru: "Khối trụ có hai đáy là hai hình tròn bằng nhau, thân tròn, giống lon nước.", cau: "Khối cầu tròn đều mọi phía, giống quả bóng.", lp: "Khối lập phương có các mặt đều là hình vuông, giống con xúc xắc.", hop: "Khối hộp chữ nhật có các mặt là hình chữ nhật, giống viên gạch." };
+  const KVAT = [["⚽", "Quả bóng đá", "cau"], ["🏀", "Quả bóng rổ", "cau"], ["🌍", "Quả địa cầu", "cau"], ["🎾", "Quả bóng tennis", "cau"], ["🥫", "Hộp sữa bột", "tru"], ["🔋", "Cục pin tiểu", "tru"], ["🥁", "Cái trống", "tru"], ["🕯️", "Cây nến", "tru"], ["🎲", "Con xúc xắc", "lp"], ["🧱", "Viên gạch", "hop"]];
+  const KHH = "Gợi ý: khối cầu tròn như quả bóng. Khối trụ có hai đầu là hình tròn, thân dài như lon nước.";
+  const hGo = (k) => '<button class="btn" data-mqgo="2.'.concat(k, '">Bắt đầu luyện tập</button></div>');
+  const hCap = (k, b) => "<b>".concat(k, "</b>").concat(hSvg(90, '<g transform="translate(150 47)">'.concat(b, "</g>"), k));
+  const DUONGGUIDE = '<div class="ptg"><h2>Điểm, đoạn thẳng, đường thẳng, đường cong</h2>\n'.concat(["doan", "thang", "cong", "gk"].map((k) => '<div class="ptr">'.concat(hCap(LK[k], hLine2(k, k === "doan" || k === "thang" ? ["A", "B"] : null)), "<span>").concat(LW[k], "</span></div>")).join(""), "\n<h3>Ba điểm thẳng hàng</h3>").concat(hSvg(96, hPath([[14, 50], [286, 50]], { c: "#2bb673", w: 3 }) + hDot(50, 50, "A") + hDot(150, 50, "B") + hDot(250, 50, "C") + hDot(200, 82, "D", 18, 5)), '\n<p class="ptw">A, B, C cùng nằm trên một đường thẳng nên là <b>ba điểm thẳng hàng</b>. D nằm ngoài nên A, B, D không thẳng hàng. Muốn biết chắc, con đặt thước vào thử.</p>').concat(hGo("duong"));
+  const TGGUIDE = '<div class="ptg"><h2>Hình tứ giác</h2><p><b>Tứ</b> nghĩa là bốn. Hình tứ giác có <b>4 cạnh</b> thẳng và <b>4 đỉnh</b>.</p>\n<h3>Đây đều là hình tứ giác</h3>'.concat(hTiles2([0, 1, 2, 3].map((i) => hPath(TG[i], { z: 1, f: HF[i] }))), '\n<p class="ptw">Hình vuông (hình 2) và hình chữ nhật (hình 3) cũng có 4 cạnh, nên cũng là hình tứ giác.</p>\n<h3>Đây không phải hình tứ giác</h3>').concat(hTiles2(["tam", "nam", "tron", "cong"].map((k) => hNot2(k))), "\n<p>Hình 1 có 3 cạnh, hình 2 có 5 cạnh. Hình 3 là hình tròn. Hình 4 có một nét cong.</p>").concat(hGo("tugiac"));
+  const GKGUIDE = '<div class="ptg"><h2>Độ dài đường gấp khúc</h2><p>Đường gấp khúc gồm nhiều đoạn thẳng nối tiếp nhau.</p>\n<div class="ptr"><b>Độ dài đường gấp khúc</b> = tổng độ dài <b>tất cả</b> các đoạn</div>\n<h3>Bài mẫu</h3><p>Tính độ dài đường gấp khúc ABCD.</p>'.concat(hZig2([20, 15, 25], ["A", "B", "C", "D"], { fix: 1 }), '\n<div class="ptr pts"><i>Bài giải</i><span>Độ dài đường gấp khúc ABCD là:</span><b>20 + 15 + 25 = 60 (cm)</b><span>Đáp số: 60 cm</span></div>\n<p class="ptw">⚠️ Đếm xem có mấy đoạn rồi cộng đủ bấy nhiêu số. Đường ABCD có 4 điểm nhưng chỉ có 3 đoạn.</p>\n<p class="ptw">Nếu biết cả đường và một đoạn, muốn tìm đoạn còn lại thì làm phép <b>trừ</b>.</p>').concat(hGo("gk"));
+  const DHGUIDE = '<div class="ptg"><h2>Đếm hình không bị sót</h2><h3>1. Đánh số các hình nhỏ</h3>'.concat(hSvg(130, hPath([[150, 14], [30, 118], [270, 118]], { z: 1, f: HF[0] }) + hPath([[150, 14], [110, 118]]) + hPath([[150, 14], [190, 118]]) + TX(95, 106, 1) + TX(150, 106, 2) + TX(205, 106, 3)), '\n<h3>2. Đếm theo thứ tự</h3><div class="ptr">Hình nhỏ: 1, 2, 3 → <b>3 hình</b></div><div class="ptr">Ghép 2 hình cạnh nhau: 1 và 2, 2 và 3 → <b>2 hình</b></div><div class="ptr">Ghép cả 3 hình → <b>1 hình</b></div><div class="ptr">Tất cả: 3 + 2 + 1 = <b>6 hình tam giác</b></div>\n<p class="ptw">⚠️ Hay quên nhất là hình to ghép từ các hình nhỏ. Đếm đoạn thẳng cũng làm như vậy.</p>').concat(hGo("demh"));
+  const KHOIGUIDE = '<div class="ptg"><h2>Khối trụ, khối cầu</h2>'.concat(["tru", "cau", "lp", "hop"].map((k) => '<div class="ptr">'.concat(hCap(KH[k], hKhoi2(k, HF[2])), "<span>").concat(KHW[k], "</span></div>")).join(""), '\n<p class="ptw">Tìm quanh nhà: lon nước, cuộn giấy là khối trụ. Quả bóng, viên bi là khối cầu.</p>').concat(hGo("khoi"));
+  const GUIDES = { pt: PTGUIDE, kt: KTGUIDE, tuan: TUGUIDE, duong: DUONGGUIDE, tugiac: TGGUIDE, gk: GKGUIDE, demh: DHGUIDE, khoi: KHOIGUIDE };
   const MATH = {
     1: [
       { k: "c10", e: "➕", n: "Cộng trong phạm vi 10", g: () => {
@@ -7785,6 +7975,10 @@ body {
         } while (!b);
         return MQ2(qx(a, "−", b), a - b, nOpts2(a - b, 10));
       } },
+      { k: "duong", e: "📐", n: "Điểm, đoạn thẳng, đường thẳng, ba điểm thẳng hàng", guide: 1, g: duongQ2 },
+      { k: "tugiac", e: "🔷", n: "Nhận biết hình tứ giác", guide: 1, g: tugiacQ2 },
+      { k: "gk", e: "📈", n: "Đường gấp khúc và độ dài đường gấp khúc", guide: 1, g: gkQ2 },
+      { k: "demh", e: "🔺", n: "Đếm đoạn thẳng, đếm hình", guide: 1, g: demhQ2 },
       { k: "nhan", e: "✖️", n: "Bảng nhân 2, bảng nhân 5", g: () => {
         const m = pk([2, 5]), n = RN(1, 10);
         return MQ2(qx(m, "×", n), m * n, nOpts2(m * n, m));
@@ -7793,6 +7987,7 @@ body {
         const m = pk([2, 5]), n = RN(1, 10);
         return MQ2(qx(m * n, ":", m), n, nOpts2(n, 3));
       } },
+      { k: "khoi", e: "⚽", n: "Khối trụ, khối cầu", guide: 1, g: khoiQ2 },
       { k: "doc", e: "🔤", n: "Đọc, viết số có ba chữ số", g: () => {
         const n = RN(100, 999), h = Math.floor(n / 100), t = Math.floor(n % 100 / 10), u = n % 10, s = /* @__PURE__ */ new Set([n]);
         [h * 100 + u * 10 + t, t * 100 + h * 10 + u, h * 100 + t, h * 100 + u * 10, u * 100 + t * 10 + h, h * 100 + (t + 1) % 10 * 10 + u].forEach((x) => {
