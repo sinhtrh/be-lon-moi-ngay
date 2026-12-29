@@ -1,5 +1,6 @@
 /* ---------- nhiều hồ sơ bé · tiểu học · truyện kể ---------- */
 /*THDATA*/
+/* tools/tv_mod.js (Tiếng Việt lớp 2) chèn ngay trước const ENT */
 const AVS=['🐣','🐻','🐰','🦊','🐼','🐯','🦁','🐨','🐸','🐵','🦄','🐬','🚀','⚽','🌸','⭐'];
 function avHtml(k,cls){cls=cls||'av';return k.av&&k.av.indexOf('data:')===0?`<img class="${cls}" src="${k.av}" alt="">`:`<span class="${cls}">${esc(k.av||'🐣')}</span>`}
 function kidLbl(k){return k.lv==='th'?'Tiểu học · Lớp '+k.grade:'Mầm non'}
@@ -8,10 +9,10 @@ if(KID.name||KID.birth){S.profile.name=KID.name||'';S.profile.birth=KID.birth||'
 else if(S.profile.name||S.profile.birth){KID.name=S.profile.name;KID.birth=S.profile.birth;kidsSave()}
 $('#pbirth').min='2010-01-01';
 /* menu theo cấp học */
-VIEWS.push('th-hom-nay','toan','tieng-anh','truyen');
+VIEWS.push('th-hom-nay','toan','tieng-viet','tieng-anh','truyen');
 ROUTES['truyen']=['hoc','truyen'];
-if(KTH){ROUTES['toan']=['hoc','toan'];ROUTES['tieng-anh']=['hoc','tieng-anh'];ROUTES['hom-nay']=['hom-nay','th-hom-nay'];['bai-hoc','hoat-dong','moc-phat-trien'].forEach(k=>delete ROUTES[k]);
- GROUPS.hoc=[['toan','🔢 Toán'],['tieng-anh','🔤 Tiếng Anh'],['truyen','📖 Truyện']];GROUPS.bome=[];
+if(KTH){ROUTES['toan']=['hoc','toan'];ROUTES['tieng-viet']=['hoc','tieng-viet'];ROUTES['tieng-anh']=['hoc','tieng-anh'];ROUTES['hom-nay']=['hom-nay','th-hom-nay'];['bai-hoc','hoat-dong','moc-phat-trien'].forEach(k=>delete ROUTES[k]);
+ GROUPS.hoc=[['toan','🔢 Toán'],['tieng-viet','📝 Tiếng Việt'],['tieng-anh','🔤 Tiếng Anh'],['truyen','📖 Truyện']];GROUPS.bome=[];
  ALIAS.hoc='toan';ALIAS['hoc-truc-tuyen']='toan';ALIAS.bome='ho-so';ALIAS['bai-hoc']='toan';ALIAS['hoat-dong']='toan';ALIAS['moc-phat-trien']='ho-so';
 }
 else GROUPS.hoc.push(['truyen','📖 Truyện']);
@@ -550,7 +551,7 @@ function mSeg(t){const L=[];t.split(/(\d+)/).forEach(x=>{if(/^\d+$/.test(x)){L.p
 function mSegT(t){const L=[];t.split(/(\d+)/).forEach(x=>{if(/^\d+$/.test(x)){L.push(['so/'+(+x)+'.mp3',x]);return}
  x.split(/(Lan|Minh|Hoa|Nam|Mai|Bình|Linh|An)(?=[\s,.?]|$)/).forEach(y=>{y=y.trim().replace(/^[,.]\s*/,'');if(/\p{L}/u.test(y))L.push(['mt/'+mHash(y)+'.mp3',y])})});return L}
 function mPlay(q){const tok=++QZ.tok,L=mSeg(mSay(q));let i=0;const go=()=>{if(QZ.tok!==tok||i>=L.length){if(QZ.tok===tok)AEL.onended=null;return}const f=L[i++];AEL.onended=()=>setTimeout(go,40);const p=playClip(f);if(p&&p.catch)p.catch(()=>{AEL.onended=null;setTimeout(go,40)})};go()}
-function quiz(title,key,gen,n,rev){Object.assign(QZ,{title,key,gen,i:0,ok:0,n:n||10,lock:false,wrong:[],revOf:rev||null,read:/^toan\.[12]\./.test(key||rev||'')});QZ.tok=(QZ.tok||0)+1;qzOpen(title);qzNext()}
+function quiz(title,key,gen,n,rev){Object.assign(QZ,{title,key,gen,i:0,ok:0,n:n||10,lock:false,wrong:[],revOf:rev||null,read:/^(toan\.[12]|tv\.2)\./.test(key||rev||'')});QZ.tok=(QZ.tok||0)+1;qzOpen(title);qzNext()}
 function qzNext(){$('#qz').scrollTop=0;if(QZ.i>=QZ.n)return qzEnd();let q;for(let t=0;t<20;t++){q=QZ.gen();if(!QZ.last||q.q!==QZ.last)break}QZ.last=q.q;QZ.cur=q;QZ.lock=false;
  $('#qzP').innerHTML=`Câu ${QZ.i+1}/${QZ.n} · ⭐ ${QZ.ok}`;
  $('#qzB').innerHTML=`<div class="qcard${QZ.read?' rd2':''}">${QZ.read?'<button class="qsay" id="qzSay" aria-label="Nghe đề">🔊</button>':''}${q.q}</div><div class="qopts${q.pic?' pic':''}${q.o.length===3?' three':''}">${q.o.map(o=>`<button data-qo="${esc(o)}">${esc(o)}</button>`).join('')}</div><div class="qhint" aria-live="polite"></div><div class="qbarp"><i style="width:${QZ.i*10}%"></i></div>`;
@@ -560,11 +561,11 @@ function qzAns(b){if(QZ.lock||b.classList.contains('bad'))return;if(QZ.read){QZ.
   if(q.miss>=2){QZ.lock=true;$('#qzB').querySelectorAll('[data-qo]').forEach(x=>{if(x.dataset.qo===q.a)x.classList.add('ok')});qzWhy(q);QZ.i++;q.why?qzWait():setTimeout(qzNext,2200)}
   else{const h=$('#qzB .qhint');if(h)h.textContent=(q.hb&&q.hb[b.dataset.qo])||q.hint||'Chưa đúng, bé thử lại nhé!';if(h)h.scrollIntoView({block:'nearest'});say('Chưa đúng, thử lại nhé')}return}
  QZ.lock=true;if(!q.miss)QZ.ok++;chime(true);setTimeout(()=>{if(q.en)enSay(q.en);else say('Giỏi quá!')},350);QZ.i++;if(q.why){qzWhy(q);qzWait()}else setTimeout(qzNext,1400)}
-function qzWhy(q){const h=$('#qzB .qhint');if(h&&q.why){h.classList.add('why');h.innerHTML='💡 '+esc(q.why)+(q.whyH||'')}}
+function qzWhy(q){tvShow(q);const h=$('#qzB .qhint');if(h&&q.why){h.classList.add('why');h.innerHTML='💡 '+esc(q.why)+(q.whyH||'')}}
 function qzWait(){const h=$('#qzB .qhint');if(h)h.insertAdjacentHTML('afterend','<button class="btn qnext" id="qzNx">Câu tiếp theo ›</button>')}
 function qzReview(){const L=QZ.wrong.map(q=>Object.assign({},q,{miss:0,o:shuffle(q.o.slice())}));let j=0;const k=QZ.key;quiz('Ôn lại câu sai',null,()=>L[j++%L.length],L.length,k);}
 function qzEnd(){if(!QZ.key){const all=QZ.ok===QZ.n;$('#qzP').textContent='';$('#qzB').innerHTML=`<div class="qend"><div class="qstars">${all?'🌟':'💪'}</div><h2>${all?'Bé đã sửa hết câu sai!':'Gần được rồi!'}</h2><p>Đúng ${QZ.ok}/${QZ.n} câu ôn lại</p><div class="qendb">${QZ.wrong.length?'<button class="btn" id="qzRev">🔁 Ôn tiếp '+QZ.wrong.length+' câu</button>':''}<button class="btn ghost" id="qzDone">Xong</button></div></div>`;if(all){chime(true);say('Giỏi quá!')}return}
- const st=QZ.ok>=9?3:QZ.ok>=7?2:QZ.ok>=5?1:0;if(st>(H[QZ.key]||0)){H[QZ.key]=st;hSave()}dayMark(QZ.key.indexOf('en.')===0?'en':'toan');const earn=QZ.ok?petEarn(QZ.ok+st*2,QZ.key.indexOf('en.')===0?'Tiếng Anh':'Toán',null,0,st>=2):0;
+ const st=QZ.ok>=9?3:QZ.ok>=7?2:QZ.ok>=5?1:0;if(st>(H[QZ.key]||0)){H[QZ.key]=st;hSave()}const sj=QZ.key.split('.')[0];dayMark(sj);const earn=QZ.ok?petEarn(QZ.ok+st*2,sj==='en'?'Tiếng Anh':sj==='tv'?'Tiếng Việt':'Toán',null,0,st>=2):0;
  $('#qzP').textContent='';$('#qzB').innerHTML=`<div class="qend"><div class="qstars">${'⭐'.repeat(st)||'💪'}</div><h2>${st===3?'Xuất sắc!':st===2?'Giỏi lắm!':st===1?'Khá lắm!':'Cố lên nào!'}</h2><p>Đúng ${QZ.ok}/${QZ.n} câu${earn?` · <b>+${earn} 🪙</b>`:''}</p>${PT.sp&&earn?`<p><a href="#thu-cung" id="qzPet">${ptEmoji()} Cho ${esc(PT.name)} ăn</a></p>`:''}
  ${QZ.wrong.length?`<div class="qrev"><b>Câu bé làm sai, đáp án đúng:</b>${QZ.wrong.slice(0,10).map(q=>`<div><span>${q.q}</span><i>${esc(q.a)}</i></div>`).join('')}</div>`:''}
  <div class="qendb">${QZ.wrong.length?'<button class="btn" id="qzRev">🔁 Ôn lại '+QZ.wrong.length+' câu sai</button>':''}<button class="btn${QZ.wrong.length?' ghost':''}" id="qzAgain">Làm lại</button><button class="btn ghost" id="qzDone">Xong</button></div></div>`;if(st)chime(true)}
@@ -589,18 +590,18 @@ function dayPick(list,key){const d=new Date(),seed=d.getFullYear()*400+d.getMont
 function thRender(){
  $('#toanG').innerHTML=[1,2,3,4,5].map(g=>`<button data-tg="${g}"${g===thG?' class="on"':''}>Lớp ${g}</button>`).join('');
  const nx=nextSkill(thG);$('#toanList').innerHTML=MATH[thG].map(m=>`<div class="sk${m===nx?' nx':''}">${m===nx?'<em class="nxb">👉 Bài tiếp theo</em>':''}<span class="fe">${m.e}</span><div><b>${esc(m.n)}</b>${stars(H['toan.'+thG+'.'+m.k])}${m.guide?`<button class="lnk" data-mg="${m.k}">📘 Xem cách làm</button>`:''}</div><button class="btn" data-mq="${thG}.${m.k}">Làm bài</button></div>`).join('');
- $('#enList').innerHTML=ENT.map(T=>`<div class="sk"><span class="fe">${T.e}</span><div><b>${esc(T.n)}</b><small class="mut">${T.w.length} từ</small>${stars(H['en.'+T.k])}</div><div class="skb"><button class="btn ghost" data-fc="${T.k}">🃏 Thẻ từ</button><button class="btn" data-enq="${T.k}">✏️ Luyện</button></div></div>`).join('');
+ tvRender();$('#enList').innerHTML=ENT.map(T=>`<div class="sk"><span class="fe">${T.e}</span><div><b>${esc(T.n)}</b><small class="mut">${T.w.length} từ</small>${stars(H['en.'+T.k])}</div><div class="skb"><button class="btn ghost" data-fc="${T.k}">🃏 Thẻ từ</button><button class="btn" data-enq="${T.k}">✏️ Luyện</button></div></div>`).join('');
  $('#trTabs').innerHTML=[['tr','📖 Truyện kể'],['dd','🎵 Đồng dao']].map(([k,n])=>`<button data-trt="${k}"${k===trTab?' class="on"':''}>${n}</button>`).join('');
  $('#trList').innerHTML=trCards();
  if(!KTH)return;
  const g=KID.grade||2,m=nextSkill(g),T=dayPick(ENT,x=>'en.'+x.k),st=dayPick(STORIES.concat(RHYMES),x=>'tr.'+x.k);
- let tot=0;for(const k in H)if(/^(toan|en)\./.test(k))tot+=H[k];
+ let tot=0;for(const k in H)if(/^(toan|tv|en)\./.test(k))tot+=H[k];
  $('#thHi').innerHTML=`${avHtml(KID)} Chào ${esc(KID.name||'bé')}!`;$('#thSub').textContent=`Lớp ${g} · Đã có ${tot} ⭐`;
  $('#thToday').innerHTML=`<a class="thc" href="#thu-cung" style="--c:#9b5de5;text-decoration:none;color:inherit"><span class="fe">${PT.sp?ptEmoji():'🥚'}</span><small>Thú cưng</small><b>${PT.sp?esc(PT.name)+' · '+PT.coin+' 🪙':'Nhận nuôi một bạn thú cưng'}</b><span class="mut">${PT.sp?(PT.food<30?'Đang đói, học bài để mua đồ ăn nhé!':PT.joy<30?'Đang buồn, chơi với bạn ấy nhé!':'Học bài để có xu nuôi bạn ấy'):'Học bài được xu để nuôi'}</span><span class="btn ghost">Thăm ${PT.sp?'bạn ấy':'ngay'}</span></a>
  <div class="thc" style="--c:#3a86ff"><span class="fe">🔢</span><small>Bài Toán tiếp theo</small><b>${esc(m.n)}</b>${stars(H['toan.'+g+'.'+m.k])}<button class="btn" data-mq="${g}.${m.k}">Làm 10 câu</button></div>
  <div class="thc" style="--c:#e8457c"><span class="fe">${T.e}</span><small>Tiếng Anh hôm nay</small><b>${esc(T.n)}</b>${stars(H['en.'+T.k])}<div class="skb"><button class="btn ghost" data-fc="${T.k}">🃏 Thẻ từ</button><button class="btn" data-enq="${T.k}">✏️ Luyện</button></div></div>
  <div class="thc" style="--c:#2bb673"><span class="fe">${st.e}</span><small>${RHYMES.includes(st)?'Đồng dao':'Truyện'} hôm nay</small><b>${esc(st.n)}</b><button class="btn" data-tr="${st.k}">▶ Nghe</button></div>
- <a class="thc" href="#video" style="--c:#f2a900;text-decoration:none;color:inherit"><span class="fe">🎬</span><small>Xem</small><b>Video học Toán, Tiếng Anh, Khoa học</b><span class="btn ghost">Mở video</span></a>`}
+ <a class="thc" href="#video" style="--c:#f2a900;text-decoration:none;color:inherit"><span class="fe">🎬</span><small>Xem</small><b>Video học Toán, Tiếng Anh, Khoa học</b><span class="btn ghost">Mở video</span></a>`;tvHome(g)}
 document.addEventListener('click',e=>{const t=e.target;let b;
  if(b=t.closest('[data-tg]')){thG=+b.dataset.tg;thRender();return}
  if(b=t.closest('[data-mq]')){const [g,k]=b.dataset.mq.split('.'),m=MATH[g].find(x=>x.k===k);if(m.guide&&!H['toan.'+g+'.'+k]&&!H['seen.g'+k]){H['seen.g'+k]=1;hSave();qzOpen('📘 Cách làm',GUIDES[k]);return}quiz('Toán lớp '+g+' · '+m.n,'toan.'+g+'.'+k,m.g);return}
@@ -623,4 +624,4 @@ document.addEventListener('click',e=>{const t=e.target;let b;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#qz').hidden)qzClose()});
 let kwSk='';try{kwSk=localStorage.getItem('be-kw-skip')||''}catch(x){}
 if(KR.list.length===1&&!KID.name&&!KID.birth&&!kwSk)setTimeout(()=>kwOpen('first'),300);
-pfSync();kidsRender();window.__th={mSay,mSegT,QZ,MATH,enQ,ENT};
+pfSync();kidsRender();window.__th={mSay,mSegT,QZ,MATH,TV2,enQ,ENT};

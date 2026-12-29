@@ -3943,6 +3943,102 @@ body {
   max-width: 420px !important;
   height: auto !important;
 }
+.tvp {
+  font-size: 21px;
+  line-height: 1.75;
+  text-align: left;
+  justify-self: stretch;
+}
+.tvb {
+  display: inline-block;
+  min-width: 30px;
+  height: 32px;
+  line-height: 28px;
+  margin: 0 3px;
+  padding: 0 4px;
+  border: 2px solid #c2185b;
+  border-radius: 7px;
+  background: #fff7d6;
+  color: #1d1a14;
+  font-weight: 800;
+  text-align: center;
+  vertical-align: middle;
+}
+.tvb.ok {
+  border-color: #2bb673;
+  background: #eafaf0;
+}
+.tvs {
+  line-height: 2.5;
+}
+.tvw {
+  font: inherit;
+  line-height: 1.3;
+  color: #1d1a14;
+  background: #fffdf5;
+  border: 1px solid #e4dcc3;
+  border-radius: 10px;
+  padding: 7px 8px;
+  min-width: 40px;
+  min-height: 44px;
+}
+.tvw.on {
+  background: #dcebff;
+  border-color: #3a86ff;
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
+}
+.tvw.ok {
+  background: #2bb673;
+  border-color: #2bb673;
+  color: #fff;
+  text-decoration: underline;
+}
+.tvck {
+  min-width: 200px;
+}
+.qrev .tvck {
+  display: none;
+}
+.qrev .tvs {
+  line-height: 1.5;
+}
+.qrev .tvw {
+  display: inline;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+@media (max-width: 480px) {
+  .th .gsub a {
+    padding-left: 7px;
+    padding-right: 7px;
+    font-size: 13px;
+  }
+}
+.qopts button[data-qo^="Dấu "] {
+  font-size: 15px;
+  line-height: 1.2;
+  padding: 6px 4px 10px;
+}
+.qopts button[data-qo^="Dấu "]::before {
+  display: block;
+  font-size: 44px;
+  line-height: 1;
+  height: 48px;
+}
+.qopts button[data-qo="Dấu chấm"]::before {
+  content: ".";
+}
+.qopts button[data-qo="Dấu phẩy"]::before {
+  content: ",";
+}
+.qopts button[data-qo="Dấu chấm hỏi"]::before {
+  content: "?";
+}
 </style>
 <script>window.addEventListener("error", function(e) {
   try {
@@ -4063,6 +4159,10 @@ body {
   <div class="head"><h2>Luyện Toán</h2><span class="hact"><details class="info"><summary title="Giới thiệu" aria-label="Giới thiệu">i</summary><div class="ipop">Bài luyện theo chương trình Toán tiểu học hiện hành (GDPT 2018). Mỗi bài 10 câu, số được tạo mới mỗi lần nên làm lại không bị trùng. Đúng 9 câu được 3 sao, 7 câu 2 sao, 5 câu 1 sao.</div></details></span></div>
   <div class="subnav grades" id="toanG"></div>
   <div class="sks" id="toanList"></div>
+ </section>
+ <section class="view" id="v-tieng-viet">
+  <div class="head"><h2>Tiếng Việt lớp 2</h2><span class="hact"><details class="info"><summary title="Giới thiệu" aria-label="Giới thiệu">i</summary><div class="ipop">Luyện từ và câu theo dạng bài tự học ở lớp 2: điền dấu câu, tìm từ chỉ hoạt động. Mỗi bài 10 câu, có trang Cách làm và lời giải thích sau mỗi câu.</div></details></span></div>
+  <div class="sks" id="tvList"></div>
  </section>
  <section class="view" id="v-tieng-anh">
   <div class="head"><h2>Tiếng Anh</h2><span class="hact"><details class="info"><summary title="Giới thiệu" aria-label="Giới thiệu">i</summary><div class="ipop">Từ vựng theo các chủ đề của Tiếng Anh lớp 1 đến lớp 3, có giọng đọc thu sẵn. Xem thẻ từ để nghe và nhớ, sau đó luyện 10 câu: nghe chọn hình, nhìn hình chọn từ, đọc nghĩa chọn từ.</div></details></span></div>
@@ -5595,6 +5695,84 @@ body {
     });
     el.addEventListener("keyup", stop);
     el.addEventListener("contextmenu", (e) => e.preventDefault());
+  }, tvDeal2 = function(k, all) {
+    if (!TVK[k] || !TVK[k].length) TVK[k] = shuffle2(all.slice());
+    return TVK[k].pop();
+  }, dauQ2 = function() {
+    const c = pk([".", ".", ",", ",", "?"]), all = [];
+    TVD.forEach((s2, i2) => s2.replace(/\{([.,?])([^}]*)\}/g, (m, d, x2, at2) => {
+      if (d === c) all.push([i2, at2]);
+    }));
+    const [i, at] = tvDeal2(c, all), s = TVD[i], x = /^\{.([^}]*)\}/.exec(s.slice(at))[1], bare = (t) => t.replace(/\{(.)[^}]*\}/g, "$1");
+    const bf = bare(s.slice(0, at)), af = s.slice(at).replace(/^\{[^}]*\}/, ""), op = bf.split(/[.?|]/).pop().replace(/^[\s-]+/, "");
+    const why = c === "?" ? "Câu này dùng để hỏi, có từ hỏi “".concat(x, "”, nên cuối câu đặt dấu chấm hỏi.") : c === "." ? "Đây là câu kể, đến đây đã hết ý" + (/^ /.test(af) ? ", chữ đứng sau lại viết hoa" : "") + ", nên đặt dấu chấm." : x === "l" ? "Câu đang kể ra nhiều thứ hoặc nhiều việc. Giữa những thứ kể ra ta đặt dấu phẩy." : x === "t" ? "“".concat(op, "” cho biết khi nào hoặc ở đâu. Sau phần mở đầu ấy ta đặt dấu phẩy.") : x === "g" ? "“".concat(op, "” là lời gọi. Sau lời gọi ta đặt dấu phẩy.") : "Câu chưa hết, chữ đứng sau không viết hoa. Hai phần của câu ngăn cách nhau bằng dấu phẩy.";
+    return MQ2('<div class="qtxt">Điền dấu nào vào ô trống?</div><div class="tvp">'.concat((esc(bf) + '<span class="tvb" role="img" aria-label="ô trống"></span>' + esc(bare(af))).replace(/\|/g, "<br>"), "</div>"), TVN[c], [TVN["."], TVN[","], TVN["?"]], {
+      why,
+      tvm: c,
+      hint: "Gợi ý: con đọc to cả câu. Câu đã hết chưa? Nếu hết rồi thì đó là câu hỏi hay câu kể?"
+    });
+  }, hdQ2 = function() {
+    const t = RN(0, 9);
+    if (t < 6) {
+      const s = tvDeal2("hd", TVH), A2 = [];
+      const w = s.split(" ").map((x) => {
+        const m = /^([[(]?)([^\])]+?)[\])]?([,.]?)$/.exec(x), v = m[2].replace(/_/g, " ");
+        if (m[1] === "[") A2.push(v);
+        return '<button type="button" class="tvw" data-tw="'.concat(m[1] === "[" ? 1 : m[1] === "(" ? 2 : 0, '" aria-pressed="false">').concat(esc(v), "</button>").concat(m[3]);
+      }).join(" ");
+      return MQ2('<div class="qtxt">Chạm vào các từ chỉ hoạt động để gạch chân.</div><div class="tvp tvs">'.concat(w, '</div><button type="button" class="btn tvck" id="tvCk">Kiểm tra</button>'), A2.join(", "), [], {
+        tap: A2.length,
+        why: "Từ chỉ hoạt động trả lời câu hỏi “làm gì?”. Câu này có ".concat(A2.length, " từ: ").concat(A2.map((x) => "“" + x + "”").join(", "), ".")
+      });
+    }
+    const no = t > 7, kind = (x) => TVW.s.includes(x) ? "chỉ sự vật" : "chỉ đặc điểm", H3 = shuffle2(TVW.h.slice()), O3 = shuffle2(TVW.s.concat(TVW.d)), a = no ? O3[0] : H3[0], o = no ? H3.slice(0, 3) : O3.slice(0, 3);
+    return MQ2('<div class="qtxt">Từ nào '.concat(no ? "không " : "", "chỉ hoạt động?</div>"), a, shuffle2([a].concat(o)), {
+      hint: TVHH,
+      why: no ? "“".concat(a, "” là từ ").concat(kind(a), ". Ba từ kia đều là việc làm: đang ").concat(o.join(", đang "), ".") : "“".concat(a, "” là một việc làm: đang ").concat(a, ". Còn ") + o.map((x) => "“".concat(x, "” là từ ").concat(kind(x))).join(", ") + "."
+    });
+  }, tvCheck2 = function() {
+    const q = QZ.cur;
+    if (QZ.lock || !q || !q.tap) return;
+    const on = [...$("#qzB").querySelectorAll(".qcard .tvw.on")], h = $("#qzB .qhint");
+    if (!on.length) {
+      h.textContent = "Con chạm vào từ chỉ hoạt động trước, rồi bấm Kiểm tra nhé.";
+      return;
+    }
+    const bad = on.filter((x) => x.dataset.tw === "0"), n = on.filter((x) => x.dataset.tw === "1").length, b = document.createElement("button");
+    bad.forEach((x) => {
+      x.classList.remove("on");
+      x.setAttribute("aria-pressed", "false");
+    });
+    q.hb = { x: (bad.length ? bad.map((x) => "“" + x.textContent + "”").join(", ") + " không phải từ chỉ hoạt động. " : "") + (n < q.tap ? "Con còn thiếu ".concat(q.tap - n, " từ. Hãy hỏi: “làm gì?”") : "Các từ còn lại đúng rồi, con bấm Kiểm tra lại nhé.") };
+    b.dataset.qo = !bad.length && n === q.tap ? q.a : "x";
+    qzAns2(b);
+  }, tvShow2 = function(q) {
+    const c = $("#qzB .qcard");
+    if (!c) return;
+    const b = c.querySelector(".tvb");
+    if (b && q.tvm) {
+      b.textContent = q.tvm;
+      b.classList.add("ok");
+      b.setAttribute("aria-label", q.a);
+    }
+    if (q.tap) {
+      c.querySelectorAll(".tvw").forEach((w) => {
+        w.disabled = true;
+        w.classList.toggle("ok", w.dataset.tw === "1");
+        w.classList.remove("on");
+      });
+      const k = c.querySelector(".tvck");
+      if (k) k.remove();
+    }
+  }, tvNext2 = function() {
+    return TV2.find((x) => (H["tv.2." + x.k] || 0) < 2) || TV2.find((x) => (H["tv.2." + x.k] || 0) < 3) || TV2[(/* @__PURE__ */ new Date()).getDate() % TV2.length];
+  }, tvRender2 = function() {
+    const nx = tvNext2();
+    $("#tvList").innerHTML = TV2.map((m) => '<div class="sk'.concat(m === nx ? " nx" : "", '">').concat(m === nx ? '<em class="nxb">👉 Bài tiếp theo</em>' : "", '<span class="fe">').concat(m.e, "</span><div><b>").concat(esc(m.n), "</b>").concat(stars(H["tv.2." + m.k]), '<button class="lnk" data-tvg="').concat(m.k, '">📘 Xem cách làm</button></div><button class="btn" data-tvq="').concat(m.k, '">Làm bài</button></div>')).join("");
+  }, tvHome2 = function(g) {
+    if (g !== 2) return;
+    const m = tvNext2(), c = $("#thToday").children[1];
+    if (c) c.insertAdjacentHTML("afterend", '<div class="thc" style="--c:#ff7a45"><span class="fe">📝</span><small>Bài Tiếng Việt tiếp theo</small><b>'.concat(esc(m.n), "</b>").concat(stars(H["tv.2." + m.k]), '<button class="btn" data-tvq="').concat(m.k, '">Làm 10 câu</button></div>'));
   }, avHtml2 = function(k, cls) {
     cls = cls || "av";
     return k.av && k.av.indexOf("data:") === 0 ? '<img class="'.concat(cls, '" src="').concat(k.av, '" alt="">') : '<span class="'.concat(cls, '">').concat(esc(k.av || "🐣"), "</span>");
@@ -6384,7 +6562,7 @@ body {
     };
     go();
   }, quiz2 = function(title, key, gen, n, rev) {
-    Object.assign(QZ, { title, key, gen, i: 0, ok: 0, n: n || 10, lock: false, wrong: [], revOf: rev || null, read: /^toan\.[12]\./.test(key || rev || "") });
+    Object.assign(QZ, { title, key, gen, i: 0, ok: 0, n: n || 10, lock: false, wrong: [], revOf: rev || null, read: /^(toan\.[12]|tv\.2)\./.test(key || rev || "") });
     QZ.tok = (QZ.tok || 0) + 1;
     qzOpen2(title);
     qzNext2();
@@ -6449,6 +6627,7 @@ body {
       qzWait2();
     } else setTimeout(qzNext2, 1400);
   }, qzWhy2 = function(q) {
+    tvShow2(q);
     const h = $("#qzB .qhint");
     if (h && q.why) {
       h.classList.add("why");
@@ -6478,8 +6657,9 @@ body {
       H[QZ.key] = st;
       hSave();
     }
-    dayMark2(QZ.key.indexOf("en.") === 0 ? "en" : "toan");
-    const earn = QZ.ok ? petEarn2(QZ.ok + st * 2, QZ.key.indexOf("en.") === 0 ? "Tiếng Anh" : "Toán", null, 0, st >= 2) : 0;
+    const sj = QZ.key.split(".")[0];
+    dayMark2(sj);
+    const earn = QZ.ok ? petEarn2(QZ.ok + st * 2, sj === "en" ? "Tiếng Anh" : sj === "tv" ? "Tiếng Việt" : "Toán", null, 0, st >= 2) : 0;
     $("#qzP").textContent = "";
     $("#qzB").innerHTML = '<div class="qend"><div class="qstars">'.concat("⭐".repeat(st) || "💪", "</div><h2>").concat(st === 3 ? "Xuất sắc!" : st === 2 ? "Giỏi lắm!" : st === 1 ? "Khá lắm!" : "Cố lên nào!", "</h2><p>Đúng ").concat(QZ.ok, "/").concat(QZ.n, " câu").concat(earn ? " · <b>+".concat(earn, " 🪙</b>") : "", "</p>").concat(PT.sp && earn ? '<p><a href="#thu-cung" id="qzPet">'.concat(ptEmoji2(), " Cho ").concat(esc(PT.name), " ăn</a></p>") : "", "\n ").concat(QZ.wrong.length ? '<div class="qrev"><b>Câu bé làm sai, đáp án đúng:</b>'.concat(QZ.wrong.slice(0, 10).map((q) => "<div><span>".concat(q.q, "</span><i>").concat(esc(q.a), "</i></div>")).join(""), "</div>") : "", '\n <div class="qendb">').concat(QZ.wrong.length ? '<button class="btn" id="qzRev">🔁 Ôn lại ' + QZ.wrong.length + " câu sai</button>" : "", '<button class="btn').concat(QZ.wrong.length ? " ghost" : "", '" id="qzAgain">Làm lại</button><button class="btn ghost" id="qzDone">Xong</button></div></div>');
     if (st) chime2(true);
@@ -6558,16 +6738,18 @@ body {
     $("#toanG").innerHTML = [1, 2, 3, 4, 5].map((g2) => '<button data-tg="'.concat(g2, '"').concat(g2 === thG ? ' class="on"' : "", ">Lớp ").concat(g2, "</button>")).join("");
     const nx = nextSkill2(thG);
     $("#toanList").innerHTML = MATH[thG].map((m2) => '<div class="sk'.concat(m2 === nx ? " nx" : "", '">').concat(m2 === nx ? '<em class="nxb">👉 Bài tiếp theo</em>' : "", '<span class="fe">').concat(m2.e, "</span><div><b>").concat(esc(m2.n), "</b>").concat(stars(H["toan." + thG + "." + m2.k])).concat(m2.guide ? '<button class="lnk" data-mg="'.concat(m2.k, '">📘 Xem cách làm</button>') : "", '</div><button class="btn" data-mq="').concat(thG, ".").concat(m2.k, '">Làm bài</button></div>')).join("");
+    tvRender2();
     $("#enList").innerHTML = ENT.map((T2) => '<div class="sk"><span class="fe">'.concat(T2.e, "</span><div><b>").concat(esc(T2.n), '</b><small class="mut">').concat(T2.w.length, " từ</small>").concat(stars(H["en." + T2.k]), '</div><div class="skb"><button class="btn ghost" data-fc="').concat(T2.k, '">🃏 Thẻ từ</button><button class="btn" data-enq="').concat(T2.k, '">✏️ Luyện</button></div></div>')).join("");
     $("#trTabs").innerHTML = [["tr", "📖 Truyện kể"], ["dd", "🎵 Đồng dao"]].map(([k, n]) => '<button data-trt="'.concat(k, '"').concat(k === trTab ? ' class="on"' : "", ">").concat(n, "</button>")).join("");
     $("#trList").innerHTML = trCards2();
     if (!KTH) return;
     const g = KID.grade || 2, m = nextSkill2(g), T = dayPick2(ENT, (x) => "en." + x.k), st = dayPick2(STORIES.concat(RHYMES), (x) => "tr." + x.k);
     let tot = 0;
-    for (const k in H) if (/^(toan|en)\./.test(k)) tot += H[k];
+    for (const k in H) if (/^(toan|tv|en)\./.test(k)) tot += H[k];
     $("#thHi").innerHTML = "".concat(avHtml2(KID), " Chào ").concat(esc(KID.name || "bé"), "!");
     $("#thSub").textContent = "Lớp ".concat(g, " · Đã có ").concat(tot, " ⭐");
     $("#thToday").innerHTML = '<a class="thc" href="#thu-cung" style="--c:#9b5de5;text-decoration:none;color:inherit"><span class="fe">'.concat(PT.sp ? ptEmoji2() : "🥚", "</span><small>Thú cưng</small><b>").concat(PT.sp ? esc(PT.name) + " · " + PT.coin + " 🪙" : "Nhận nuôi một bạn thú cưng", '</b><span class="mut">').concat(PT.sp ? PT.food < 30 ? "Đang đói, học bài để mua đồ ăn nhé!" : PT.joy < 30 ? "Đang buồn, chơi với bạn ấy nhé!" : "Học bài để có xu nuôi bạn ấy" : "Học bài được xu để nuôi", '</span><span class="btn ghost">Thăm ').concat(PT.sp ? "bạn ấy" : "ngay", '</span></a>\n <div class="thc" style="--c:#3a86ff"><span class="fe">🔢</span><small>Bài Toán tiếp theo</small><b>').concat(esc(m.n), "</b>").concat(stars(H["toan." + g + "." + m.k]), '<button class="btn" data-mq="').concat(g, ".").concat(m.k, '">Làm 10 câu</button></div>\n <div class="thc" style="--c:#e8457c"><span class="fe">').concat(T.e, "</span><small>Tiếng Anh hôm nay</small><b>").concat(esc(T.n), "</b>").concat(stars(H["en." + T.k]), '<div class="skb"><button class="btn ghost" data-fc="').concat(T.k, '">🃏 Thẻ từ</button><button class="btn" data-enq="').concat(T.k, '">✏️ Luyện</button></div></div>\n <div class="thc" style="--c:#2bb673"><span class="fe">').concat(st.e, "</span><small>").concat(RHYMES.includes(st) ? "Đồng dao" : "Truyện", " hôm nay</small><b>").concat(esc(st.n), '</b><button class="btn" data-tr="').concat(st.k, '">▶ Nghe</button></div>\n <a class="thc" href="#video" style="--c:#f2a900;text-decoration:none;color:inherit"><span class="fe">🎬</span><small>Xem</small><b>Video học Toán, Tiếng Anh, Khoa học</b><span class="btn ghost">Mở video</span></a>');
+    tvHome2(g);
   }, ymdOf2 = function(t) {
     return ymd(new Date(t));
   }, ptStage2 = function() {
@@ -6881,7 +7063,7 @@ body {
     $("#lcForm").innerHTML = "<h3>".concat(e ? "Sửa lịch" : "Thêm lịch", '</h3><div class="lcic">').concat(LCI.map((i) => '<button type="button" data-lci="'.concat(i, '"').concat(x.i === i ? ' class="on"' : "", ">").concat(i, "</button>")).join(""), '</div>\n <label>Việc gì<input id="lfN" maxlength="40" value="').concat(esc(x.n), '" placeholder="Ví dụ: Học bơi"></label>\n <div class="lc2"><label>Từ<input type="time" id="lfT" value="').concat(esc(x.t), '"></label><label>Đến<input type="time" id="lfT2" value="').concat(esc(x.t2 || ""), '"></label></div>\n <label class="lcck"><input type="checkbox" id="lfR"').concat(x.rep ? " checked" : "", '> Lặp lại hằng tuần</label>\n <div class="lcwd"').concat(x.rep ? "" : " hidden", ">").concat(WDN.map((w, i) => '<button type="button" data-lwd="'.concat(i, '"').concat(x.wd.includes(i) ? ' class="on"' : "", ">").concat(w, "</button>")).join(""), '</div>\n <label class="lcdd"').concat(x.rep ? " hidden" : "", '>Ngày<input type="date" id="lfD" value="').concat(esc(x.d || lcSel), '"></label>\n <div class="lc2"><label>Ai đưa<input id="lfDua" maxlength="20" value="').concat(esc(x.dua || ""), '" placeholder="Bố"></label><label>Ai đón<input id="lfDon" maxlength="20" value="').concat(esc(x.don || ""), '" placeholder="Mẹ"></label></div>\n <label>Ghi chú<input id="lfO" maxlength="60" value="').concat(esc(x.o || ""), '" placeholder="Mang đồ bơi"></label>\n <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="lfSave" type="button">Lưu</button><button class="btn ghost" id="lfX" type="button">Huỷ</button>').concat(e ? '<button class="btn ghost" id="lfDel" type="button">🗑️ Xoá</button>' : "", "</div>");
     $("#lcForm").scrollIntoView({ block: "nearest" });
   };
-  var fromV1 = fromV12, bkDump = bkDump2, persist = persist2, queue = queue2, writeErr = writeErr2, note = note2, setMs = setMs2, setDone = setDone2, saveProfile = saveProfile2, saveScreen = saveScreen2, resolveNames = resolveNames2, who = who2, birth = birth2, ageMonths = ageMonths2, ageLabel = ageLabel2, band = band2, pool = pool3, hash = hash2, picks = picks2, doneRec = doneRec2, weekCount = weekCount2, actCard = actCard2, domPct = domPct2, drawFlower = drawFlower2, renderLib = renderLib2, fmtD = fmtD2, msReport = msReport2, renderMs = renderMs2, renderFeed = renderFeed2, renderScreen = renderScreen2, render = render2, route = route2, vScore = vScore2, pickVoice = pickVoice2, renderVoice = renderVoice2, webSay = webSay2, unlockAudio = unlockAudio2, clipUrl = clipUrl2, playClip = playClip2, say = say2, sayDev = sayDev2, chime = chime2, apples = apples2, items = items2, renderGames = renderGames2, renderPC = renderPC2, placePrompt = placePrompt2, custom = custom2, initPaint = initPaint2, initTrace = initTrace2, pool2 = pool22, initGhep = initGhep2, initLat = initLat2, playNote = playNote2, stopDemo = stopDemo2, initDan = initDan2, prog = prog2, mark = mark2, burst = burst2, hit = hit2, curMonth = curMonth2, themeOf = themeOf2, quarterOf = quarterOf2, tvAgeOk = tvAgeOk2, themeList = themeList2, rot = rot2, active = active2, slotAgeOk = slotAgeOk2, markBad = markBad2, mix = mix2, allVideos = allVideos2, catOf = catOf2, catItems = catItems2, hocItems = hocItems2, phimAll = phimAll2, phimItems = phimItems2, kidItems = kidItems2, vidsFor = vidsFor2, msVids = msVids2, openPick = openPick2, lvAuto = lvAuto2, renderPath = renderPath2, setHocSub = setHocSub2, actVids = actVids2, renderPhim = renderPhim2, monthItems = monthItems2, checkThumbs = checkThumbs2, ytId = ytId2, thumb = thumb2, renderVideos = renderVideos2, pinDlg = pinDlg2, loadYT = loadYT2, endScreen = endScreen2, ytCmd = ytCmd2, vFail = vFail2, vUi = vUi2, related = related2, renderRel = renderRel2, vToggle = vToggle2, initVideo = initVideo2, cols = cols2, shuffle = shuffle2, layout = layout2, setPrompt = setPrompt2, round = round2, tap = tap2, fmt = fmt2, startPlay = startPlay2, hideCurVideo = hideCurVideo2, stopPlay = stopPlay2, holdBtn = holdBtn2, avHtml = avHtml2, kidLbl = kidLbl2, pfSync = pfSync2, avShow = avShow2, kidsRender = kidsRender2, kidGo = kidGo2, kidAdd = kidAdd2, kwOpen = kwOpen2, kwDraw = kwDraw2, kwSave = kwSave2, nOpts = nOpts2, MQ = MQ2, oSet = oSet2, viNum = viNum2, clockSvg = clockSvg2, svgCmp = svgCmp2, svgPart = svgPart2, ptQ = ptQ2, svgTime = svgTime2, svgHop = svgHop2, ktQ = ktQ2, svgWeek = svgWeek2, tuQ = tuQ2, hTiles = hTiles2, hLine = hLine2, hTriple = hTriple2, duongQ = duongQ2, hNot = hNot2, tugiacQ = tugiacQ2, hZig = hZig2, gkChu = gkChu2, gkQ = gkQ2, hOpt = hOpt2, hPB = hPB2, pbQ = pbQ2, tenQ = tenQ2, demhQ = demhQ2, hKhoi = hKhoi2, khoiQ = khoiQ2, svgTia = svgTia2, lienQ = lienQ2, tengoiQ = tengoiQ2, haidauQ = haidauQ2, svgCan = svgCan2, kgQ = kgQ2, svgTCD = svgTCD2, tramQ = tramQ2, xepQ = xepQ2, svgTien = svgTien2, tienQ = tienQ2, mNear2 = mNear22, svgBD = svgBD2, svgVach = svgVach2, bieudoQ = bieudoQ2, svgHopB = svgHopB2, khanangQ = khanangQ2, nho = nho2, c1000Q = c1000Q2, enSay = enSay2, enQ = enQ2, qzOpen = qzOpen2, qzClose = qzClose2, mSay = mSay2, mHash = mHash2, mSeg = mSeg2, mSegT = mSegT2, mPlay = mPlay2, quiz = quiz2, qzNext = qzNext2, qzAns = qzAns2, qzWhy = qzWhy2, qzWait = qzWait2, qzReview = qzReview2, qzEnd = qzEnd2, flash = flash2, fcAll = fcAll2, readOpen = readOpen2, readPlay = readPlay2, trCards = trCards2, nextSkill = nextSkill2, dayPick = dayPick2, thRender = thRender2, ymdOf = ymdOf2, ptStage = ptStage2, ptDecay = ptDecay2, ptToast = ptToast2, newSticker = newSticker2, petEarn = petEarn2, ptEmoji = ptEmoji2, ptChip = ptChip2, ptSay = ptSay2, petRender = petRender2, ptAnim = ptAnim2, ptBuy = ptBuy2, petRest = petRest2, songItems = songItems2, renderSongs = renderSongs2, shelfHtml = shelfHtml2, shelfV = shelfV2, shelfP = shelfP2, shelfS = shelfS2, dayMark = dayMark2, renderMiss = renderMiss2, weekDays = weekDays2, habRender = habRender2, journey = journey2, rwdList = rwdList2, rwdHtml = rwdHtml2, rwdEditor = rwdEditor2, rwdRead = rwdRead2, kidData = kidData2, ring = ring2, renderWeek = renderWeek2, lcOn = lcOn2, lcItem = lcItem2, renderLich = renderLich2, lcToday = lcToday2, lcForm = lcForm2;
+  var fromV1 = fromV12, bkDump = bkDump2, persist = persist2, queue = queue2, writeErr = writeErr2, note = note2, setMs = setMs2, setDone = setDone2, saveProfile = saveProfile2, saveScreen = saveScreen2, resolveNames = resolveNames2, who = who2, birth = birth2, ageMonths = ageMonths2, ageLabel = ageLabel2, band = band2, pool = pool3, hash = hash2, picks = picks2, doneRec = doneRec2, weekCount = weekCount2, actCard = actCard2, domPct = domPct2, drawFlower = drawFlower2, renderLib = renderLib2, fmtD = fmtD2, msReport = msReport2, renderMs = renderMs2, renderFeed = renderFeed2, renderScreen = renderScreen2, render = render2, route = route2, vScore = vScore2, pickVoice = pickVoice2, renderVoice = renderVoice2, webSay = webSay2, unlockAudio = unlockAudio2, clipUrl = clipUrl2, playClip = playClip2, say = say2, sayDev = sayDev2, chime = chime2, apples = apples2, items = items2, renderGames = renderGames2, renderPC = renderPC2, placePrompt = placePrompt2, custom = custom2, initPaint = initPaint2, initTrace = initTrace2, pool2 = pool22, initGhep = initGhep2, initLat = initLat2, playNote = playNote2, stopDemo = stopDemo2, initDan = initDan2, prog = prog2, mark = mark2, burst = burst2, hit = hit2, curMonth = curMonth2, themeOf = themeOf2, quarterOf = quarterOf2, tvAgeOk = tvAgeOk2, themeList = themeList2, rot = rot2, active = active2, slotAgeOk = slotAgeOk2, markBad = markBad2, mix = mix2, allVideos = allVideos2, catOf = catOf2, catItems = catItems2, hocItems = hocItems2, phimAll = phimAll2, phimItems = phimItems2, kidItems = kidItems2, vidsFor = vidsFor2, msVids = msVids2, openPick = openPick2, lvAuto = lvAuto2, renderPath = renderPath2, setHocSub = setHocSub2, actVids = actVids2, renderPhim = renderPhim2, monthItems = monthItems2, checkThumbs = checkThumbs2, ytId = ytId2, thumb = thumb2, renderVideos = renderVideos2, pinDlg = pinDlg2, loadYT = loadYT2, endScreen = endScreen2, ytCmd = ytCmd2, vFail = vFail2, vUi = vUi2, related = related2, renderRel = renderRel2, vToggle = vToggle2, initVideo = initVideo2, cols = cols2, shuffle = shuffle2, layout = layout2, setPrompt = setPrompt2, round = round2, tap = tap2, fmt = fmt2, startPlay = startPlay2, hideCurVideo = hideCurVideo2, stopPlay = stopPlay2, holdBtn = holdBtn2, tvDeal = tvDeal2, dauQ = dauQ2, hdQ = hdQ2, tvCheck = tvCheck2, tvShow = tvShow2, tvNext = tvNext2, tvRender = tvRender2, tvHome = tvHome2, avHtml = avHtml2, kidLbl = kidLbl2, pfSync = pfSync2, avShow = avShow2, kidsRender = kidsRender2, kidGo = kidGo2, kidAdd = kidAdd2, kwOpen = kwOpen2, kwDraw = kwDraw2, kwSave = kwSave2, nOpts = nOpts2, MQ = MQ2, oSet = oSet2, viNum = viNum2, clockSvg = clockSvg2, svgCmp = svgCmp2, svgPart = svgPart2, ptQ = ptQ2, svgTime = svgTime2, svgHop = svgHop2, ktQ = ktQ2, svgWeek = svgWeek2, tuQ = tuQ2, hTiles = hTiles2, hLine = hLine2, hTriple = hTriple2, duongQ = duongQ2, hNot = hNot2, tugiacQ = tugiacQ2, hZig = hZig2, gkChu = gkChu2, gkQ = gkQ2, hOpt = hOpt2, hPB = hPB2, pbQ = pbQ2, tenQ = tenQ2, demhQ = demhQ2, hKhoi = hKhoi2, khoiQ = khoiQ2, svgTia = svgTia2, lienQ = lienQ2, tengoiQ = tengoiQ2, haidauQ = haidauQ2, svgCan = svgCan2, kgQ = kgQ2, svgTCD = svgTCD2, tramQ = tramQ2, xepQ = xepQ2, svgTien = svgTien2, tienQ = tienQ2, mNear2 = mNear22, svgBD = svgBD2, svgVach = svgVach2, bieudoQ = bieudoQ2, svgHopB = svgHopB2, khanangQ = khanangQ2, nho = nho2, c1000Q = c1000Q2, enSay = enSay2, enQ = enQ2, qzOpen = qzOpen2, qzClose = qzClose2, mSay = mSay2, mHash = mHash2, mSeg = mSeg2, mSegT = mSegT2, mPlay = mPlay2, quiz = quiz2, qzNext = qzNext2, qzAns = qzAns2, qzWhy = qzWhy2, qzWait = qzWait2, qzReview = qzReview2, qzEnd = qzEnd2, flash = flash2, fcAll = fcAll2, readOpen = readOpen2, readPlay = readPlay2, trCards = trCards2, nextSkill = nextSkill2, dayPick = dayPick2, thRender = thRender2, ymdOf = ymdOf2, ptStage = ptStage2, ptDecay = ptDecay2, ptToast = ptToast2, newSticker = newSticker2, petEarn = petEarn2, ptEmoji = ptEmoji2, ptChip = ptChip2, ptSay = ptSay2, petRender = petRender2, ptAnim = ptAnim2, ptBuy = ptBuy2, petRest = petRest2, songItems = songItems2, renderSongs = renderSongs2, shelfHtml = shelfHtml2, shelfV = shelfV2, shelfP = shelfP2, shelfS = shelfS2, dayMark = dayMark2, renderMiss = renderMiss2, weekDays = weekDays2, habRender = habRender2, journey = journey2, rwdList = rwdList2, rwdHtml = rwdHtml2, rwdEditor = rwdEditor2, rwdRead = rwdRead2, kidData = kidData2, ring = ring2, renderWeek = renderWeek2, lcOn = lcOn2, lcItem = lcItem2, renderLich = renderLich2, lcToday = lcToday2, lcForm = lcForm2;
   const DOM = { tho: "Vận động thô", tinh: "Vận động tinh", ngon: "Ngôn ngữ", nhan: "Nhận thức", camxuc: "Cảm xúc – xã hội", tulap: "Tự lập" };
   const DK = Object.keys(DOM);
   const A = [
@@ -7923,6 +8105,101 @@ body {
     }
   });
   $("#vMonth").insertAdjacentHTML("beforeend", Array.from({ length: 12 }, (_, i) => '<option value="'.concat(i + 1, '">Tháng ').concat(i + 1, "</option>")).join(""));
+  const TVD = [
+    "Sáng chủ nhật{,t} cả nhà em ra vườn{.} Bố tưới cây{,v} mẹ nhặt cỏ{.}|- Bố ơi{,g} bao giờ cây ra quả{?bao giờ}",
+    "Thỏ và Rùa là đôi bạn thân{.} Hằng ngày{,t} hai bạn cùng học{,l} cùng chơi và cùng về nhà{.}|- Rùa ơi{,g} bạn có muốn đi xem hội không{?không}",
+    "Trong vườn{,t} hoa hồng{,l} hoa cúc và hoa lan đua nhau nở{.} Ong bướm bay đến rất đông{.}",
+    "Giờ ra chơi{,t} sân trường thật nhộn nhịp{.} Các bạn nhảy dây{,l} đá cầu và đọc truyện{.}",
+    "- Mẹ ơi{,g} hôm nay nhà mình ăn món gì{?gì}|- Hôm nay mẹ nấu canh cua{.}",
+    "Mùa xuân{,t} cây cối đâm chồi nảy lộc{.} Chim én bay về{.} Trẻ em được mặc áo mới{,l} được nhận lì xì{.}",
+    "Cặp của em có sách{,l} vở{,l} bút và thước kẻ{.} Em luôn giữ cặp sạch sẽ{.}",
+    "Bà ngoại em năm nay bảy mươi tuổi{.} Tóc bà bạc trắng{,v} lưng bà hơi còng{.} Em rất yêu bà{.}",
+    "- Bạn ơi{,g} thư viện ở đâu{?ở đâu}|- Thư viện ở cuối dãy nhà này{.}",
+    "Buổi tối{,t} cả nhà quây quần bên nhau{.} Ông đọc báo{,v} bà kể chuyện cho em nghe{.}",
+    "Con mèo nhà em có bộ lông trắng{,l} đôi mắt xanh và cái đuôi dài{.} Nó rất thích nằm sưởi nắng{.}",
+    "Gà mẹ hỏi gà con:|- Các con đã ăn no chưa{?chưa}|Gà con đáp:|- Chúng con no rồi{.}",
+    "Trên bầu trời{,t} những đám mây trắng trôi nhẹ nhàng{.} Đàn chim bay về tổ{.}",
+    "- Vì sao hôm nay bạn đi học muộn{?vì sao}|- Vì sáng nay trời mưa rất to{.}",
+    "Chợ quê bán rau{,l} cá{,l} trứng và rất nhiều quả ngon{.} Ai cũng vui vẻ{.}",
+    "- Thưa cô{,g} em đã làm xong bài tập{.}|- Em có cần cô giúp gì nữa không{?không}",
+    "Mùa hè{,t} em được về quê thăm ông bà{.} Em cùng các bạn thả diều{,l} hái quả và câu cá{.}",
+    "Nhà em có bốn người{.} Đó là bố{,l} mẹ{,l} anh trai và em{.}",
+    "Sáng nay{,t} trời trở lạnh{.} Mẹ nhắc em mặc áo ấm{,l} quàng khăn và đi tất{.}",
+    "- Ai đã trồng cây bàng này{?ai}|- Các anh chị lớp trước đã trồng cây bàng này{.}",
+    "Kiến Vàng bé nhỏ nhưng rất chăm chỉ{.} Mỗi ngày{,t} bạn ấy tha mồi về tổ từ sáng sớm{.}",
+    "- Con đang làm gì đấy{?gì}|- Con đang vẽ tranh tặng bà{.}",
+    "Hổ gầm lên một tiếng{.} Thỏ{,l} nai và sóc sợ quá chạy mất{.}",
+    "- Bạn thích mùa nào nhất{?nào}|- Mình thích mùa thu{.} Mùa thu trời mát{,v} lá vàng rơi đầy sân{.}"
+  ];
+  const TVN = { ".": "Dấu chấm", ",": "Dấu phẩy", "?": "Dấu chấm hỏi" };
+  const TVK = {};
+  const TVH = [
+    "Mỗi sáng, mẹ [nấu] (cơm), [quét] (nhà) rồi [giặt] (quần_áo).",
+    "Bố [tưới] (cây), em [nhặt] (lá) ngoài vườn.",
+    "Chú_mèo [rình] rồi [bắt] (chuột) trong góc bếp.",
+    "Cô_giáo [giảng] (bài), chúng_em [lắng_nghe].",
+    "Trên sân_trường, các bạn [nhảy] (dây), [đá] (cầu) và [kéo] (co).",
+    "Đàn chim [bay] (qua) cánh_đồng, [hót] líu_lo.",
+    "Bà [kể] (chuyện) (cho) em [nghe].",
+    "Em [rửa] (tay) sạch_sẽ trước khi [ăn] (cơm).",
+    "Bác nông_dân [cày] (ruộng), [gieo] (hạt) và [gặt] (lúa).",
+    "Bé [vẽ] một bông hoa đỏ rồi [tô] (màu).",
+    "Con chó [chạy] (ra) cổng, [vẫy] (đuôi) rối_rít.",
+    "Chị em [gấp] (chăn), [xếp] (gối) gọn_gàng.",
+    "Ông [đọc] (báo), bà [đan] (khăn) bên cửa_sổ.",
+    "Buổi_tối, em [học] (bài), [viết] (chữ) thật đẹp.",
+    "Gà mẹ [bới] (đất), [tìm] (giun) (cho) đàn gà con.",
+    "Các bạn nhỏ [hát] và [múa] trên sân_khấu.",
+    "Chú công_nhân [xây] (nhà) cao giữa trời nắng.",
+    "Bạn Minh [mở] (sách), [đọc] to (cho) cả lớp [nghe].",
+    "Ve [kêu] râm_ran, trẻ_em [thả] (diều) trên đê.",
+    "Mẹ [gội] (đầu), [tắm] và [thay] (áo) (cho) em_bé.",
+    "Con khỉ [leo] (cây), [hái] (quả) chín.",
+    "Cả nhà [lau] (lá_dong), [gói] (bánh_chưng) và [trang_trí] (cây_đào)."
+  ];
+  const TVW = {
+    h: ["chạy", "nhảy", "hát", "múa", "vẽ", "viết", "đọc", "nấu", "quét", "giặt", "bơi", "leo", "rửa bát", "đá bóng", "tưới cây", "kể chuyện"],
+    s: ["bàn ghế", "quyển vở", "con mèo", "bông hoa", "cô giáo", "cái trống", "dòng sông", "ngôi nhà", "chiếc thuyền", "đám mây", "bác sĩ", "quả cam"],
+    d: ["xanh biếc", "cao lớn", "hiền lành", "trắng tinh", "ngọt lịm", "tròn xoe", "nhỏ xíu", "mềm mại", "vàng óng", "thơm ngát"]
+  };
+  const TVHH = "Gợi ý: con thử thêm chữ “đang” ở trước. “Đang nấu” nghe được, còn “đang bàn ghế” thì không.";
+  const TVGO = (k) => '<button class="btn" data-tvgo="'.concat(k, '">Bắt đầu luyện tập</button></div>');
+  const TV2 = [
+    { k: "dau", e: "✍️", n: "Điền dấu chấm, dấu phẩy, dấu chấm hỏi", g: dauQ2, guide: '<div class="ptg"><h2>Dùng dấu câu nào?</h2>\n<h3>Dấu chấm <span class="tvb ok">.</span></h3><div class="ptr">Đặt ở cuối câu kể, khi đã nói hết ý. Chữ đầu câu sau phải viết hoa.<br><i>Em đi học<b>.</b> Trời hôm nay rất đẹp<b>.</b></i></div>\n<h3>Dấu chấm hỏi <span class="tvb ok">?</span></h3><div class="ptr">Đặt ở cuối câu hỏi. Câu hỏi hay có các từ: ai, gì, nào, đâu, bao giờ, vì sao, không, chưa.<br><i>Bạn có thích đọc truyện không<b>?</b></i></div>\n<h3>Dấu phẩy <span class="tvb ok">,</span></h3><div class="ptr">Đặt ở giữa câu, chỗ nghỉ hơi ngắn:</div>\n<div class="ptr">Khi kể ra nhiều thứ, nhiều việc<br><i>Mẹ mua cam<b>,</b> táo và nho.</i></div>\n<div class="ptr">Sau phần mở đầu cho biết khi nào, ở đâu<br><i>Một hôm<b>,</b> trời mưa to.</i></div>\n<div class="ptr">Sau lời gọi<br><i>Mẹ ơi<b>,</b> con đói rồi.</i></div>\n<p class="ptw">⚠️ Nhìn chữ đứng ngay sau ô trống. Chữ ấy viết hoa thì thường câu trước đã hết. Chữ ấy không viết hoa thì thường là dấu phẩy.</p>\n' + TVGO("dau") },
+    { k: "hd", e: "🏃", n: "Tìm từ chỉ hoạt động", g: hdQ2, guide: '<div class="ptg"><h2>Từ chỉ hoạt động</h2>\n<p>Từ chỉ hoạt động cho biết người, con vật <b>làm gì</b>.</p>\n<div class="ptr"><b>Người:</b> đọc, viết, nấu, quét, hát</div><div class="ptr"><b>Con vật:</b> bay, hót, chạy, gáy, bơi</div>\n<h3>Mẹo tìm</h3><div class="ptr">1. Hỏi “<b>làm gì?</b>”: <i>Mẹ làm gì? Mẹ <u>nấu</u> cơm.</i></div>\n<div class="ptr">2. Thêm chữ “<b>đang</b>”: <i>đang nấu</i> nghe được, <i>đang cái nồi</i> thì không.</div>\n<h3>Bài mẫu</h3><div class="ptr"><i>Sáng sớm, bà <u>nhóm</u> bếp, <u>nấu</u> xôi rồi <u>gọi</u> cả nhà.</i></div>\n<p class="ptw">⚠️ Một câu có thể có nhiều từ chỉ hoạt động. Tìm được một từ rồi, con đọc tiếp đến hết câu nhé.</p>\n<p class="ptw">Đừng nhầm với từ chỉ sự vật (bếp, xôi, bà) và từ chỉ đặc điểm (thơm, nóng, đẹp).</p>\n' + TVGO("hd") }
+  ];
+  document.addEventListener("click", (e) => {
+    const t = e.target;
+    let b;
+    const go = (m) => quiz2("Tiếng Việt lớp 2 · " + m.n, "tv.2." + m.k, m.g), by = (k) => TV2.find((x) => x.k === k);
+    if (b = t.closest(".qcard [data-tw]")) {
+      if (QZ.lock) return;
+      b.setAttribute("aria-pressed", b.classList.toggle("on") ? "true" : "false");
+      return;
+    }
+    if (t.closest("#tvCk")) {
+      tvCheck2();
+      return;
+    }
+    if (b = t.closest("[data-tvg]")) {
+      qzOpen2("📘 Cách làm", by(b.dataset.tvg).guide);
+      return;
+    }
+    if (b = t.closest("[data-tvgo]")) {
+      go(by(b.dataset.tvgo));
+      return;
+    }
+    if (b = t.closest("[data-tvq]")) {
+      const m = by(b.dataset.tvq);
+      if (!H["tv.2." + m.k] && !H["seen.tv" + m.k]) {
+        H["seen.tv" + m.k] = 1;
+        hSave();
+        qzOpen2("📘 Cách làm", m.guide);
+        return;
+      }
+      go(m);
+    }
+  });
   const ENT = [{ "k": "greet", "n": "Chào hỏi", "e": "👋", "w": [["hello", "👋", "xin chào"], ["goodbye", "🙋", "tạm biệt"], ["thank you", "🙏", "cảm ơn"], ["sorry", "😔", "xin lỗi"], ["good morning", "🌅", "chào buổi sáng"], ["good night", "🌙", "chúc ngủ ngon"], ["yes", "👍", "vâng, có"], ["no", "✋", "không"]] }, { "k": "colour", "n": "Màu sắc", "e": "🎨", "w": [["red", "🟥", "màu đỏ"], ["blue", "🟦", "màu xanh dương"], ["yellow", "🟨", "màu vàng"], ["green", "🟩", "màu xanh lá"], ["orange", "🟧", "màu cam"], ["purple", "🟪", "màu tím"], ["brown", "🟫", "màu nâu"], ["black", "⬛", "màu đen"], ["white", "⬜", "màu trắng"], ["pink", "🌸", "màu hồng"]] }, { "k": "number", "n": "Số đếm", "e": "🔢", "w": [["one", "1", "một"], ["two", "2", "hai"], ["three", "3", "ba"], ["four", "4", "bốn"], ["five", "5", "năm"], ["six", "6", "sáu"], ["seven", "7", "bảy"], ["eight", "8", "tám"], ["nine", "9", "chín"], ["ten", "10", "mười"], ["eleven", "11", "mười một"], ["twelve", "12", "mười hai"], ["twenty", "20", "hai mươi"]] }, { "k": "family", "n": "Gia đình", "e": "👪", "w": [["father", "👨", "bố"], ["mother", "👩", "mẹ"], ["brother", "👦", "anh, em trai"], ["sister", "👧", "chị, em gái"], ["grandfather", "👴", "ông"], ["grandmother", "👵", "bà"], ["baby", "👶", "em bé"], ["family", "👪", "gia đình"]] }, { "k": "school", "n": "Đồ dùng học tập", "e": "🎒", "w": [["book", "📕", "quyển sách"], ["pen", "🖊️", "bút mực"], ["pencil", "✏️", "bút chì"], ["ruler", "📏", "thước kẻ"], ["school bag", "🎒", "cặp sách"], ["chair", "🪑", "cái ghế"], ["crayon", "🖍️", "bút sáp"], ["scissors", "✂️", "cái kéo"], ["notebook", "📓", "quyển vở"]] }, { "k": "toy", "n": "Đồ chơi", "e": "🧸", "w": [["ball", "⚽", "quả bóng"], ["doll", "🪆", "búp bê"], ["kite", "🪁", "con diều"], ["car", "🚗", "ô tô"], ["robot", "🤖", "người máy"], ["teddy bear", "🧸", "gấu bông"], ["balloon", "🎈", "bóng bay"], ["yo-yo", "🪀", "con quay yo-yo"]] }, { "k": "pet", "n": "Con vật nuôi", "e": "🐶", "w": [["cat", "🐱", "con mèo"], ["dog", "🐶", "con chó"], ["bird", "🐦", "con chim"], ["fish", "🐟", "con cá"], ["rabbit", "🐰", "con thỏ"], ["duck", "🦆", "con vịt"], ["cow", "🐮", "con bò"], ["pig", "🐷", "con lợn"], ["chicken", "🐔", "con gà"], ["goat", "🐐", "con dê"]] }, { "k": "zoo", "n": "Sở thú", "e": "🦁", "w": [["monkey", "🐒", "con khỉ"], ["elephant", "🐘", "con voi"], ["tiger", "🐯", "con hổ"], ["lion", "🦁", "con sư tử"], ["bear", "🐻", "con gấu"], ["giraffe", "🦒", "hươu cao cổ"], ["zebra", "🦓", "ngựa vằn"], ["snake", "🐍", "con rắn"], ["crocodile", "🐊", "cá sấu"]] }, { "k": "food", "n": "Đồ ăn, thức uống", "e": "🍎", "w": [["apple", "🍎", "quả táo"], ["banana", "🍌", "quả chuối"], ["orange juice", "🧃", "nước cam"], ["bread", "🍞", "bánh mì"], ["rice", "🍚", "cơm"], ["egg", "🥚", "quả trứng"], ["milk", "🥛", "sữa"], ["water", "💧", "nước"], ["cake", "🍰", "bánh ngọt"], ["ice cream", "🍦", "kem"]] }, { "k": "body", "n": "Cơ thể", "e": "✋", "w": [["eye", "👁️", "mắt"], ["ear", "👂", "tai"], ["nose", "👃", "mũi"], ["mouth", "👄", "miệng"], ["hand", "✋", "bàn tay"], ["foot", "🦶", "bàn chân"], ["leg", "🦵", "cái chân"], ["hair", "💇", "tóc"], ["teeth", "🦷", "răng"]] }, { "k": "clothes", "n": "Quần áo", "e": "👕", "w": [["hat", "👒", "cái mũ"], ["shirt", "👕", "áo sơ mi"], ["dress", "👗", "váy liền"], ["shoes", "👟", "đôi giày"], ["socks", "🧦", "đôi tất"], ["jacket", "🧥", "áo khoác"], ["trousers", "👖", "quần dài"], ["gloves", "🧤", "găng tay"]] }, { "k": "nature", "n": "Thời tiết, thiên nhiên", "e": "🌈", "w": [["sun", "☀️", "mặt trời"], ["rain", "🌧️", "mưa"], ["cloud", "☁️", "đám mây"], ["wind", "🌬️", "gió"], ["snow", "❄️", "tuyết"], ["rainbow", "🌈", "cầu vồng"], ["tree", "🌳", "cái cây"], ["flower", "🌼", "bông hoa"], ["sea", "🌊", "biển"]] }, { "k": "place", "n": "Nơi chốn, xe cộ", "e": "🚌", "w": [["bus", "🚌", "xe buýt"], ["train", "🚂", "tàu hoả"], ["plane", "✈️", "máy bay"], ["bike", "🚲", "xe đạp"], ["boat", "⛵", "con thuyền"], ["house", "🏠", "ngôi nhà"], ["school", "🏫", "trường học"], ["park", "🏞️", "công viên"], ["shop", "🏪", "cửa hàng"]] }, { "k": "action", "n": "Hoạt động", "e": "🏃", "w": [["run", "🏃", "chạy"], ["jump", "🤸", "nhảy"], ["swim", "🏊", "bơi"], ["sing", "🎤", "hát"], ["dance", "💃", "nhảy múa"], ["read", "📖", "đọc"], ["draw", "🎨", "vẽ"], ["sleep", "😴", "ngủ"], ["eat", "🍽️", "ăn"], ["play", "🎮", "chơi"]] }];
   const STORIES = [{ "k": "rua", "n": "Rùa và Thỏ", "e": "🐢", "p": ["Ngày xưa, trong khu rừng nọ có một chú Thỏ chạy rất nhanh và một bác Rùa đi rất chậm.", 'Thỏ hay chê Rùa: "Bác Rùa ơi, bác bò chậm quá, đến tối cũng chưa tới đâu!"', 'Rùa mỉm cười: "Vậy chúng mình thi chạy xem ai về đích trước nhé."', "Cuộc thi bắt đầu. Thỏ phóng vụt đi, chẳng mấy chốc đã bỏ xa Rùa.", 'Thấy Rùa còn ở tít phía sau, Thỏ nghĩ: "Mình cứ ngủ một giấc đã, kiểu gì cũng thắng."', "Còn Rùa thì cứ bò, bò mãi, không dừng lại lần nào.", "Khi Thỏ tỉnh dậy thì Rùa đã gần tới đích. Thỏ cuống cuồng chạy theo nhưng không kịp nữa.", "Rùa về đích trước. Từ đó Thỏ hiểu rằng: chăm chỉ, kiên trì thì sẽ thành công, còn chủ quan thì dễ thua cuộc."] }, { "k": "cuu", "n": "Cậu bé chăn cừu", "e": "🐑", "p": ["Có một cậu bé ngày ngày lùa đàn cừu lên đồi ăn cỏ.", 'Một hôm buồn chán, cậu hét to: "Sói đến! Sói đến! Cứu với!"', "Mọi người trong làng vội chạy lên đồi, nhưng chẳng thấy con sói nào. Cậu bé cười khúc khích.", 'Vài hôm sau, cậu lại hét: "Sói đến!" Mọi người lại chạy lên, và lại bị cậu lừa.', "Rồi một ngày, sói đến thật. Cậu bé sợ hãi kêu cứu thật to.", "Nhưng lần này không ai chạy lên nữa, vì ai cũng nghĩ cậu lại nói dối.", "Đàn cừu chạy tán loạn. Cậu bé buồn lắm và hiểu ra: nói dối thì sẽ không ai tin mình nữa."] }, { "k": "kien", "n": "Kiến và Châu chấu", "e": "🐜", "p": ["Mùa hè, đàn kiến chăm chỉ tha từng hạt thóc về tổ.", 'Châu chấu thì nhảy nhót, ca hát cả ngày. Nó hỏi: "Sao các bạn không chơi với tôi?"', 'Kiến đáp: "Chúng tôi phải để dành thức ăn cho mùa đông lạnh giá."', 'Châu chấu cười: "Mùa đông còn lâu mà!" rồi lại tiếp tục hát.', "Mùa đông đến, tuyết rơi trắng xoá. Châu chấu đói và lạnh, chẳng còn gì để ăn.", "Nó gõ cửa nhà kiến. Kiến tốt bụng chia cho châu chấu một ít thóc.", 'Châu chấu cảm ơn và hứa: "Mùa hè năm sau, tôi sẽ chăm chỉ như các bạn."'] }, { "k": "heo", "n": "Ba chú heo con", "e": "🐷", "p": ["Ba chú heo con lớn lên, mỗi chú tự đi xây một ngôi nhà.", "Heo út làm nhà bằng rơm cho nhanh. Heo thứ hai làm nhà bằng gỗ.", "Heo anh cả chịu khó xếp từng viên gạch, xây một ngôi nhà thật chắc chắn.", "Một hôm, sói đến thổi phù một cái, nhà rơm đổ sập. Heo út chạy sang nhà gỗ.", "Sói lại thổi thật mạnh, nhà gỗ cũng đổ. Hai chú heo chạy sang nhà gạch của anh cả.", "Sói thổi mãi, thổi mãi mà nhà gạch vẫn đứng vững. Sói mệt quá đành bỏ đi.", "Ba anh em ôm nhau vui mừng. Làm việc gì cũng cần cẩn thận và chịu khó."] }, { "k": "chuot", "n": "Sư tử và Chuột nhắt", "e": "🦁", "p": ["Một con sư tử đang ngủ thì bị chú chuột nhắt chạy qua làm thức giấc.", 'Sư tử tóm lấy chuột. Chuột run rẩy xin: "Xin ông tha cho tôi, mai sau tôi sẽ giúp ông."', 'Sư tử bật cười: "Chuột bé tí thì giúp gì được ta?" Nhưng rồi vẫn thả chuột đi.', "Ít lâu sau, sư tử bị mắc vào lưới của người đi săn, vùng vẫy mãi không ra.", "Chuột nghe tiếng gầm liền chạy đến, dùng răng gặm đứt từng sợi dây lưới.", "Sư tử được cứu thoát. Từ đó sư tử hiểu: bạn nhỏ bé cũng có thể giúp được việc lớn."] }, { "k": "nho", "n": "Cáo và chùm nho", "e": "🦊", "p": ["Một chú cáo đói bụng đi qua vườn nho. Trên giàn, những chùm nho chín mọng.", "Cáo nhảy lên thật cao để hái, nhưng không với tới.", "Cáo nhảy lần nữa, lần nữa, vẫn không được.", 'Mỏi chân quá, cáo bỏ đi và lẩm bẩm: "Nho còn xanh lắm, chua lắm, mình chẳng thèm ăn!"', "Thật ra nho đã chín rồi. Không làm được thì đừng chê bai, hãy tìm cách khác nhé."] }, { "k": "khe", "n": "Cây khế", "e": "⭐", "p": ["Ngày xưa có hai anh em. Khi cha mẹ mất, người anh tham lam lấy hết của cải, chỉ để cho em một cây khế.", "Người em chăm sóc cây khế chu đáo. Cây ra rất nhiều quả ngọt.", 'Một hôm, có con chim lớn bay đến ăn khế. Người em buồn rầu nói: "Chim ơi, nhà tôi chỉ có cây khế này thôi."', 'Chim đáp: "Ăn một quả, trả cục vàng. May túi ba gang, mang đi mà đựng."', "Người em may túi ba gang, được chim chở ra đảo xa lấy vàng. Từ đó người em sống đủ đầy và hay giúp đỡ mọi người.", "Người anh biết chuyện liền đổi gia tài lấy cây khế, rồi may túi thật to, lấy thật nhiều vàng.", "Vàng nặng quá, chim bay không nổi. Người anh vì tham lam mà rơi xuống biển.", "Câu chuyện dạy chúng ta: sống hiền lành, biết đủ thì sẽ gặp điều tốt."] }, { "k": "giong", "n": "Thánh Gióng", "e": "🐎", "p": ["Ngày xưa, ở làng Phù Đổng có một cậu bé lên ba tuổi mà chưa biết nói, biết cười.", "Khi giặc Ân kéo đến xâm lược, nhà vua cho sứ giả đi khắp nơi tìm người tài giỏi.", 'Nghe tiếng sứ giả, cậu bé bỗng cất tiếng nói: "Mẹ ơi, mời sứ giả vào đây cho con."', "Cậu xin vua rèn cho ngựa sắt, roi sắt và áo giáp sắt để đi đánh giặc.", "Từ hôm đó cậu lớn nhanh như thổi. Bà con cả làng góp gạo nuôi cậu.", "Khi giặc đến, cậu vươn vai thành người khổng lồ, mặc giáp sắt, cưỡi ngựa sắt xông ra trận.", "Roi sắt gãy, Gióng nhổ những bụi tre bên đường quật vào giặc. Giặc tan tác bỏ chạy.", "Thắng giặc, Gióng cưỡi ngựa bay về trời. Nhân dân lập đền thờ, gọi là Thánh Gióng."] }, { "k": "vusua", "n": "Sự tích cây vú sữa", "e": "🍈", "p": ["Có một cậu bé ham chơi. Một lần bị mẹ mắng, cậu bỏ nhà đi thật xa.", "Ở nhà, mẹ ngày ngày đứng ở cổng chờ con về. Mẹ chờ mãi, chờ mãi.", "Một hôm, vừa đói vừa rét, cậu bé nhớ mẹ quá, liền tìm đường về nhà.", 'Về đến nhà thì không thấy mẹ đâu. Cậu khản tiếng gọi: "Mẹ ơi, mẹ ở đâu?"', "Bỗng cây xanh trong vườn run rẩy, nở hoa rồi kết những quả tròn, căng mịn.", "Cậu bé hái một quả. Từ quả cây chảy ra dòng sữa trắng, ngọt thơm như sữa mẹ.", "Lá cây một mặt xanh, một mặt đỏ hoe như mắt mẹ khóc chờ con. Người ta gọi đó là cây vú sữa.", "Câu chuyện nhắc chúng ta: hãy luôn yêu thương và nghe lời bố mẹ."] }, { "k": "quan", "n": "Cô bé quàng khăn đỏ", "e": "🧣", "p": ["Có một cô bé hay quàng chiếc khăn màu đỏ, nên mọi người gọi là cô bé quàng khăn đỏ.", "Một hôm, mẹ nhờ cô mang bánh sang biếu bà ở bên kia khu rừng, dặn đi thẳng đường lớn.", "Trên đường đi, cô gặp một con sói. Sói hỏi han ngọt ngào và rủ cô đi đường vòng hái hoa.", "Cô bé mải hái hoa, còn sói chạy tắt đến nhà bà trước, giả làm bà nằm trên giường.", 'Đến nơi, cô thấy "bà" lạ quá: "Sao tai bà to thế? Sao răng bà dài thế?"', "Sói nhảy ra định bắt cô. Đúng lúc ấy, bác thợ săn đi ngang qua đã đuổi sói đi, cứu cả hai bà cháu.", "Cô bé nhớ mãi bài học: phải nghe lời mẹ, không nói chuyện và đi theo người lạ."] }];
   const RHYMES = [{ "k": "chichi", "n": "Chi chi chành chành", "e": "✋", "p": ["Chi chi chành chành,", "Cái đanh thổi lửa,", "Con ngựa chết trương,", "Ba vương ngũ đế,", "Chấp chế đi tìm,", "Ù à ù ập!"] }, { "k": "taptam", "n": "Tập tầm vông", "e": "🤲", "p": ["Tập tầm vông,", "Tay không tay có.", "Tập tầm vó,", "Tay có tay không.", "Tay nào có, tay nào không?"] }, { "k": "nuna", "n": "Nu na nu nống", "e": "🦶", "p": ["Nu na nu nống,", "Cái bống nằm trong,", "Con ong nằm ngoài,", "Củ khoai chấm mật,", "Phật ngồi phật khóc,", "Con cóc nhảy ra,", "Con gà ú ụ,", "Nhà mụ thổi xôi,", "Nhà tôi nấu chè,", "Tay xòe chân rụt!"] }, { "k": "dungdang", "n": "Dung dăng dung dẻ", "e": "👫", "p": ["Dung dăng dung dẻ,", "Dắt trẻ đi chơi,", "Đến ngõ nhà trời,", "Lạy cậu lạy mợ,", "Cho cháu về quê,", "Cho dê đi học,", "Cho cóc ở nhà,", "Cho gà bới bếp,", "Ngồi xẹp xuống đây!"] }, { "k": "keocua", "n": "Kéo cưa lừa xẻ", "e": "🪚", "p": ["Kéo cưa lừa xẻ,", "Ông thợ nào khỏe,", "Về ăn cơm vua.", "Ông thợ nào thua,", "Về bú tí mẹ."] }, { "k": "voi", "n": "Con vỏi con voi", "e": "🐘", "p": ["Con vỏi con voi,", "Cái vòi đi trước,", "Hai chân trước đi trước,", "Hai chân sau đi sau,", "Còn cái đuôi đi sau rốt,", "Tôi xin kể nốt,", "Cái chuyện con voi."] }, { "k": "bacong", "n": "Bà còng đi chợ", "e": "👵", "p": ["Bà còng đi chợ trời mưa,", "Cái tôm cái tép đi đưa bà còng.", "Đưa bà đến quãng đường cong,", "Đưa bà vào tận ngõ trong nhà bà."] }, { "k": "ganh", "n": "Gánh gánh gồng gồng", "e": "🧺", "p": ["Gánh gánh gồng gồng,", "Gánh sông gánh núi,", "Gánh củi về làng."] }, { "k": "rongran", "n": "Rồng rắn lên mây", "e": "🐉", "p": ["Rồng rắn lên mây,", "Có cây lúc lắc,", "Hỏi thăm thầy thuốc,", "Có nhà hay không?"] }, { "k": "ongtrang", "n": "Ông giẳng ông giăng", "e": "🌕", "p": ["Ông giẳng ông giăng,", "Xuống chơi với tôi,", "Có bầu có bạn,", "Có ván cơm xôi,", "Có nồi cơm nếp."] }, { "k": "conco", "n": "Con cò mà đi ăn đêm", "e": "🦩", "p": ["Con cò mà đi ăn đêm,", "Đậu phải cành mềm lộn cổ xuống ao.", "Ông ơi ông vớt tôi nao,", "Tôi có lòng nào ông hãy xáo măng."] }, { "k": "thangba", "n": "Bao giờ cho đến tháng ba", "e": "🐸", "p": ["Bao giờ cho đến tháng ba,", "Ếch cắn cổ rắn tha ra ngoài đồng.", "Hùm nằm cho lợn liếm lông,", "Một chục quả hồng nuốt lão tám mươi."] }];
@@ -7938,14 +8215,15 @@ body {
     kidsSave();
   }
   $("#pbirth").min = "2010-01-01";
-  VIEWS.push("th-hom-nay", "toan", "tieng-anh", "truyen");
+  VIEWS.push("th-hom-nay", "toan", "tieng-viet", "tieng-anh", "truyen");
   ROUTES["truyen"] = ["hoc", "truyen"];
   if (KTH) {
     ROUTES["toan"] = ["hoc", "toan"];
+    ROUTES["tieng-viet"] = ["hoc", "tieng-viet"];
     ROUTES["tieng-anh"] = ["hoc", "tieng-anh"];
     ROUTES["hom-nay"] = ["hom-nay", "th-hom-nay"];
     ["bai-hoc", "hoat-dong", "moc-phat-trien"].forEach((k) => delete ROUTES[k]);
-    GROUPS.hoc = [["toan", "🔢 Toán"], ["tieng-anh", "🔤 Tiếng Anh"], ["truyen", "📖 Truyện"]];
+    GROUPS.hoc = [["toan", "🔢 Toán"], ["tieng-viet", "📝 Tiếng Việt"], ["tieng-anh", "🔤 Tiếng Anh"], ["truyen", "📖 Truyện"]];
     GROUPS.bome = [];
     ALIAS.hoc = "toan";
     ALIAS["hoc-truc-tuyen"] = "toan";
@@ -8594,7 +8872,7 @@ body {
   if (KR.list.length === 1 && !KID.name && !KID.birth && !kwSk) setTimeout(() => kwOpen2("first"), 300);
   pfSync2();
   kidsRender2();
-  window.__th = { mSay: mSay2, mSegT: mSegT2, QZ, MATH, enQ: enQ2, ENT };
+  window.__th = { mSay: mSay2, mSegT: mSegT2, QZ, MATH, TV2, enQ: enQ2, ENT };
   const PLS = "be-pet" + KS;
   let PT = {};
   try {
