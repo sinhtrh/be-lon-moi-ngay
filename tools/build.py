@@ -47,6 +47,14 @@ if aud and os.path.exists(os.path.join(out,'aud.js')):
     assert s2.count('<script src="videos.js"></script>')==1
     s2=s2.replace('<script src="videos.js"></script>','<script src="aud.js"></script>\n<script src="videos.js"></script>')
     open(os.path.join(out,'index.html'),'w',encoding='utf-8').write(s2)
+# ---- Xứ Sở Toán Vui: gộp tools/toan-vui thành toan-vui/{index.html,app.js,app.css}
+TVS=os.path.join(os.path.dirname(os.path.abspath(__file__)),'toan-vui'); TVO=os.path.join(out,'toan-vui'); os.makedirs(TVO,exist_ok=True)
+_rd=lambda *p: open(os.path.join(TVS,*p),encoding='utf-8').read()
+_js=_esb('\n'.join(_rd('js',f+'.js') for f in ['core','cau_noi','hinh','cau_hoi','chuong_trinh','tro_choi','on_thi_toan','de_tv','on_thi_toan2','de_tv2','on_thi','app']),'js')
+_css=_esb(_rd('css','app.css'),'css')
+tvv=hashlib.sha1((_js+_css).encode()).hexdigest()[:8]
+_h=_rd('index.html').replace('href="app.css"','href="app.css?v='+tvv+'"').replace('src="app.js"','src="app.js?v='+tvv+'"')
+for _f,_t in [('app.js',_js),('app.css',_css),('index.html',_h)]: open(os.path.join(TVO,_f),'w',encoding='utf-8').write(_t)
 # icon: sunny ground, six-petal skill flower
 cols=['#ff7a45','#f2a900','#e8457c','#3a86ff','#9b5de5','#2bb673']
 def icon(n, pad=1.0):
@@ -79,11 +87,11 @@ open(os.path.join(out,'manifest.webmanifest'),'w',encoding='utf-8').write('''{
 }
 ''')
 h=hashlib.sha1()
-for f in ['index.html','videos.js','songs.js']+(['aud.js'] if aud else []): h.update(open(os.path.join(out,f),'rb').read())
+for f in ['index.html','videos.js','songs.js']+(['aud.js'] if aud else [])+['toan-vui/index.html']: h.update(open(os.path.join(out,f),'rb').read())
 ver=h.hexdigest()[:10]
 open(os.path.join(out,'sw.js'),'w',encoding='utf-8').write('''// Bé lớn mỗi ngày: dùng được khi không có mạng
 const V='bl-%s';
-const CORE=['./','index.html','videos.js','songs.js','aud.js','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
+const CORE=['./','index.html','videos.js','songs.js','aud.js','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','toan-vui/index.html','toan-vui/app.js?v=%s','toan-vui/app.css?v=%s'];
 const AUDIO=%s;
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE).then(()=>Promise.all(AUDIO.map(f=>c.add('a/'+f).catch(()=>{}))))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
@@ -93,13 +101,14 @@ self.addEventListener('fetch',e=>{
   const same=u.origin===location.origin, font=/fonts\\.(googleapis|gstatic)\\.com$/.test(u.hostname);
   if(!same&&!font)return;
   if(same&&r.mode==='navigate'){
-    e.respondWith(fetch(r,{cache:'no-cache'}).then(res=>{const c=res.clone();caches.open(V).then(x=>x.put('index.html',c));return res}).catch(()=>caches.match('index.html')));return;
+    const page=/\\/toan-vui\\//.test(u.pathname)?'toan-vui/index.html':'index.html';
+    e.respondWith(fetch(r,{cache:'no-cache'}).then(res=>{const c=res.clone();caches.open(V).then(x=>x.put(page,c));return res}).catch(()=>caches.match(page)));return;
   }
   e.respondWith(caches.match(r).then(hit=>{
     const net=fetch(r,same?{cache:'no-cache'}:{}).then(res=>{if(res.ok||res.type==='opaque'){const c=res.clone();caches.open(V).then(x=>x.put(r,c))}return res}).catch(()=>hit);
     return hit||net;
   }));
 });
-'''%(ver,json.dumps(aud)))
+'''%(ver,tvv,tvv,json.dumps(aud)))
 open(os.path.join(out,'.nojekyll'),'w').close()
 print('ok',ver)
