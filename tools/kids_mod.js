@@ -243,7 +243,12 @@ function hZig(L,nm,o){o=o||{};const S=L.reduce((a,b)=>a+(b||20),0),W=248;let x=2
  if(!o.no)L.forEach((l,i)=>{const [a,c]=[p[i],p[i+1]],up=c[1]<a[1],mxx=(a[0]+c[0])/2,my=(a[1]+c[1])/2;const tw=l?(l+'').length*9+28:36;b+=`<rect x="${(mxx-tw/2).toFixed(1)}" y="${(my-10).toFixed(1)}" width="${tw}" height="20" rx="6" fill="#fff"/>${TX(+mxx.toFixed(1),+(my+5).toFixed(1),l?l+' cm':'? cm',l?'#1d1a14':'#c2185b',14)}`});
  return hSvg(166,b,'Đường gấp khúc')}
 const GKH='Gợi ý: độ dài đường gấp khúc bằng tổng độ dài tất cả các đoạn. Con cộng đủ các đoạn chưa?';
-function gkQ(){const t=RN(0,9);
+const hDat=x=>`<div style="font-size:21px;font-weight:700;color:#2a6fd6;line-height:1.5">${x}</div>`;
+function gkChu(){const nm=pk(['MNPQ','ABCD']),[a,b,c,d]=nm,S=[a+b,b+c,c+d],T=x=>`<div class="qtxt">Tính độ dài đường gấp khúc ${nm}, biết:</div>${x}`;
+ if(Math.random()<.45){const e=RN(11,33),s=e*3;return MQ(T(hDat(S.join(' = ')+` = ${e} cm`)+hZig([20,20,20],nm.split(''),{no:1})),s,hOpt(s,[e*2,e,s+10,s-10,s+1]),{why:`${S.join(' = ')} = ${e} cm nghĩa là cả ba đoạn đều dài ${e} cm. Độ dài đường gấp khúc ${nm} là: ${e} + ${e} + ${e} = ${s} (cm).`,whyH:hZig([e,e,e],nm.split('')),hint:'Gợi ý: dấu bằng nghĩa là các đoạn dài như nhau. Có mấy đoạn thì cộng mấy lần.',hb:{[e]:'Đó mới là độ dài một đoạn. Đường gấp khúc này có 3 đoạn.',[e*2]:'Con mới cộng hai đoạn. Đường gấp khúc này có 3 đoạn.'}})}
+ const x=RN(11,45),y=RN(16,48),s=x+y,f=Math.random()<.5,one=f?S[0]:S[2],two=f?`${S[1]} + ${S[2]}`:`${S[0]} + ${S[1]}`,D=f?[`${one} = ${x} cm`,`${two} = ${y} cm`]:[`${two} = ${y} cm`,`${one} = ${x} cm`],P=[`${one}: ${x}`,`${two}: ${y}`];
+ return MQ(T(hDat(D.join('<br>'))+hZig([20,16,22],nm.split(''),{no:1})),s,hOpt(s,[s+y>100?Math.abs(y-x)||s+2:s+y,s+10,s-10,s+1,s-1]),{why:`${two} = ${y} cm đã là tổng của hai đoạn rồi, chỉ cần cộng thêm đoạn ${one}. Độ dài đường gấp khúc ${nm} là: ${x} + ${y} = ${s} (cm).`,whyH:svgPart([P[1],P[0]],`${x} + ${y} = ${s} (cm)`),hint:`Gợi ý: đường ${nm} gồm ba đoạn ${S.join(', ')}. ${two} đã cho biết tổng hai đoạn, còn thiếu đoạn nào?`,hb:s+y>100?{}:{[s+y]:`${y} cm là tổng của cả hai đoạn rồi, không cộng ${y} hai lần nhé.`}})}
+function gkQ(){const t=RN(0,12);if(t>9)return gkChu();
  if(t<2){const n=RN(2,5);return MQ(`<div class="qtxt">Đường gấp khúc này gồm mấy đoạn thẳng?</div>${hZig(Array(n).fill(0).map(()=>RN(14,26)),hAbc(n+1),{no:1})}`,n,shuffle([n,n+1,n-1,n+2]).map(String),{why:`Đếm từng đoạn nối hai điểm liền nhau: có ${n} đoạn. Có ${n+1} điểm nhưng chỉ có ${n} đoạn thôi.`,hint:'Gợi ý: đếm các đoạn thẳng, đừng đếm các điểm nhé.',hb:{[n+1]:`Có ${n+1} điểm, nhưng câu hỏi hỏi số đoạn thẳng. Con đếm lại các đoạn nhé.`}})}
  if(t<4){const a=RN(12,40),b=RN(12,40),s=a+b;return MQ(`<div class="qtxt story">Đường gấp khúc dài ${s} cm gồm hai đoạn thẳng. Một đoạn dài ${a} cm. Hỏi đoạn còn lại dài bao nhiêu xăng-ti-mét?</div>${hZig([a,0],null)}`,b,hOpt(b,[s+a,b+10,b-10,b+1,b-1]),{why:`Biết cả đường dài ${s} cm và một đoạn dài ${a} cm, tìm đoạn còn lại thì làm phép trừ: ${s} − ${a} = ${b} (cm).`,hint:'Gợi ý: biết tổng thể và một bộ phận, tìm bộ phận còn lại thì cộng hay trừ?',hb:{[s+a]:'Con vừa cộng thêm. Đoạn còn lại phải ngắn hơn cả đường gấp khúc chứ nhỉ?'}})}
  const eq=t===4,n=eq?RN(3,4):pk([2,3,3,4]),e=pk([2,5]),L=eq?Array(n).fill(e):Array(n).fill(0).map(()=>n===4?RN(14,24):n===3?RN(10,32):RN(15,48)),s=L.reduce((a,b)=>a+b,0),ant=t>7;
@@ -253,7 +258,23 @@ function gkQ(){const t=RN(0,9);
 function hOpt(a,c){const l=[a,c[0]].filter((x,i,r)=>x>0&&r.indexOf(x)===i);shuffle(c.slice(1).concat([a+3,a+4])).forEach(x=>{if(l.length<4&&x>0&&!l.includes(x))l.push(x)});return shuffle(l).map(fmtN)}
 
 /* 4. đếm đoạn thẳng, đếm hình */
-function demhQ(){const t=RN(0,9),F=()=>pk(HF),L4=(a)=>shuffle([a].concat(shuffle([a-1,a+1,a+2,a+3,a-2].filter(x=>x>0)).slice(0,3))).map(String);
+/* hình phong bì: mái tam giác, chữ nhật, đường chéo, đoạn nối tới đường chéo */
+const PB=[
+ {roof:1,e:1,n:4,s:10,sl:9,t:5,tw:'Hình đơn 1, 2, 3, 4 là 4 hình. Ghép 2 và 3 được thêm 1 hình. Tất cả: 4 + 1 = 5 hình tam giác.',q:3,qw:'Ghép 1 và 2; ghép 1, 2 và 3; ghép 2, 3 và 4 (hình chữ nhật). Tất cả có 3 hình tứ giác.'},
+ {roof:1,e:0,n:3,s:7,t:3,tw:'Hình 1, hình 2 và hình 3 đều là hình tam giác. Tất cả có 3 hình tam giác.',q:2,qw:'Ghép 1 và 2; ghép 2 và 3 (hình chữ nhật). Tất cả có 2 hình tứ giác.'},
+ {roof:0,e:1,n:3,s:8,sl:7,t:4,tw:'Hình đơn 1, 2, 3 là 3 hình. Ghép 1 và 2 được thêm 1 hình. Tất cả: 3 + 1 = 4 hình tam giác.',q:1,qw:'Các hình 1, 2, 3 đều là hình tam giác. Ghép cả ba lại được hình chữ nhật, là 1 hình tứ giác.'}];
+function hPB(v,g,num){const X=x=>g.f?300-x:x,P=(x,y)=>[X(x),y],y1=v.roof?66:18,y2=v.roof?150:112,A=P(g.l,y1),B=P(g.r,y1),C=P(g.r,y2),D=P(g.l,y2),T=P((g.l+g.r)/2+g.a,12),E=[A[0]+(C[0]-A[0])*g.k,A[1]+(C[1]-A[1])*g.k];
+ let b=(v.roof?hPath([A,T,B],{z:1,f:HF[0]}):'')+hPath([A,B,C,D],{z:1,f:HF[2]})+hPath([A,C])+(v.e?hPath([B,E]):'');
+ if(num){const cen=(...p)=>[p.reduce((a,q)=>a+q[0],0)/p.length,p.reduce((a,q)=>a+q[1],0)/p.length],R=(v.roof?[cen(A,T,B)]:[]).concat(v.e?[cen(A,B,E),cen(B,E,C)]:[cen(A,B,C)],[cen(A,D,C)]);b+=R.map((q,i)=>TX(+q[0].toFixed(1),+(q[1]+5).toFixed(1),i+1,null,16)).join('')}
+ return hSvg(v.roof?162:126,b)}
+function pbQ(){const v=pk([PB[0],PB[0],PB[1],PB[2]]),g={f:Math.random()<.5,l:RN(38,56),r:RN(244,262),a:RN(-14,14),k:RN(42,58)/100},w=RN(0,2),num=hPB(v,g,1),Q=(q,a,c,ex)=>MQ(`<div class="qtxt">Trong hình có bao nhiêu ${q}?</div>${hPB(v,g)}`,a,hOpt(a,c),Object.assign({whyH:num},ex));
+ if(w===0)return Q('đoạn thẳng',v.s,[v.s-1,v.s+1,v.s-2,v.s+2],{why:v.e?`Có ${v.sl} đoạn ngắn. Đường chéo bị chia làm hai đoạn ngắn, cả đường chéo dài cũng là 1 đoạn. Tất cả: ${v.sl} + 1 = ${v.s} đoạn thẳng.`:`Mái có 2 đoạn, hình chữ nhật có 4 đoạn, đường chéo là 1 đoạn. Tất cả: 2 + 4 + 1 = 7 đoạn thẳng.`,whyH:'',hint:'Gợi ý: đánh dấu từng đoạn đã đếm. Đoạn dài ghép từ hai đoạn ngắn cũng tính nhé.',hb:v.e?{[v.s-1]:'Gần đúng rồi! Còn đường chéo dài ghép từ hai đoạn ngắn nữa.'}:{}});
+ if(w===1)return Q('hình tam giác',v.t,[v.t-1,v.t+1,v.t+2,v.t-2],{why:v.tw,hint:'Gợi ý: đánh số từng hình nhỏ rồi đếm. Sau đó ghép hai hình cạnh nhau xem có thêm hình tam giác không.',hb:v.e?{[v.t-1]:'Đó mới là các hình nhỏ. Ghép hai hình cạnh nhau còn được một hình tam giác nữa.'}:{}});
+ return Q('hình tứ giác',v.q,[v.q===1?2:v.q-1,v.q+1,v.q+2],{why:v.qw,hint:'Gợi ý: hình nhỏ nào cũng là tam giác. Ghép các hình cạnh nhau rồi đếm xem hình ghép có đúng 4 cạnh không.'})}
+function tenQ(){const n=4,nm=Math.random()<.4?['M','N','O','P']:hAbc(n),xs=[26,RN(90,115),RN(180,210),274],pr=[];for(let j=1;j<n;j++)for(let i=0;i+j<n;i++)pr.push(nm[i]+nm[i+j]);
+ const x=Math.random()<.6?pr[pr.length-1]:pk(pr),li=pr.filter(p=>p!==x);const o=shuffle([x].concat(shuffle(li).slice(0,3)));
+ return MQ(`<div class="qtxt">Bạn nhỏ kể tên các đoạn thẳng trong hình. Bạn còn thiếu đoạn nào?</div>${hSvg(70,hPath([[xs[0],44],[xs[n-1],44]])+xs.map((q,i)=>hDot(q,44,nm[i])).join(''))}${hDat(li.join(', '))}`,x,o,{why:`Bắt đầu từ từng điểm, nối với các điểm đứng sau: ${nm.slice(0,-1).map((a,i)=>nm.slice(i+1).map(b=>a+b).join(', ')).join('; ')}. Có tất cả ${pr.length} đoạn thẳng, bạn còn thiếu đoạn ${x}.`,hint:`Gợi ý: bắt đầu từ điểm ${nm[0]}, nối với từng điểm đứng sau. Rồi đến điểm ${nm[1]}. Đoạn nào chưa có tên?`})}
+function demhQ(){const u=RN(0,9);if(u<4)return pbQ();if(u<5)return tenQ();const t=RN(0,9),F=()=>pk(HF),L4=(a)=>shuffle([a].concat(shuffle([a-1,a+1,a+2,a+3,a-2].filter(x=>x>0)).slice(0,3))).map(String);
  if(t<2){const n=pk([3,3,4]),nm=hAbc(n),y=50,xs=n===3?[30,RN(110,190),270]:[26,RN(90,115),RN(180,210),274],a=n*(n-1)/2,pr=[];for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)pr.push([nm[i]+nm[j],j-i]);
   return MQ(`<div class="qtxt">Trong hình có bao nhiêu đoạn thẳng?</div>${hSvg(80,hPath([[xs[0],y],[xs[n-1],y]])+xs.map((x,i)=>hDot(x,y,nm[i])).join(''))}`,a,L4(a),{why:`Đoạn ngắn: ${pr.filter(p=>p[1]===1).map(p=>p[0]).join(', ')}. Đoạn dài hơn: ${pr.filter(p=>p[1]>1).map(p=>p[0]).join(', ')}. Tất cả có ${a} đoạn thẳng.`,hint:'Gợi ý: đếm các đoạn ngắn trước, rồi đếm cả đoạn dài ghép từ nhiều đoạn ngắn.',hb:{[n-1]:'Đó mới là các đoạn ngắn. Còn đoạn dài ghép từ nhiều đoạn ngắn nữa.'}})}
  if(t<4){const k=RN(0,2),q=[[60,RN(20,40)],[RN(210,235),RN(14,28)],[250,110],[RN(40,60),122]],p=k===0?[[RN(110,190),16],[250,118],[50,RN(100,118)]]:q,a=[3,4,5][k];
@@ -299,10 +320,15 @@ const GKGUIDE=`<div class="ptg"><h2>Độ dài đường gấp khúc</h2><p>Đư
 <h3>Bài mẫu</h3><p>Tính độ dài đường gấp khúc ABCD.</p>${hZig([20,15,25],['A','B','C','D'],{fix:1})}
 <div class="ptr pts"><i>Bài giải</i><span>Độ dài đường gấp khúc ABCD là:</span><b>20 + 15 + 25 = 60 (cm)</b><span>Đáp số: 60 cm</span></div>
 <p class="ptw">⚠️ Đếm xem có mấy đoạn rồi cộng đủ bấy nhiêu số. Đường ABCD có 4 điểm nhưng chỉ có 3 đoạn.</p>
+<h3>Đề cho sẵn tổng hai đoạn</h3><p>MN = 15 cm, NP + PQ = 27 cm. NP + PQ đã là tổng hai đoạn, chỉ cộng thêm MN:</p><div class="ptr"><b>15 + 27 = 42 (cm)</b></div>
+<h3>Các đoạn bằng nhau</h3><p>AB = BC = CD = 21 cm nghĩa là đoạn nào cũng dài 21 cm:</p><div class="ptr"><b>21 + 21 + 21 = 63 (cm)</b></div>
 <p class="ptw">Nếu biết cả đường và một đoạn, muốn tìm đoạn còn lại thì làm phép <b>trừ</b>.</p>${hGo('gk')}`;
 const DHGUIDE=`<div class="ptg"><h2>Đếm hình không bị sót</h2><h3>1. Đánh số các hình nhỏ</h3>${hSvg(130,hPath([[150,14],[30,118],[270,118]],{z:1,f:HF[0]})+hPath([[150,14],[110,118]])+hPath([[150,14],[190,118]])+TX(95,106,1)+TX(150,106,2)+TX(205,106,3))}
 <h3>2. Đếm theo thứ tự</h3><div class="ptr">Hình nhỏ: 1, 2, 3 → <b>3 hình</b></div><div class="ptr">Ghép 2 hình cạnh nhau: 1 và 2, 2 và 3 → <b>2 hình</b></div><div class="ptr">Ghép cả 3 hình → <b>1 hình</b></div><div class="ptr">Tất cả: 3 + 2 + 1 = <b>6 hình tam giác</b></div>
-<p class="ptw">⚠️ Hay quên nhất là hình to ghép từ các hình nhỏ. Đếm đoạn thẳng cũng làm như vậy.</p>${hGo('demh')}`;
+<p class="ptw">⚠️ Hay quên nhất là hình to ghép từ các hình nhỏ. Đếm đoạn thẳng cũng làm như vậy.</p>
+<h3>3. Hình phong bì</h3>${hPB(PB[0],{l:46,r:254,a:0,k:.5},1)}
+<div class="ptr"><b>Hình tam giác:</b> 1, 2, 3, 4 và ghép 2 với 3 → <b>5 hình</b></div><div class="ptr"><b>Hình tứ giác:</b> ghép 1, 2; ghép 1, 2, 3; ghép 2, 3, 4 → <b>3 hình</b></div><div class="ptr"><b>Đoạn thẳng:</b> 9 đoạn ngắn và cả đường chéo dài → <b>10 đoạn</b></div>
+<h3>4. Kể tên đoạn thẳng</h3>${hSvg(64,hPath([[26,40],[274,40]])+[26,100,190,274].map((x,i)=>hDot(x,40,'MNOP'[i])).join(''))}<div class="ptr">Từ M: MN, MO, MP</div><div class="ptr">Từ N: NO, NP</div><div class="ptr">Từ O: OP → tất cả <b>6 đoạn</b></div>${hGo('demh')}`;
 const KHOIGUIDE=`<div class="ptg"><h2>Khối trụ, khối cầu</h2>${['tru','cau','lp','hop'].map(k=>`<div class="ptr">${hCap(KH[k],hKhoi(k,HF[2]))}<span>${KHW[k]}</span></div>`).join('')}
 <p class="ptw">Tìm quanh nhà: lon nước, cuộn giấy là khối trụ. Quả bóng, viên bi là khối cầu.</p>${hGo('khoi')}`;
 const GUIDES={pt:PTGUIDE,kt:KTGUIDE,tuan:TUGUIDE,duong:DUONGGUIDE,tugiac:TGGUIDE,gk:GKGUIDE,demh:DHGUIDE,khoi:KHOIGUIDE};
